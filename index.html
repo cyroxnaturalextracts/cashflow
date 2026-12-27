@@ -903,8 +903,8 @@ const ICO = {
   grip: '<svg width="8" height="14" viewBox="0 0 8 14" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.4"/><circle cx="6" cy="2" r="1.4"/><circle cx="2" cy="7" r="1.4"/><circle cx="6" cy="7" r="1.4"/><circle cx="2" cy="12" r="1.4"/><circle cx="6" cy="12" r="1.4"/></svg>',
   flt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg>',
   dots: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>'};
-/* the order of the rows, always with the latest one last. Invoices go by their running number, the longest group of digits in it
-   (27Jan_AB_0123 is 123), so a month name in front does not mix them up; those without a number go first. Bills go by their date,
+/* the order of the rows, from Z to A: the latest one is first (rTable turns the order below around). Invoices go by their running number, the longest group of digits in it
+   (27Jan_AB_0123 is 123), so a month name in front does not mix them up; those without a number end up at the bottom. Bills go by their date,
    and those of the same date in the order they were entered: the time is in the id that newId() makes. */
 const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0, natCmp = new Intl.Collator('en', {numeric: true, sensitivity: 'base'}).compare;
 const runNo = s => { const d = (String(s).match(/\d+/g) || []).reduce((a, b) => b.length >= a.length ? b : a, ''); return d ? +d : -1; };
@@ -959,7 +959,7 @@ function rTable(k) {
   if (!M[k].length) { bar.innerHTML = ''; box.innerHTML = `<p class="empty">${W.none}</p>`; return; }
   if (colDrag?.k === k) { colDrag.late = true; return; }   // drawn again when the column is dropped
   const cols = ledCols(k), on = col0(k).filter(c => fltOn(k, c)), base = ledBase(k), moved = cols.join() !== col0(k).join(), edit = can(k);
-  const rows = ledRows(k).sort(ledSort[k]);
+  const rows = ledRows(k).sort((a, b) => ledSort[k](b, a));
   bar.innerHTML = (on.length ? `<span>Showing <b>${rows.length}</b> of ${base.length} · balance <b>LKR ${money(sum(rows, x => x.bal))}</b></span>` + on.map(c => `<button type="button" class="ftag" data-fx="${c}" title="Remove this filter">${esc(C[c].t)}: ${esc(fltText(k, c))} <span aria-hidden="true">✕</span></button>`).join('') + '<button type="button" class="lnk" data-fx="all">Clear all filters</button>' : '')
     + (moved ? '<button type="button" class="lnk" data-cols="reset">Put the columns back in order</button>' : '');
   const sx = box.scrollLeft, sy = box.scrollTop, hx = $('thead', box)?.scrollLeft || 0, foc = box.contains(document.activeElement) ? document.activeElement.dataset : null;
