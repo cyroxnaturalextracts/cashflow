@@ -10,7 +10,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$desk = [Environment]::GetFolderPath('Desktop'); Remove-Item (Join-Path $desk 'Cyrox Cash Flow.url') -ErrorAction SilentlyContinue;" ^
   "$lnk = Join-Path $desk 'Cyrox Cash Flow.lnk';" ^
   "$ws = New-Object -ComObject WScript.Shell; $s = $ws.CreateShortcut($lnk);" ^
-  "$s.TargetPath = $edge; $s.Arguments = '--app=https://ujithskbj-source.github.io/cashflow/'; $s.WorkingDirectory = Split-Path $edge;" ^
+  "$s.TargetPath = $edge; $s.Arguments = '--app=https://cyroxnaturalextracts.github.io/cashflow/'; $s.WorkingDirectory = Split-Path $edge;" ^
   "if (Test-Path (Join-Path $d 'cashflow.ico')) { $s.IconLocation = (Join-Path $d 'cashflow.ico') + ',0' };" ^
   "$s.Description = 'Cyrox Cash Flow - cash flow management system'; $s.Save();" ^
   "try { & ie4uinit.exe -show } catch {};" ^

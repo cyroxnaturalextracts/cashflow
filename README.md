@@ -3,7 +3,7 @@
 The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks money in hand (bank accounts and cash, with the date and time each balance was checked), customer invoices, supplier bills, short-term loans (STL) and loans, and shows what will come in, what must go out, and whether a payment can be made on a given date. All amounts are in LKR.
 
 ## Opening it
-- **Link:** https://ujithskbj-source.github.io/cashflow/ (works in Chrome or Edge, on the PC and the phone).
+- **Link:** https://cyroxnaturalextracts.github.io/cashflow/ (works in Chrome or Edge, on the PC and the phone).
 - **PC:** double-click **Add desktop shortcut.cmd** in this folder once. It puts a **Cyrox Cash Flow** shortcut on the desktop that opens the system in its own Edge window.
 - **Phone:** open the link in Chrome › ⋮ menu › **Install app** (or **Add to Home screen**). On an iPhone, open it in Safari › Share › **Add to Home Screen**.
 
@@ -62,7 +62,7 @@ The bank balance is always the figure you saw at the bank. Marking an invoice re
 - **Restore:** **Backup and restore › Restore from a backup**, pick a file, then **Add to my records** (keeps everything you have and adds what is only in the file) or **Replace my records** (makes your records exactly the file, on every device).
 
 ## Updating the app
-The app is hosted on GitHub Pages from the repository `ujithskbj-source/cashflow`. After changing files, change `CACHE` in `sw.js` (for example to `cyrox-cashflow-2`), then in PowerShell in this folder:
+The app is hosted on GitHub Pages from the repository `cyroxnaturalextracts/cashflow`. After changing files, change `CACHE` in `sw.js` (for example to `cyrox-cashflow-2`), then in PowerShell in this folder:
 
 ```
 git add -A
