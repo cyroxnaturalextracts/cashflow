@@ -70,6 +70,7 @@ nav.side .l2{display:none}
 .navfoot{margin-top:auto;padding:12px;font-size:13px;color:var(--mut)}
 
 main{padding:22px clamp(16px,2.6vw,36px) 64px;max-width:1760px;width:100%;container-type:inline-size}
+@media(min-width:900px) and (max-width:1440px){main{padding-inline:20px}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
@@ -244,8 +245,8 @@ button.it:hover{background:var(--zone2)}
 .fbtn:hover,.dots:hover,.dots[aria-expanded=true]{background:var(--zone2);color:var(--ink)}
 .fbtn.on{background:var(--brand);color:#fff}
 .grip:focus-visible,.fbtn:focus-visible,.dots:focus-visible{outline:2px solid var(--brandT);outline-offset:1px}
-.rt td.k-date,.rt td.k-no{white-space:nowrap}
-.rt td.k-party{font-weight:600;font-size:15px;min-width:9em}
+.rt td.k-date,.rt td.k-no,.rt td.k-due{white-space:nowrap}
+.rt td.k-party{font-weight:600;font-size:15px;min-width:9em;overflow-wrap:anywhere}
 .rt td.k-cat,.rt td.k-nat{min-width:7em}
 .rt td.k-notes{min-width:8em;max-width:20em;color:var(--mut);overflow-wrap:anywhere;white-space:pre-line}
 .rt td.k-bal{font-weight:700;font-size:15px}
@@ -293,11 +294,11 @@ body.coldrag,body.coldrag *{cursor:grabbing!important}
  .rtw:not(.fit) .mc{right:-1px;z-index:1}
  .rtw:not(.fit) .rt thead .mc{z-index:3}
 }
-@container (min-width:721px) and (max-width:1240px){
+@container (min-width:721px) and (max-width:1340px){
  .rt,.rt th,.rt td.k-party,.rt td.k-bal{font-size:13px}
  .rt th,.rt td{padding:9px 5px}
- .rt .hc{gap:2px}.rt .grip{width:10px}.rt .fbtn{width:24px;height:28px}
- .rt td.k-party{min-width:7.5em}.rt td.k-cat,.rt td.k-nat{min-width:6.5em}.rt td.k-notes{min-width:7em}.rt td.k-status{min-width:9em}
+ .rt .hc{gap:2px}.rt .grip{width:10px}.rt .fbtn{width:22px;height:28px}
+ .rt td.k-party{min-width:8.5em}.rt td.k-cat,.rt td.k-nat{min-width:6.5em}.rt td.k-notes{min-width:6.5em}.rt td.k-status{min-width:8em}
  .rt .mc{width:46px;padding-inline:2px}
 }
 @container (max-width:720px){
@@ -313,7 +314,7 @@ body.coldrag,body.coldrag *{cursor:grabbing!important}
  .rt td.k-party{grid-area:1/1/2/2;font-size:16px;min-width:0}
  .rt td.k-bal{grid-area:1/2/2/3;font-size:17px;padding-right:48px}
  .rt td.mc{position:absolute;top:4px;right:0;width:auto}
- .rt td.k-date,.rt td.k-no,.rt td.k-cat,.rt td.k-nat,.rt td.k-amt,.rt td.k-paid,.rt td.k-notes{text-align:left;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere}
+ .rt td.k-date,.rt td.k-no,.rt td.k-cat,.rt td.k-nat,.rt td.k-amt,.rt td.k-paid,.rt td.k-due,.rt td.k-notes{text-align:left;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere}
  .rt td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut)}
  .rt td.nil{display:none}
  .rt td.k-notes,.rt td.k-status{grid-column:1/-1}
@@ -902,24 +903,37 @@ const ICO = {
   grip: '<svg width="8" height="14" viewBox="0 0 8 14" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.4"/><circle cx="6" cy="2" r="1.4"/><circle cx="2" cy="7" r="1.4"/><circle cx="6" cy="7" r="1.4"/><circle cx="2" cy="12" r="1.4"/><circle cx="6" cy="12" r="1.4"/></svg>',
   flt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg>',
   dots: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>'};
+/* the order of the rows: invoices by their running number, the longest group of digits in it (27Jan_AB_0123 is 123), so a month
+   name in front does not mix them up, and those without a number last; bills by their date, oldest first */
+const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0, natCmp = new Intl.Collator('en', {numeric: true, sensitivity: 'base'}).compare;
+const runNo = s => { const d = (String(s).match(/\d+/g) || []).reduce((a, b) => b.length >= a.length ? b : a, ''); return d ? +d : Infinity; };
+const ledSort = {
+  rec: (a, b) => cmp(runNo(a.no), runNo(b.no)) || !a.no - !b.no || natCmp(a.no, b.no) || cmp(a.date, b.date),
+  pay: (a, b) => cmp(a.date || '9999', b.date || '9999') || !a.no - !b.no || natCmp(a.no, b.no) || natCmp(a.party, b.party)};
+/* a long name written without spaces, such as One/Two, may go to the next line after its sign */
+const nameHtml = s => esc(String(s).replace(/([\/&,.()_-])(?=[^\s)])/g, '$1\u200b')).replace(/\u200b/g, '<wbr>');
+/* the due date has its own column, so the status only says how many days are left, unless another date is expected */
+const statusPart = (x, R) => x.bal > 0 && isDate(x.due) && x.cash === x.due ? (x.cash < M.t ? '' : 'Due ') + daysTxt(dd(x.cash, M.t)) : duePart(x, R);
 const ledCols0 = R => ({
   date: {t: 'Date', kind: 'date', v: x => x.date, h: x => esc(fd(x.date))},
   no: {t: R ? 'Invoice number' : 'Bill number', kind: 'text', v: x => x.no, h: x => esc(x.no), nil: x => !x.no},
-  party: {t: R ? 'Customer' : 'Supplier', kind: 'list', v: x => nkey(x.party), lab: x => tidy(x.party) || (R ? 'No customer' : 'No supplier'), h: x => esc(x.party)},
+  party: {t: R ? 'Customer' : 'Supplier', kind: 'list', v: x => nkey(x.party), lab: x => tidy(x.party) || (R ? 'No customer' : 'No supplier'), h: x => nameHtml(x.party)},
   ...(R ? {cat: {t: 'Category', kind: 'list', v: x => ckey(x.cat), lab: x => x.cat || 'No category', h: x => esc(x.cat || ''), nil: x => !x.cat}}
     : {nat: {t: 'Nature of Supply', kind: 'list', v: x => ckey(x.nat), lab: x => x.nat || 'Not entered', h: x => esc(x.nat), nil: x => !x.nat}}),
   amt: {t: 'Amount', kind: 'num', v: x => x.amt, h: x => money(x.amt)},
   paid: {t: R ? 'Received' : 'Paid', kind: 'num', v: x => x.paid, h: x => dash(x.paid), nil: x => x.paid <= 0},
   bal: {t: 'Balance', kind: 'num', v: x => x.bal, h: x => dash(x.bal)},
+  due: {t: 'Due date', kind: 'date', v: x => x.due || '', h: x => esc(fd(x.due)), nil: x => !x.due},
   notes: {t: 'Notes', kind: 'text', v: x => x.notes || '', h: x => esc(x.notes || ''), nil: x => !x.notes},
   status: {t: 'Status', kind: 'list', v: x => x.status, lab: x => STATUS[x.status],
-    h: x => `<span class="chip ${x.status}">${STATUS[x.status]}</span><small class="${x.status === 'Overdue' ? 'bad' : ''}">${esc(x.void ? ['Voided ' + fd(x.void.d), x.void.why].filter(Boolean).join(' · ') : duePart(x, R).split(' · ').map(s => s.replace(/ /g, '\u00a0')).join(' · '))}</small>`}});
+    h: x => `<span class="chip ${x.status}">${STATUS[x.status]}</span><small class="${x.status === 'Overdue' ? 'bad' : ''}">${esc(x.void ? ['Voided ' + fd(x.void.d), x.void.why].filter(Boolean).join(' · ') : statusPart(x, R).split(' · ').map(s => s.replace(/ (?!\d+ [A-Z])/g, '\u00a0')).join(' · '))}</small>`}});
 const LED = {
   rec: {C: ledCols0(true), one: 'invoice', One: 'Invoice', all: 'All invoices', pay: 'Receive', none: 'No invoices yet. Press “+ New invoice” to add one.'},
   pay: {C: ledCols0(false), one: 'bill', One: 'Bill', all: 'All bills', pay: 'Pay', none: 'No bills yet. Press “+ New bill” to add one.'}};
 let RF = {rec: {}, pay: {}};
 const ledOf = el => el.closest('[data-led]')?.dataset.led, col0 = k => Object.keys(LED[k].C);
-const ledCols = k => { const all = col0(k), a = uniqBy(String(U[k + 'Cols'] || '').split(',').filter(c => all.includes(c)), c => c); return [...a, ...all.filter(c => !a.includes(c))]; };
+/* a column that is newer than the order kept on this device goes after the one it normally follows */
+const ledCols = k => { const all = col0(k), a = uniqBy(String(U[k + 'Cols'] || '').split(',').filter(c => all.includes(c)), c => c); if (!a.length) return all; all.forEach((c, i) => { if (!a.includes(c)) a.splice(i ? a.indexOf(all[i - 1]) + 1 : 0, 0, c); }); return a; };
 const fltOn = (k, c) => { const F = RF[k][c]; return !!F && (F.sel?.size > 0 || ['from', 'to', 'min', 'max', 'q', 'has'].some(n => !!F[n])); };
 function fltPass(k, c, x) {
   const F = RF[k][c], C = LED[k].C[c], v = C.v(x);
@@ -939,11 +953,11 @@ function fltText(k, c) {
   return L.slice(0, 2).join(', ') + (L.length > 2 ? ` +${L.length - 2}` : '');
 }
 function rTable(k) {
-  const W = LED[k], C = W.C, box = byId(k + 'List'), bar = byId(k + 'Fb'), f = U[k + 'F'];
+  const W = LED[k], C = W.C, box = byId(k + 'List'), bar = byId(k + 'Fb');
   if (!M[k].length) { bar.innerHTML = ''; box.innerHTML = `<p class="empty">${W.none}</p>`; return; }
   if (colDrag?.k === k) { colDrag.late = true; return; }   // drawn again when the column is dropped
   const cols = ledCols(k), on = col0(k).filter(c => fltOn(k, c)), base = ledBase(k), moved = cols.join() !== col0(k).join(), edit = can(k);
-  const rows = ledRows(k).sort((a, b) => f === 'Paid' || f === 'Void' || f === 'all' ? b.date.localeCompare(a.date) : a.cash.localeCompare(b.cash));
+  const rows = ledRows(k).sort(ledSort[k]);
   bar.innerHTML = (on.length ? `<span>Showing <b>${rows.length}</b> of ${base.length} · balance <b>LKR ${money(sum(rows, x => x.bal))}</b></span>` + on.map(c => `<button type="button" class="ftag" data-fx="${c}" title="Remove this filter">${esc(C[c].t)}: ${esc(fltText(k, c))} <span aria-hidden="true">✕</span></button>`).join('') + '<button type="button" class="lnk" data-fx="all">Clear all filters</button>' : '')
     + (moved ? '<button type="button" class="lnk" data-cols="reset">Put the columns back in order</button>' : '');
   const sx = box.scrollLeft, sy = box.scrollTop, hx = $('thead', box)?.scrollLeft || 0, foc = box.contains(document.activeElement) ? document.activeElement.dataset : null;
@@ -978,11 +992,11 @@ function openRowMenu(btn) {
   const it = (m, l, c = '') => `<button type="button" role="menuitem" class="${c}" data-open="${k}:${m}:${esc(x.id)}">${l}</button>`;
   if (openPop(btn, `menu:${k}:${x.id}`, 'menu', `<p>${esc([x.no, x.party].filter(Boolean).join(' · '))}</p>` + it('edit', 'Edit') + (x.bal > 0 ? it('recv', LED[k].pay) : '') + (x.void ? it('unvoid', 'Restore') : it('void', 'Void', 'bad')))) $('button', pop).focus();
 }
-const RANGES = {week: ['This week', t => [mon(t), addD(mon(t), 6)]], month: ['This month', t => { const s = t.slice(0, 8) + '01'; return [s, addD(addM(s, 1), -1)]; }], last: ['Last month', t => { const s = addM(t.slice(0, 8) + '01', -1); return [s, addD(addM(s, 1), -1)]; }]};
+const RANGES = {week: ['This week', t => [mon(t), addD(mon(t), 6)]], month: ['This month', t => { const s = t.slice(0, 8) + '01'; return [s, addD(addM(s, 1), -1)]; }], next: ['Next month', t => { const s = addM(t.slice(0, 8) + '01', 1); return [s, addD(addM(s, 1), -1)]; }], last: ['Last month', t => { const s = addM(t.slice(0, 8) + '01', -1); return [s, addD(addM(s, 1), -1)]; }]};
 function openFlt(btn) {
   const k = ledOf(btn), W = LED[k], c = btn.dataset.flt, C = W.C[c], F = RF[k][c] || {}, all = U[k + 'F'] === 'all';
   let body = '';
-  if (C.kind === 'date') body = `<label>From<input type="date" data-fi="from" value="${esc(F.from || '')}"></label><label>To<input type="date" data-fi="to" value="${esc(F.to || '')}"></label><div class="pq">${Object.entries(RANGES).map(([n, r]) => `<button type="button" class="btn sm" data-frange="${n}">${r[0]}</button>`).join('')}</div>`;
+  if (C.kind === 'date') body = `<label>From<input type="date" data-fi="from" value="${esc(F.from || '')}"></label><label>To<input type="date" data-fi="to" value="${esc(F.to || '')}"></label><div class="pq">${['week', 'month', c === 'due' ? 'next' : 'last'].map(n => `<button type="button" class="btn sm" data-frange="${n}">${RANGES[n][0]}</button>`).join('')}</div>`;
   else if (C.kind === 'num') body = `<label>From (LKR)<input type="number" inputmode="decimal" step="any" min="0" data-fi="min" value="${esc(F.min || '')}" placeholder="Lowest amount"></label><label>To (LKR)<input type="number" inputmode="decimal" step="any" min="0" data-fi="max" value="${esc(F.max || '')}" placeholder="Highest amount"></label>`;
   else if (C.kind === 'text') body = `<label>Contains<input type="search" data-fi="q" value="${esc(F.q || '')}" placeholder="${c === 'no' ? 'Any part of the number' : 'Any word in the note'}" autocomplete="off"></label><label>Show<select data-fi="has"><option value="">All</option><option value="yes"${F.has === 'yes' ? ' selected' : ''}>${c === 'no' ? 'With a number' : 'With a note'}</option><option value="no"${F.has === 'no' ? ' selected' : ''}>${c === 'no' ? 'Without a number' : 'Without a note'}</option></select></label>`;
   else {
