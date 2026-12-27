@@ -716,8 +716,8 @@ function loanInfo(x, t) {
 function model() {
   const t = today(), t6 = addD(t, 6), t29 = addD(t, 29);
   const bank = S.bank.map(bankInfo).sort((a, b) => String(a.bank || '').localeCompare(String(b.bank || '')));
-  const nats = new Map(S.sup.map(c => [nkey(c.name), c.nature || '']));   // a bill shows its supplier's Nature of Supply
-  const rec = S.rec.map(x => invInfo(x, t)), pay = S.pay.map(x => ({...invInfo(x, t), nat: nats.get(nkey(x.party)) || ''}));
+  const nats = new Map(S.sup.map(c => [nkey(c.name), c.nature || '']));   // a bill shows its own Nature of Supply, or its supplier's
+  const rec = S.rec.map(x => invInfo(x, t)), pay = S.pay.map(x => ({...invInfo(x, t), nat: x.nature || nats.get(nkey(x.party)) || ''}));
   const stl = S.stl.map(x => stlInfo(x, t)), loans = S.loans.map(x => loanInfo(x, t));
   const debt = [];
   stl.forEach(s => { if (s.os > 0 && isDate(s.maturity)) debt.push({date: s.maturity, amount: s.os, lender: s.bank || '', ref: s.ref || '', kind: 'STL maturity', src: 'stl', id: s.id}); });
@@ -1464,7 +1464,32 @@ function creditFor(party, cat, skip) {
 }
 const supFor = party => { const k = nkey(party); return k ? S.sup.find(c => nkey(c.name) === k) || null : null; };
 /* what suppliers supply, as typed before, so the same words are offered again */
-const natures = () => uniqBy(S.sup.map(c => c.nature).filter(Boolean), ckey).sort((a, b) => a.localeCompare(b));
+const natures = () => uniqBy([...S.sup, ...S.pay].map(c => c.nature).filter(Boolean), ckey).sort((a, b) => a.localeCompare(b));
+/* saves a bill and, when needed, its supplier in one step, so neither is ever saved without the other */
+const putWith = async (k, id, d, ops) => { if (ops?.length) writeOps([[k, id || newId(), d], ...ops]); else await put(k, id, d); };
+/* Nature of Supply on a bill: it follows the supplier. Only a different one is kept on the bill itself (x.nature),
+   and one typed for a supplier who has none is saved for that supplier, so it fills in by itself next time. */
+const natOf = x => x.nature || supFor(x.party)?.nature || '';
+function natBox(party) {
+  const inp = fel('nature'); let was = supFor(party())?.nature || '';
+  inp.closest('label').insertAdjacentHTML('beforeend', '<small id="natHint"></small>');
+  const draw = () => { const s = party(), usual = supFor(s)?.nature || '', t = tidy(inp.value);
+    byId('natHint').textContent = !nkey(s) ? 'Filled in by itself when you choose the supplier. You can change it.'
+      : t && usual && ckey(t) !== ckey(usual) ? `Only for this bill. This supplier's usual is ${usual}. To change it for every bill, edit the supplier in System Management.`
+      : t && usual ? 'Filled in from this supplier. You can change it for this bill.'
+      : usual ? `If left empty, this supplier's usual is used: ${usual}.`
+      : t && can('sup') ? 'Also saved for this supplier, so it fills in by itself next time.'
+      : 'What this supplier supplies, for example packaging or transport.'; };
+  const follow = () => { const now = supFor(party())?.nature || ''; if (!tidy(inp.value) || ckey(inp.value) === ckey(was)) inp.value = now; was = now; draw(); };
+  inp.addEventListener('input', draw); draw();
+  return follow;
+}
+function natSave(party, typed) {
+  const t = tidy(typed), s = supFor(party), usual = s?.nature || '', n = natures().find(z => ckey(z) === ckey(t)) || t;
+  if (!ckey(n) || ckey(n) === ckey(usual)) return {own: '', ops: []};
+  if (usual || !can('sup')) return {own: n, ops: []};
+  return {own: '', ops: [['sup', s?.id || newId(), {...(s ? strip(s) : {name: tidy(party), days: '', note: ''}), nature: n}]]};
+}
 const supInfo = n => { const c = supFor(n); return [c?.nature, hasDays(c) ? plural(num(c.days), 'day') : ''].filter(Boolean).join(' · '); };
 const billsOf = party => { const k = nkey(party); return k ? S.pay.filter(x => nkey(x.party) === k) : []; };
 /* a bill's due date is filled in only from credit days saved for the supplier */
@@ -1552,7 +1577,7 @@ function fCust(mode, id, key) {
 function fSup(mode, id, key) {
   const c = mode === 'edit' ? find('sup', id) : null, bill = mode === 'from' ? find('pay', id) : null; if (mode !== 'new' && !c && !bill) return toast('That supplier no longer exists.', true);
   const was = c ? c.name : bill ? bill.party : '', n = billsOf(was).length; let also = 0;
-  openForm({key, title: c || bill ? 'Edit supplier' : 'Add supplier', values: c || (bill ? {name: tidy(bill.party)} : {}),
+  openForm({key, title: c || bill ? 'Edit supplier' : 'Add supplier', values: c || (bill ? {name: tidy(bill.party), nature: billsOf(was).find(x => x.nature)?.nature} : {}),
     fields: [{id: 'name', label: 'Supplier', req: 1}, {id: 'nature', label: 'Nature of Supply', list: 'dl-nat', ph: 'For example: packaging, transport'}, {id: 'days', label: 'Credit days', type: 'number', hint: 'Fills in the due date of new bills. Leave empty if none are agreed; 0 means due on the bill date.'}, {id: 'note', label: 'Payment terms or note', ph: 'For example: 50% advance'}],
     extra: useNote('supplier', n ? plural(n, 'bill') : ''),
     check: () => badName(partyNames('pay'), nkey, val('name'), was) || badDays(val('days')),
@@ -1674,12 +1699,13 @@ function fInv(k, id, key) {
   const onParty = () => { const C = custCats(val('party'), id), cur = catVal(); let s = cur;
     if (C.length) { if (!C.some(c => ckey(c) === ckey(cur))) { s = C.length === 1 ? C[0] : ''; catBy = false; } } else if (!catBy) s = '';
     if (val('cat') === '__new' && s === cur) return showNew(); drawCats(s); };
+  let onSup = () => {};
   const canon = () => { const v = tidy(val('party')); return x ? v : partyNames(k).find(n => nkey(n) === nkey(v)) || v; };
 
-  openForm({key, title: x ? (R ? 'Edit invoice' : 'Edit bill') : (R ? 'New sales invoice' : 'New supplier bill'), values: x || {date: today()},
+  openForm({key, title: x ? (R ? 'Edit invoice' : 'Edit bill') : (R ? 'New sales invoice' : 'New supplier bill'), values: x ? {...x, nature: R ? '' : natOf(x)} : {date: today()},
     top: x?.void ? `<p class="mvh">This ${LED[k].one} is void, so it is not counted anywhere. To use it again, press ⋯ on it, then Restore.</p>` : '',
     fields: [{id: 'date', label: R ? 'Invoice date' : 'Bill date', type: 'date', req: 1}, {id: 'party', label: R ? 'Customer' : 'Supplier', req: 1, ph: 'Type a name to search'},
-      ...(R ? [{id: 'cat', label: 'Category', type: 'select', opts: []}, {id: 'catNew', label: 'New category', ph: 'Type the category name'}] : []),
+      ...(R ? [{id: 'cat', label: 'Category', type: 'select', opts: []}, {id: 'catNew', label: 'New category', ph: 'Type the category name'}] : [{id: 'nature', label: 'Nature of Supply', list: 'dl-nat', ph: 'For example: packaging, transport'}]),
       {id: 'no', label: R ? 'Invoice no.' : 'Bill no.'}, {id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1},
       {id: 'due', label: 'Due date', type: 'date', req: 1}, {id: 'expected', label: R ? 'Expected payment date' : 'Planned payment date', type: 'date', hint: R ? 'Filled in from the due date. Change it to the cheque date or the date promised.' : 'Optional: the date you plan to pay'},
       {id: 'notes', label: 'Notes', type: 'textarea', wide: 1}],
@@ -1687,11 +1713,12 @@ function fInv(k, id, key) {
       fel('no').closest('label').insertAdjacentHTML('beforeend', '<small id="dupHint" role="status"></small>');
       for (const i of ['date', 'party', 'no', 'amount']) fel(i).addEventListener('input', drawDup);
       fel('party').addEventListener('change', () => { const c = canon(); if (c !== val('party')) { fel('party').value = c; drawDup(); } });
-      nameBox(fel('party'), k, () => fel(R && !val('cat') ? 'cat' : 'no').focus());
+      nameBox(fel('party'), k, () => fel(R && !val('cat') ? 'cat' : !R && !val('nature') ? 'nature' : 'no').focus());
+      if (!R) onSup = natBox(() => val('party'));
       fel('due').closest('label').insertAdjacentHTML('beforeend', '<small id="dueHint"></small>');
       if (R) drawCats(x?.cat || ''); if (x) dueAuto = !!x.due && x.due === dueFor().due;
       fel('date').addEventListener('input', () => drawDue(true));
-      fel('party').addEventListener('input', () => { if (R) onParty(); drawDue(true); }); fel('party').addEventListener('blur', () => drawDue());
+      fel('party').addEventListener('input', () => { if (R) onParty(); onSup(); drawDue(true); }); fel('party').addEventListener('blur', () => drawDue());
       if (R) { fel('cat').addEventListener('change', () => { catBy = !!val('cat'); showNew(); if (val('cat') === '__new') fel('catNew').focus(); drawDue(true); });
         fel('catNew').addEventListener('input', () => drawDue(true)); }
       fel('due').addEventListener('input', () => { dueAuto = !val('due'); drawDue(); });
@@ -1700,7 +1727,8 @@ function fInv(k, id, key) {
     check: () => { if (!S.got.has(k)) return 'Your records are still loading. Try again in a moment.';
       if (R && val('cat') === '__new' && !ckey(val('catNew'))) return 'Type the new category, or choose one from the list.';
       const q = dup(); return q?.block ? dupText(k, q) : ''; },
-    onSave: async () => { await put(k, id, {date: val('date'), party: canon(), ...(R ? {cat: catVal()} : {}), no: val('no'), amount: nv('amount'), due: val('due'), expected: val('expected'), notes: val('notes'), payments: pays, ...(x?.void ? {void: x.void} : {})});
+    onSave: async () => { const nt = R ? null : natSave(canon(), val('nature'));
+      await putWith(k, id, {date: val('date'), party: canon(), ...(R ? {cat: catVal()} : nt.own ? {nature: nt.own} : {}), no: val('no'), amount: nv('amount'), due: val('due'), expected: val('expected'), notes: val('notes'), payments: pays, ...(x?.void ? {void: x.void} : {})}, nt?.ops);
       const gone = (x && Array.isArray(x.payments) ? x.payments : []).filter(p => p.pid && p.acct && !pays.some(q => q.pid === p.pid));
       if (gone.length) msg = await undoAdds(gone); },
     get done() { return (x ? 'Saved.' : (R ? 'Invoice added.' : 'Bill added.')) + (msg ? ' ' + msg : ''); },
@@ -1738,11 +1766,12 @@ function fRecv(k, id, key) {
   };
   openForm({key, title: R ? 'Record money received' : 'Record payment made', saveLabel: R ? 'Save receipt' : 'Save payment', focus: 'amount',
     top: `<p><b>${esc(info.party)}</b>${info.no ? ' · ' + esc(info.no) : ''}</p><div class="sumbox"><div><span>${R ? 'Invoice' : 'Bill'} amount</span><b>${money(info.amt)}</b></div><div><span>${R ? 'Received' : 'Paid'} so far</span><b>${money(info.paid)}</b></div><div><span>Balance</span><b>${money(info.bal)}</b></div></div>`,
-    values: {date: H && isDate(H.d) ? H.d : today(), amount: H ? r2(Math.min(info.bal, H.amount)) : info.bal, method: 'Bank transfer'},
+    values: {date: H && isDate(H.d) ? H.d : today(), amount: H ? r2(Math.min(info.bal, H.amount)) : info.bal, method: 'Bank transfer', nature: R ? '' : natOf(x)},
     fields: [{id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1, hint: 'The full balance is filled in. Change it for a part payment.'}, {id: 'date', label: R ? 'Date received' : 'Date paid', type: 'date', req: 1},
-      {id: 'method', label: 'Paid by', type: 'select', opts: METHODS}, {id: 'note', label: 'Reference', ph: 'Cheque no. or bank reference'}],
+      {id: 'method', label: 'Paid by', type: 'select', opts: METHODS}, {id: 'note', label: 'Reference', ph: 'Cheque no. or bank reference'}, ...(R ? [] : [{id: 'nature', label: 'Nature of Supply', list: 'dl-nat', ph: 'For example: packaging, transport', wide: 1}])],
     extra: `<div class="sub"><h3>Bank account</h3><label for="f-acct"><span>${R ? 'Paid into' : 'Paid from'}</span><select id="f-acct">${accs.map(a => `<option value="${esc(a.id)}">${esc(accName(a))} (${esc(a.currency || 'LKR')})</option>`).join('')}<option value="">${R ? 'Not into a bank account' : 'Not from a bank account'}</option></select></label><div id="fbank"></div></div>`,
     onExtra: () => {
+      if (!R) natBox(() => x.party);
       byId('f-acct').value = acct0;
       byId('f-acct').addEventListener('change', () => { choice = ''; auto = false; drawBank(); });
       fel('amount').addEventListener('input', drawBank); fel('date').addEventListener('input', drawBank);
@@ -1766,7 +1795,9 @@ function fRecv(k, id, key) {
         b.history = [{d: today(), t: nowHM(), bal: nb, pid: p.pid, note: (R ? 'Received: ' : 'Paid: ') + [cur.no, cur.party].filter(Boolean).join(' · ')}, ...(Array.isArray(raw.history) ? raw.history : [])].slice(0, 30);
         msg = `${accName(raw)} is now ${a.cur} ${money(nb)}.`;
       }
-      const d = strip(cur); d.payments = [...(Array.isArray(cur.payments) ? cur.payments : []), p]; await put(k, id, d);
+      const d = strip(cur), nt = R ? null : natSave(cur.party, val('nature')); d.payments = [...(Array.isArray(cur.payments) ? cur.payments : []), p];
+      if (nt) { delete d.nature; if (nt.own) d.nature = nt.own; }
+      await putWith(k, id, d, nt?.ops);
       if (b) await put('bank', raw.id, b);
     },
     get done() { return (R ? 'Money received recorded.' : 'Payment recorded.') + (msg ? ' ' + msg : ''); }});

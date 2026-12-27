@@ -29,7 +29,7 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 **System Management** is in the left menu, between **Cash flow report** and **Users and access** (on a phone: **+ New › System Management**). It has three lists: **Customers**, **Suppliers** and **Categories**.
 - **Create:** open the list and press **+ Add customer**, **+ Add supplier** or **+ Add category**. Names you type on an invoice or bill are added by themselves.
 - **Edit:** press **Edit** next to the name. If you change a name, the saved invoices, bills and customers that use it get the new name too. Amounts, due dates and payments stay as they are.
-- **Nature of Supply:** on a supplier, what they supply (for example packaging or transport). It shows in the Suppliers list and in the suggestions on a bill, and the search finds it.
+- **Nature of Supply:** on a supplier, what they supply (for example packaging or transport). It shows in the Suppliers list and in the suggestions on a bill, and the search finds it. It can also be entered on a bill, see below.
 - **Credit days:** a customer has them per category, a supplier has one number that fills in the due date of new bills, and a category can have usual days for customers without their own.
 - **Delete:** the button is there only when nothing uses the name. **Undo** appears for a few seconds.
 - The same name cannot be added twice, even if it is typed a little differently.
@@ -48,7 +48,8 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 ## The To receive and To pay lists
 Both pages work the same way.
 - **Columns in To receive:** Date, Invoice number, Customer, Category, Amount, Received, Balance, Notes and Status.
-- **Columns in To pay:** Date, Bill number, Supplier, Nature of Supply, Amount, Paid, Balance, Notes and Status. **Nature of Supply** comes from the supplier in **System Management**, so change it there and every bill of that supplier follows.
+- **Columns in To pay:** Date, Bill number, Supplier, Nature of Supply, Amount, Paid, Balance, Notes and Status.
+- **Nature of Supply on a bill:** it is a field on the bill, and also on **Record payment made**. It fills in from the supplier. If the supplier has none yet, what you type is saved for the supplier too. If you type something different from the supplier's usual, it is kept for that bill only. To change it for all of a supplier's bills, edit the supplier in **System Management**.
 - **Filter:** press the funnel next to a heading. Dates and amounts take a from and a to, the number and notes search for any part of the text, and Customer or Supplier, Category or Nature of Supply, and Status are lists to tick. Filters can be combined. The line above the list shows how many match and their total balance, and removes one filter or all of them. A filter works inside the box chosen at the top (Overdue, All to receive and so on), and is cleared when the app is reloaded or you sign out.
 - **Move a column:** drag its heading to the new place. On a touch screen, drag the small dots on the heading; with the keyboard, use the arrow keys on them. The order is remembered on that device, separately for each page. **Put the columns back in order** undoes it. On a phone, each invoice or bill is a card and shows its details in the same order.
 - **The ⋯ button** on each row has **Edit**, **Receive** (on a bill, **Pay**) and **Void**.
