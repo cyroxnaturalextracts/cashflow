@@ -1,0 +1,57 @@
+rules_version = '2';
+// Security rules for the Firebase project "cashbook-79cae", shared by Cashbook and the Cyrox cash flow system.
+// Paste ALL of this into Firebase console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cashbook (personal finance): each account reads and writes only its own books.
+    match /users/{uid}/items/{key} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['d', 'u', 'by', 'del', 't'])
+        && request.resource.data.u is int
+        && (request.resource.data.d == null || (request.resource.data.d is string && request.resource.data.d.size() < 900000));
+    }
+    // Cyrox cash flow, first version: records kept under the account itself (the app moves them to the company records).
+    match /users/{uid}/cashflow/{key} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['d', 'u', 'by', 't'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 200000
+        && request.resource.data.u is int;
+    }
+    // Cyrox cash flow: the company's records. The administrator (the account id below) can do everything and decides,
+    // in members/{account id}, who else can see the records and which sections they may change.
+    match /companies/{co} {
+      function isAdmin() { return request.auth != null && request.auth.uid == '8mmPFyVxfVYZLimYcIttLv1JQ0C3'; }
+      function memberDoc() { return /databases/$(database)/documents/companies/$(co)/members/$(request.auth.uid); }
+      // first == true: the user has not replaced the first password yet, so no records are shown.
+      function isMember() { return request.auth != null && exists(memberDoc())
+        && get(memberDoc()).data.active == true && get(memberDoc()).data.first == false; }
+      function canEdit(section) { let m = get(memberDoc()).data;
+        return m.role == 'editor' || (m.role == 'custom' && section in m.perm && m.perm[section] == 'edit'); }
+      function validRecord() { return request.resource.data.keys().hasOnly(['d', 'u', 'by', 't'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 200000
+        && request.resource.data.u is int; }
+      match /records/{key} {
+        allow read: if isAdmin() || isMember();
+        allow create, update: if (isAdmin() || (isMember() && canEdit(key.split('__')[0]))) && validRecord();
+        allow delete: if isAdmin() || (isMember() && canEdit(key.split('__')[0]));
+      }
+      match /members/{uid} {
+        allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+        allow create, delete: if isAdmin();
+        // A user can change one thing about themselves, once: that the first password has been replaced.
+        allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid
+          && resource.data.active == true && resource.data.first == true
+          && request.resource.data.first == false && request.resource.data.pwAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['first', 'pwAt']));
+      }
+      // User name -> the sign-in address made for it, so people can sign in with a user name. It holds nothing else,
+      // one name at a time can be looked up, and the list can be read only by the administrator.
+      match /logins/{name} {
+        allow get: if true;
+        allow list, create, update, delete: if isAdmin();
+      }
+    }
+  }
+}

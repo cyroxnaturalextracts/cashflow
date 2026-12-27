@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyrox cash flow</title>
+<meta name="theme-color" content="#04658a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07151f);--ink:light-dark(#0c1e2b,#e6f1f6);--mut:light-dark(#4f6878,#93aebb);
+--zone:light-dark(#eef6f9,#0d2431);--zone2:light-dark(#dcedf3,#143446);--line:light-dark(#cfe0e8,#21465a);
+--brand:#04658a;--brandT:light-dark(#04658a,#5cc8ea);
+--in:light-dark(#00756f,#3fd6c8);--out:light-dark(#c0362c,#ff7d70);--warn:light-dark(#975400,#ffbe5c);
+--inBg:light-dark(#dff5f3,#0b2f2e);--outBg:light-dark(#fde7e4,#3a171a);--warnBg:light-dark(#fff1dc,#35270f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.tile b,.chipb b,.ab b,.wk .cl b{font-family:Montserrat,Inter,sans-serif}
+h1{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 4px}
+h2{font-size:19px;line-height:1.25;margin:0 0 12px}
+p{margin:0 0 8px}
+a{color:var(--brandT)}
+svg{flex:none}
+
+.lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+.lock[hidden]{display:none}
+.lockbox{width:min(420px,100%);display:grid;gap:14px;background:var(--zone);padding:28px 24px;border-radius:14px;border-top:4px solid #95bbfe}
+.lockbox .lgs{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:10px 12px;border-radius:10px}
+.lockbox .lgs .lg1{height:44px}.lockbox .lgs .lg2{height:48px;width:48px}
+.lockbox h1{font-size:24px;margin:4px 0 0}
+.lockbox p{margin:0;color:var(--mut)}
+#lockFields,#newFields{display:grid;gap:12px}#lockFields[hidden],#newFields[hidden]{display:none}
+.lockbox .lnk{justify-self:start;font-size:15px}
+.lockbox .note{margin:0}
+.sync{font-size:13px;color:var(--mut);margin-bottom:8px}.sync b{display:block;font-weight:600}.sync .lnk{font-size:13px}
+.navfoot p{margin:8px 0 0}
+.bkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.kv span{color:var(--mut)}
+.lockbox .btn{width:100%;min-height:48px;font-size:16px}.lockbox .btn[hidden]{display:none}
+#busy{position:fixed;top:10px;right:10px;z-index:60;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px}
+#busy[hidden]{display:none}
+.topbar{display:flex;align-items:center;gap:14px;background:#fff;color:#0c1e2b;padding:10px max(16px,2.5vw)}
+.brand{display:flex;align-items:center;gap:16px;margin-right:auto}
+.lg1{height:48px;width:auto;display:block}
+.bt{border-left:1px solid #cfe0e8;padding-left:16px}
+.bt b{display:block;font:700 18px/1.2 Montserrat,Inter,sans-serif;color:#05466f}
+.bt small{display:block;font-size:13px;color:#4f6878}
+.lg2{height:48px;width:48px;border-radius:8px;display:block}
+.brandline{height:4px;background:linear-gradient(90deg,#ccfed9,#95bbfe)}
+#quickBtn .s{display:none}
+
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);background:linear-gradient(to right,var(--zone) 229px,var(--line) 229px 230px,transparent 230px)}
+nav.side{position:sticky;top:0;align-self:start;height:calc(100vh - 73px);overflow-y:auto;padding:18px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:var(--zone)}
+@media(min-width:900px) and (max-height:800px){nav.side{padding-block:10px;gap:2px}nav.side a{min-height:40px;padding-block:6px}.navfoot{padding-block:6px}.navfoot .sync{margin-bottom:4px}}
+nav.side a{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:46px}
+nav.side a:hover{background:var(--zone2)}
+nav.side a[aria-current=page]{background:var(--brand);color:#fff}
+nav.side a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+nav.side .l2{display:none}
+.bdg{margin-left:auto;font-style:normal;background:var(--out);color:#fff;border-radius:99px;font-size:13px;font-weight:700;line-height:20px;min-width:22px;padding:0 6px;text-align:center}
+.bdg:empty{display:none}
+.bdg.w{background:var(--warn);color:light-dark(#fff,#1a1200)}
+.navfoot{margin-top:auto;padding:12px;font-size:13px;color:var(--mut)}
+
+main{padding:22px clamp(16px,2.6vw,36px) 64px;max-width:1760px;width:100%;container-type:inline-size}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.cfctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-bottom:16px}
+.cfctl label{width:190px}
+.cft{font-size:14px;border-collapse:separate;border-spacing:0}
+.cft th,.cft td{padding:8px 10px}
+.cft th{white-space:normal;vertical-align:bottom;line-height:1.25}
+@container (max-width:1240px){.cft{font-size:13px}.cft th,.cft td{padding:7px 6px}.cft th.pc,.cft td.pc{min-width:8.5em}}
+.cft .grp th{text-align:center;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 10px}
+.cft .grp .ga{background:var(--zone)}.cft .grp .gf{background:var(--zone2)}
+.cft .sep{border-left:2px solid var(--line)}
+.cft .pc{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;min-width:10em}
+.cft td.pc b{display:block;font-weight:600;white-space:nowrap}.cft td.pc small{display:block;color:var(--mut);font-size:13px}
+.cft td.past{text-align:center;color:var(--mut);font-size:13px;vertical-align:middle}
+.cft tr.hl td{background:var(--zone2)}
+.cft tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+/* access levels: hide what this user may not change */
+.ro-bank [data-open^="bank:"]:not(.it),.ro-rec [data-open^="rec:"]:not(.it),.ro-rec [data-open="pick:rec"],.ro-pay [data-open^="pay:"]:not(.it),.ro-pay [data-open="pick:pay"],
+.ro-stl [data-open^="stl:"]:not(.it),.ro-loans [data-open^="loan:"]:not(.it),.ro-all #quickBtn,.not-admin .admin-only,.not-admin [data-open="backup"],.not-admin [data-act^="bk:"],.not-admin #backupStatus,.not-admin #start{display:none!important}
+.ro-rec .it[data-open^="rec:"],.ro-pay .it[data-open^="pay:"],.ro-stl .it[data-open^="stl:"]{pointer-events:none}
+.ro-rec #nIn .hint,.ro-pay #nOut .hint{display:none}
+label[hidden]{display:none}
+.urow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) auto minmax(80px,auto);gap:6px 18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.urow:last-child{border-bottom:0}.urow b{font-weight:600}.urow small{display:block;color:var(--mut);font-size:13px}
+.urow .uacc{font-size:15px}
+#usersList .urow{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 8.5em 230px}
+@container (max-width:720px){.urow,#usersList .urow{grid-template-columns:minmax(0,1fr) auto}.urow .uacc{grid-column:1/-1;grid-row:2}#usersList .rowacts{grid-column:1/-1;grid-row:3;justify-content:flex-start}}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px;max-width:900px}
+.rolebadge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--zone2);color:var(--brandT);font-size:13px;font-weight:600;vertical-align:middle}
+.lockbox #lockOut{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.conn{padding:10px max(16px,2.5vw);background:var(--warnBg);color:var(--warn);font-weight:600;font-size:15px}
+.view[hidden]{display:none}
+.panel{background:var(--zone);padding:clamp(16px,2.2vw,24px);margin-top:18px;border-radius:12px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.head p{color:var(--mut);margin:0}
+.head h2{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.mut{color:var(--mut)}.bad{color:var(--out)}.okT{color:var(--in)}.warnT{color:var(--warn)}
+.scroll{overflow-x:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#05466f}
+.btn.danger{color:var(--out);border-color:var(--out)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible,.tile:focus-visible,.chipb:focus-visible,.it:focus-visible,.qa:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--brandT);text-decoration:underline;cursor:pointer;min-height:auto}
+
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:64px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.tog{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;min-height:44px}
+.tog input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--brand)}
+
+.start{background:var(--brand);color:#fff;padding:18px 20px;border-radius:12px;margin-bottom:18px}
+.start h2{color:#fff;margin:0 0 10px}
+.start .acts .btn{background:#fff;color:#04658a;border-color:#fff}
+.hello{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.hello p{color:var(--mut);margin:0;font-weight:500}
+.alerts{margin-top:14px}
+.alerts h2{font-size:16px;margin:0 0 8px}
+.alerts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.al{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 8px 8px 14px;border-radius:8px;font-weight:600;font-size:15px;flex-wrap:wrap;min-height:48px}
+.al.bad{background:var(--outBg);color:var(--out)}
+.al.warn{background:var(--warnBg);color:var(--warn)}
+.allok{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--inBg);color:var(--in);font-weight:600}
+
+.kpi{display:grid;gap:16px;margin-top:18px}
+@container (min-width:880px){.kpi{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.hand{background:linear-gradient(150deg,#0679a0,#05466f 70%);color:#fff;padding:clamp(18px,2.4vw,26px);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.hand h2{color:#fff;margin:0;font-size:17px}
+.hand .big{font-size:clamp(28px,3.8cqi,40px);font-weight:700;line-height:1.05;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hand .big span{font-size:.5em;margin-right:6px;opacity:.85}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid #ffffff44;padding-top:10px}
+.pair span{display:block;font-size:13px;opacity:.88}.pair b{font-size:17px;font-variant-numeric:tabular-nums}
+.chk{font-size:14px;margin:0;opacity:.95}
+.flag{margin:0;padding:7px 10px;font-size:14px;font-weight:600;background:#fff;color:#a32a20;border-radius:6px}
+.flag.ok{color:#00665f}
+.hand .btn{align-self:flex-start;margin-top:auto;background:#fff;color:#04658a;border-color:#fff}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;gap:2px;background:var(--zone);padding:14px 16px;border-radius:12px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+a.tile:hover{border-color:var(--brand)}
+.tile span{font-size:14px;font-weight:600;color:var(--mut)}
+.tile b{font-size:clamp(18px,2.6cqi,26px);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.tile small{font-size:13px;color:var(--mut)}.tile small.bad{color:var(--out);font-weight:600}
+.tile b.bad{color:var(--out)}
+
+.chkp{display:grid;gap:8px 28px}
+@container (min-width:760px){.chkp{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.verdict{margin:14px 0 10px;padding:14px 16px;background:var(--bg);border-radius:8px}
+.verdict b{display:block;font:700 19px/1.25 Montserrat,Inter,sans-serif}
+.verdict span{display:block;font-size:15px;margin-top:4px}
+.verdict.ok{background:var(--inBg);color:var(--in)}.verdict.warn{background:var(--warnBg);color:var(--warn)}.verdict.bad{background:var(--outBg);color:var(--out)}
+.opts{border-top:1px solid var(--line);padding-top:6px}
+.opts p{font-size:13px;color:var(--mut);margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mut);font-size:13px}
+.calc td{padding:6px 0;border-color:transparent;font-size:14px}
+.calc .tot td{font-weight:700;border-top:1px solid var(--ink)}
+.calc .neg td:last-child{color:var(--out)}.calc .pos td:last-child{color:var(--in)}
+.num td,.num th{white-space:nowrap}
+.num tr.hl td{background:var(--zone2)}
+.num td.b,.num tr.b td{font-weight:700}
+
+.duo{display:grid;gap:18px;margin-top:18px}
+.duo>.panel{margin-top:0}
+@container (min-width:720px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sub2{font-size:14px;color:var(--mut);margin:-6px 0 8px}
+ul.up{list-style:none;margin:0;padding:0}
+ul.up li{border-bottom:1px solid var(--line)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 6px;background:none;border:0;border-radius:6px;color:inherit;font:inherit;text-align:left;min-height:48px}
+button.it{cursor:pointer}
+button.it:hover{background:var(--zone2)}
+.it small{display:block;font-size:13px;color:var(--mut)}
+.it .r small.bad{color:var(--out);font-weight:600}.it .r small.warnT{color:var(--warn);font-weight:600}
+.it .w b{font-weight:600}
+.more{display:inline-block;margin-top:10px;font-weight:600;font-size:15px}
+.empty{color:var(--mut);padding:14px 0;margin:0}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+
+.weeks .wk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:4px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.weeks .wh{font-size:13px;font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink)}
+.wk small{display:block;font-size:13px;color:var(--mut)}
+.wk .v{display:block;font-size:15px}
+.wk i{display:block;height:7px;margin-top:3px;border-radius:2px}
+.wk .bi{background:var(--in)}.wk .bo{background:var(--out)}
+.wk .bc{background:var(--brandT);height:12px}.wk .bc.neg{background:var(--out)}
+.wk .cl b{display:block;font-size:16px}
+.wk.now{background:var(--zone2)}
+.wk>*{padding-inline:6px}
+@container (max-width:560px){.weeks .wk{grid-template-columns:1fr 1fr}.wk .wl,.wk .cl{grid-column:1/-1}.weeks .wh{display:none}}
+.liq{display:grid;max-width:720px}
+.liq div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.liq div.t{font-weight:700;border-bottom:2px solid var(--ink)}
+
+.fchips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,1fr);gap:10px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:10px}
+.chipb{display:grid;align-content:start;text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.chipb span{font-size:13px;font-weight:600;color:var(--mut)}
+.chipb b{font-size:22px;line-height:1.2}
+.chipb small{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.chipb.alert b{color:var(--out)}
+.chipb[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff}
+.chipb[aria-pressed=true] span,.chipb[aria-pressed=true] small,.chipb[aria-pressed=true] b{color:#fff}
+.search{max-width:420px;margin-bottom:10px}
+.led{border-top:2px solid var(--ink)}
+.lr{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr) auto;gap:6px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}
+.lr small{display:block;font-size:13px;color:var(--mut)}
+.lr .c1 b{font-weight:600}
+.lr .c4 b{font-size:16px}
+.lr .m{display:none}
+.lh{font-size:13px;font-weight:600;color:var(--mut);padding-block:8px}
+.lr.paid{opacity:.8}
+.rowacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.rowacts .btn{min-height:40px;padding:0 14px;font-size:14px}
+@container (max-width:720px){.lh{display:none}.lr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"a d" "e f"}.c1{grid-area:a}.c4{grid-area:d}.c5{grid-area:e}.c6{grid-area:f}.c2,.c3{display:none}.lr .m{display:block}}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.Paid,.chip.Settled{background:var(--inBg);color:var(--in)}
+.chip.Overdue{background:var(--outBg);color:var(--out)}
+.chip.Partial,.chip.Soon{background:var(--warnBg);color:var(--warn)}
+.chip.Open,.chip.Active{background:var(--zone2);color:var(--brandT)}
+
+.acct{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.5fr) auto;gap:8px 18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.acct:last-child{border-bottom:0}
+.acct b{font-weight:600}.acct small{display:block;color:var(--mut);font-size:13px}
+.acct .ab b{font-size:19px;font-variant-numeric:tabular-nums}
+.acct .ac{font-size:15px}
+@container (max-width:760px){.acct{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acct .ab{text-align:right}.acct .aa{grid-column:1/-1;justify-content:flex-start}}
+.tiles4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:6px}
+.tiles4 .tile{background:var(--zone)}
+
+dialog{border:0;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#041019b3}
+.dw{display:flex;flex-direction:column;max-height:calc(100dvh - 20px)}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--brand);color:#fff}
+dialog header h2{margin:0;color:#fff;font-size:19px}
+dialog .x{background:none;border:0;color:#fff;font-size:28px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.fbody{padding:18px 20px;overflow:auto}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fgrid .wide{grid-column:1/-1}
+.fgrid label{align-content:start}
+.req{color:var(--out)}
+dialog footer{display:flex;gap:8px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+dialog footer .sp{flex:1}
+.err{color:var(--out);font-weight:600;margin:10px 0 0;min-height:1em}
+.sub{margin-top:16px}
+.sub h3{font-size:16px;margin:0 0 6px}
+.sub table td{padding:6px 4px}
+.sumbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--zone);padding:12px 14px;border-radius:8px;margin-bottom:16px}
+.sumbox span{display:block;font-size:13px;color:var(--mut)}.sumbox b{font-variant-numeric:tabular-nums}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qa{display:grid;align-content:start;gap:2px;text-align:left;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font:inherit;cursor:pointer;min-height:76px}
+.qa b{font-size:16px}.qa small{font-size:13px;color:var(--mut)}
+.qa.in{background:var(--inBg)}.qa.in b{color:var(--in)}
+.qa.out{background:var(--outBg)}.qa.out b{color:var(--out)}
+.qa:hover{border-color:var(--brand)}
+.pick{list-style:none;margin:12px 0 0;padding:0;max-height:52dvh;overflow:auto}
+.pick li{border-bottom:1px solid var(--line)}
+.rads{display:grid;gap:8px;margin-top:10px}
+.rad{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:400;font-size:15px}
+.rad input,.mvi input{width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:var(--brand)}
+.rad b{display:block;font-weight:600}
+.rad:has(input:checked){border-color:var(--brand);background:var(--zone)}
+.rad.off{opacity:.6;cursor:default}
+.bkn{margin:10px 0 0;font-size:14px}
+.bkn.warnT,.bkn.okT{font-weight:600}
+.mv{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.mv h3{font-size:16px;margin:0 0 4px}
+.mvl{list-style:none;margin:8px 0 0;padding:0}
+.mvl li{border-top:1px solid var(--line);padding:6px 0}
+.mvi{display:flex;align-items:center;gap:10px;font-weight:400;cursor:pointer;min-height:44px}
+.mvi .w{flex:1;min-width:0}.mvi small{display:block;color:var(--mut);font-size:13px}
+.mvi .r{text-align:right;font-variant-numeric:tabular-nums}
+.mvi .r small.okT{color:var(--in);font-weight:600}
+.mva{margin:2px 0 4px 30px;max-width:240px}
+.mvsum{margin:8px 0 0;font-weight:600;font-size:14px}
+.mvh{background:var(--zone);padding:10px 12px;border-radius:8px;margin:0 0 4px}
+.alb{display:flex;gap:8px;flex-wrap:wrap}
+.sugw{position:relative}
+.sug{position:absolute;left:0;right:0;z-index:5;margin:0;padding:4px;list-style:none;max-height:236px;overflow:auto;background:var(--bg);border:1px solid var(--brand);border-radius:8px;box-shadow:0 8px 24px #00000033;font-weight:400}
+.sug[hidden],#partyHint:empty{display:none}
+.sug li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:6px;font-size:15px;cursor:pointer}
+.sug li span{min-width:0;overflow-wrap:anywhere}.sug li small{flex:0 1 auto;text-align:right}
+.sug li:hover{background:var(--zone)}.sug li[aria-selected=true]{background:var(--zone2);font-weight:600}
+#sysAdd[hidden]{display:none}#sysSeg{margin-bottom:16px}#sysSeg button span{margin-left:6px;font-weight:400}
+#sysList .urow{grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 7em auto}
+#sysList .urow .uacc span{display:block}
+@container (max-width:720px){#sysList .urow{grid-template-columns:minmax(0,1fr) auto}#sysList .urow .uacc,#sysList .urow .uuse{grid-column:1/-1;grid-row:auto}#sysList .urow .rowacts{grid-column:2;grid-row:1}}
+@media(max-width:420px){#sysSeg{display:flex}#sysSeg button{flex:1 1 auto;padding:0 8px}}
+.ctr{display:grid;grid-template-columns:minmax(0,1fr) 7.5em auto;gap:8px;align-items:end;margin-bottom:10px}
+.ctr .btn{min-height:44px}
+#dupHint:empty,#dueHint:empty{display:none}
+#dupHint.bad,#dupHint.warnT{font-weight:600}
+#f-no[aria-invalid=true]{border-color:var(--out)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;z-index:50;max-width:calc(100vw - 24px)}
+#toast[hidden]{display:none}
+#toast button{background:none;border:1px solid currentColor;color:inherit;font:600 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;cursor:pointer}
+#toast.bad{background:var(--out);color:#fff}
+
+@media(max-width:899px){
+ .shell{grid-template-columns:minmax(0,1fr);background:none}
+ nav.side{position:fixed;inset:auto 0 0 0;height:auto;overflow:visible;flex-direction:row;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:var(--bg);z-index:20;box-shadow:0 -4px 16px #0000001a}
+ nav.side a{flex:1 1 0;flex-direction:column;gap:2px;padding:6px 2px;font-size:13px;min-height:54px;justify-content:center;text-align:center}
+ nav.side .l{display:none}nav.side .l2{display:block;white-space:nowrap}
+ nav.side .navusers,nav.side .navsys{display:none}
+ nav.side .bdg{position:absolute;top:2px;left:calc(50% + 6px);margin:0;font-size:13px;line-height:18px;min-width:20px}
+ .navfoot{display:none}
+ main{padding-bottom:110px}
+ #toast{bottom:84px}
+}
+@media(max-width:620px){.bt{display:none}.topbar .lg1{height:36px}.topbar .lg2{height:38px;width:38px}#quickBtn .s{display:inline}#quickBtn .lgx{display:none}.topbar{gap:10px}}
+@media(max-width:560px){.fgrid,.two{grid-template-columns:1fr}.fgrid .wide{grid-column:auto}.qgrid{grid-template-columns:1fr}.sumbox{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.empty{padding-inline-start:0}.stack td.empty::before{display:none}.stack .rowacts{justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){.wk i{transition:width .3s}html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="lock" class="lock">
+  <form id="lockForm" class="lockbox" novalidate>
+    <div class="lgs"><img class="lg1" src="cyrox-logo.jpg" alt="Cyrox, innovation with purpose" width="582" height="173"><img class="lg2" src="divine-extracts-logo.png" alt="Divine Extracts" width="447" height="447"></div>
+    <h1 id="lockTitle">Cash flow management</h1>
+    <p id="lockMsg">Connecting…</p>
+    <div id="lockFields" hidden>
+      <label for="lgEmail">User name<input id="lgEmail" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></label>
+      <label for="lgPass">Password<input id="lgPass" type="password" autocomplete="current-password"></label>
+    </div>
+    <div id="newFields" hidden>
+      <label for="npA">New password<input id="npA" type="password" autocomplete="new-password"></label>
+      <label for="npB">Type it again<input id="npB" type="password" autocomplete="new-password"></label>
+    </div>
+    <p class="err" id="lockErr" role="alert"></p>
+    <button class="btn primary" id="lockBtn" type="submit" hidden>Sign in</button>
+    <button class="btn" id="lockOut" type="button" hidden>Sign out</button>
+    <button class="lnk" id="forgotBtn" type="button" hidden>Forgot password?</button>
+    <p class="note" id="lockNote" hidden>First time here? Use the user name and password the administrator gave you. You then create your own password. The administrator signs in with their email.</p>
+  </form>
+</div>
+<div id="busy" role="status" hidden>Saving…</div>
+<header class="topbar">
+  <div class="brand">
+    <img class="lg1" src="cyrox-logo.jpg" alt="Cyrox, innovation with purpose" width="582" height="173">
+    <div class="bt"><b>Cash flow management</b><small>Cyrox Natural Extract (Pvt) Ltd · all amounts in LKR</small></div>
+  </div>
+  <button class="btn primary" id="quickBtn" type="button" data-open="menu"><span aria-hidden="true">+</span> <span class="lgx">New entry</span><span class="s">New</span></button>
+  <img class="lg2" src="divine-extracts-logo.png" alt="Divine Extracts" width="447" height="447">
+</header>
+<div class="brandline"></div>
+<div id="conn" class="conn" role="status" hidden></div>
+<div class="shell">
+<nav class="side" id="tabs" aria-label="Sections">
+  <a href="#dashboard"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="l">Dashboard</span><span class="l2">Home</span><i class="bdg" id="bd-dashboard"></i></a>
+  <a href="#bank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4zM5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/></svg><span class="l">Bank and cash</span><span class="l2">Bank</span><i class="bdg w" id="bd-bank"></i></a>
+  <a href="#receivables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 9.5l5 5 5-5M4 16v4h16v-4"/></svg><span class="l">To receive</span><span class="l2">Receive</span><i class="bdg" id="bd-receivables"></i></a>
+  <a href="#payables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M7 8l5-5 5 5M4 16v4h16v-4"/></svg><span class="l">To pay</span><span class="l2">Pay</span><i class="bdg" id="bd-payables"></i></a>
+  <a href="#loans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="l">Loans and STL</span><span class="l2">Loans</span><i class="bdg" id="bd-loans"></i></a>
+  <a href="#cashflow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-6M20 20V9"/></svg><span class="l">Cash flow report</span><span class="l2">Reports</span><i class="bdg"></i></a>
+  <a href="#system" class="navsys"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h8M18 18h2"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg><span class="l">System Management</span><span class="l2">System</span><i class="bdg"></i></a>
+  <a href="#users" class="admin-only navusers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg><span class="l">Users and access</span><span class="l2">Users</span><i class="bdg"></i></a>
+  <div class="navfoot"><div id="whoami" class="sync"></div><div id="syncStatus" class="sync"></div><div id="backupStatus" class="sync"></div><p>Cyrox Natural Extract (Pvt) Ltd<br><button type="button" class="lnk" data-open="backup">Backup and restore</button> · <button type="button" class="lnk" data-open="lock">Sign out</button></p></div>
+</nav>
+<main>
+
+<section id="v-dashboard" class="view" aria-label="Dashboard">
+  <div id="start" class="start" hidden>
+    <h2>Start here</h2>
+    <p>Add your bank accounts and cash in hand first, so the app knows how much money you have now.</p>
+    <div class="acts"><button class="btn" type="button" data-open="bank:new">Add a bank account</button><button class="btn" type="button" data-open="stl:new">Add an STL</button><button class="btn" type="button" data-open="loan:new">Add a loan</button></div>
+  </div>
+  <div class="hello"><h1>Today's cash position</h1><p id="today"></p></div>
+  <div id="alerts" class="alerts"></div>
+  <div class="kpi">
+    <article id="hand" class="hand"><h2>Money in hand now</h2><p class="big">Loading…</p></article>
+    <div id="tiles" class="tiles"></div>
+  </div>
+  <article class="panel">
+    <h2>Can I make this payment?</h2>
+    <div class="chkp">
+      <div>
+        <div class="two">
+          <label for="reqAmt">Amount needed (LKR)<input id="reqAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="500000"></label>
+          <label for="reqDate">Needed on<input id="reqDate" type="date"></label>
+        </div>
+        <div id="verdict" class="verdict"></div>
+        <div class="opts">
+          <label class="tog" for="optOverdue"><input type="checkbox" id="optOverdue"> Count overdue receivables as money coming in</label>
+          <label class="tog" for="optOD"><input type="checkbox" id="optOD"> Use approved overdraft limits if needed</label>
+          <p id="optNote">These two settings apply to every forecast in the app.</p>
+        </div>
+      </div>
+      <table id="reqCalc" class="calc"></table>
+    </div>
+  </article>
+  <div class="duo">
+    <article class="panel"><h2>Coming in</h2><p class="sub2" id="inSub"></p><div id="nIn"></div></article>
+    <article class="panel"><h2>Going out</h2><p class="sub2" id="outSub"></p><div id="nOut"></div></article>
+  </div>
+  <article class="panel">
+    <h2>What will I receive and what must I pay</h2>
+    <div class="scroll"><table id="hz" class="num"></table></div>
+    <p class="note">Amounts add up from today. Projected balance = money in hand now + money to receive − money to pay. Overdue supplier payments and matured STLs count as payable now.</p>
+  </article>
+  <article class="panel" id="weeksPanel">
+    <h2 id="wkTitle">Next 13 weeks</h2>
+    <div id="weeks" class="weeks"></div>
+    <p class="note">Calendar weeks, Monday to Sunday. Money out = supplier payments + STL and loan repayments.</p>
+  </article>
+  <article class="panel"><h2>Liquidity position</h2><div id="liq" class="liq"></div></article>
+</section>
+
+<section id="v-bank" class="view" aria-label="Bank and cash" hidden>
+  <div class="head">
+    <div><h1>Bank and cash</h1><p id="bankSum">Every bank account, plus cash in hand.</p></div>
+    <div class="acts"><button class="btn" type="button" data-open="bank:new">+ Add account</button><button class="btn primary" type="button" data-open="bank:all">Update balances</button></div>
+  </div>
+  <div id="bankTiles" class="tiles4"></div>
+  <article class="panel"><div id="bankList"></div></article>
+  <p class="note">Check your accounts each day and press “Update balances” to enter them all at once. Today's date and the current time are filled in for you.</p>
+</section>
+
+<section id="v-receivables" class="view" aria-label="To receive" hidden>
+  <div class="head">
+    <div><h1>To receive</h1><p>Customer invoices and the money received against them.</p></div>
+    <div class="acts"><button class="btn" type="button" data-open="cust:list">Customers</button><button class="btn" type="button" data-open="rec:new">+ New invoice</button><button class="btn primary" type="button" data-open="pick:rec">Record money received</button></div>
+  </div>
+  <div id="recChips" class="fchips" role="group" aria-label="Show"></div>
+  <label class="search" for="recQ">Search<input id="recQ" type="search" placeholder="Customer, category, invoice no. or note" autocomplete="off"></label>
+  <div id="recList" class="led"></div>
+  <p class="hint">The status changes by itself. When a customer pays, press Receive on that invoice. If they promise a new date, press Edit and change the expected payment date.</p>
+  <div class="acts" style="margin-top:12px"><button class="btn" type="button" data-export="rec">Export as CSV</button></div>
+</section>
+
+<section id="v-payables" class="view" aria-label="To pay" hidden>
+  <div class="head">
+    <div><h1>To pay</h1><p>Supplier bills and the payments made against them.</p></div>
+    <div class="acts"><button class="btn" type="button" data-open="sup:list">Suppliers</button><button class="btn" type="button" data-open="pay:new">+ New bill</button><button class="btn primary" type="button" data-open="pick:pay">Record payment made</button></div>
+  </div>
+  <div id="payChips" class="fchips" role="group" aria-label="Show"></div>
+  <label class="search" for="payQ">Search<input id="payQ" type="search" placeholder="Supplier, bill no. or note" autocomplete="off"></label>
+  <div id="payList" class="led"></div>
+  <p class="hint">The status changes by itself. When you pay a supplier, press Pay on that bill. To pay later, press Edit and change the planned payment date.</p>
+  <div class="acts" style="margin-top:12px"><button class="btn" type="button" data-export="pay">Export as CSV</button></div>
+</section>
+
+<section id="v-loans" class="view" aria-label="Loans and STL" hidden>
+  <div class="head"><div><h1>Loans and STL</h1><p>Short-term loans and term loans are kept in two separate sections.</p></div></div>
+  <div id="loanTiles" class="tiles4"></div>
+  <article class="panel" id="sec-stl">
+    <div class="head"><h2>Short-term loans (STL)</h2><button class="btn primary" type="button" data-open="stl:new">+ New STL</button></div>
+    <div class="scroll"><table id="stlTable" class="stack"></table></div>
+    <p class="note">Interest = loan amount × rate × days ÷ 365, unless you enter the interest advised by the bank. The full amount (principal + interest) is forecast on the maturity date.</p>
+  </article>
+  <article class="panel" id="sec-loans">
+    <div class="head"><h2>Term loans and leases</h2><button class="btn primary" type="button" data-open="loan:new">+ New loan</button></div>
+    <div class="scroll"><table id="loanTable" class="stack"></table></div>
+    <p class="note">Installment dates come from the first installment date, the number of installments and the frequency. Installments dated before today are treated as already paid (debited from your bank), so only future ones are forecast.</p>
+  </article>
+</section>
+
+<section id="v-cashflow" class="view" aria-label="Cash flow report" hidden>
+  <div class="head">
+    <div><h1>Cash flow report</h1><p>Actual money received and paid, plus the forecast and projected bank balance from today.</p></div>
+    <div class="acts"><button class="btn" type="button" data-export="cf">Export as CSV</button></div>
+  </div>
+  <div class="cfctl">
+    <div class="seg" id="cfSeg" role="group" aria-label="Period"><button type="button" data-p="day">Daily</button><button type="button" data-p="week">Weekly</button><button type="button" data-p="month">Monthly</button></div>
+    <label for="cfFrom">From<input id="cfFrom" type="date"></label>
+    <label for="cfN">Show<select id="cfN"></select></label>
+  </div>
+  <div class="scroll"><table id="cfTable" class="cft"></table></div>
+  <p class="note">Actual = what you recorded as received and paid, by date. Forecast = amounts still outstanding, by expected date, from today onwards.</p>
+</section>
+
+<section id="v-system" class="view" aria-label="System Management" hidden>
+  <div class="head">
+    <div><h1>System Management</h1><p id="sysIntro"></p></div>
+    <div class="acts"><button class="btn primary" type="button" id="sysAdd" data-open="cust:new">+ Add customer</button></div>
+  </div>
+  <div class="seg" id="sysSeg" role="group" aria-label="Show"></div>
+  <label class="search" for="sysQ">Search<input id="sysQ" type="search" autocomplete="off"></label>
+  <article class="panel"><div id="sysList"></div></article>
+  <p class="hint" id="sysHint"></p>
+</section>
+
+<section id="v-users" class="view admin-only" aria-label="Users and access" hidden>
+  <div class="head">
+    <div><h1>Users and access</h1><p>Only you, the administrator, can see this page and decide who can see or change the records.</p></div>
+    <div class="acts"><button class="btn primary" type="button" data-open="user:new">+ Add user</button></div>
+  </div>
+  <article class="panel"><div id="usersList"></div></article>
+  <article class="panel">
+    <h2>How sign-ins work</h2>
+    <ol class="steps">
+      <li><b>New user:</b> press <b>+ Add user</b>, type their name and a user name, and choose what they can do. The first password is the same as the user name. For your Managing Director, choose <b>View only</b>.</li>
+      <li><b>First sign-in:</b> send them the link <b id="appLink"></b> and their user name. After signing in they must create their own password before they can see anything. You never see that password.</li>
+      <li><b>Forgotten password:</b> press <b>Reset password</b>. Their password becomes their user name again, they are signed out on every device, and they create a new password at the next sign-in.</li>
+      <li><b>Stop access:</b> press <b>Edit</b> and choose <b>Switched off</b>, or <b>Delete</b> them. It takes effect at once, on every device.</li>
+    </ol>
+    <p class="note">Until someone creates their own password, anyone who knows their user name could sign in as them. Tell them the user name privately and ask them to sign in the same day.</p>
+  </article>
+</section>
+
+</main>
+</div>
+<dialog id="dlg" aria-label="Form"></dialog>
+<script src="firebase-config.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<div id="toast" role="status" hidden></div>
+<datalist id="dl-cat"></datalist><datalist id="dl-nat"></datalist>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const byId = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) ? n : 0; };
+const r2 = n => Math.round(n * 100) / 100;
+const money = n => { n = r2(n); const s = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); return n < 0 ? '(' + s + ')' : s; };
+const dash = n => Math.abs(n) < 0.005 ? '–' : money(n);
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => ymd(new Date());
+const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const addM = (s, n) => { const [y, m, d] = s.split('-').map(Number); const x = new Date(y, m - 1 + n, 1); x.setDate(Math.min(d, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return ymd(x); };
+const dd = (a, b) => Math.round((pd(a) - pd(b)) / 864e5);
+const mon = s => addD(s, -((pd(s).getDay() + 6) % 7));
+const fd = (s, o = {day: '2-digit', month: 'short', year: 'numeric'}) => isDate(s) ? pd(s).toLocaleDateString('en-GB', o) : '';
+const fds = s => fd(s, {day: '2-digit', month: 'short'});
+const fdw = s => fd(s, {weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'});
+const t12 = hm => { if (!/^\d{1,2}:\d{2}/.test(hm || '')) return ''; let [h, m] = hm.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + pad(m) + ' ' + ap; };
+const stampTxt = s => { if (!s) return ''; const [d, h] = s.split('T'); return fdw(d) + (h && h !== '00:00' ? ', ' + t12(h) : ''); };
+const daysTxt = n => n === 0 ? 'today' : n > 0 ? 'in ' + n + ' day' + (n === 1 ? '' : 's') : -n + ' day' + (n === -1 ? '' : 's') + ' overdue';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const isoWk = s => { const d = pd(s); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const y = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - y) / 864e5 - 3 + (y.getDay() + 6) % 7) / 7); };
+
+const VIEWS = ['dashboard', 'bank', 'receivables', 'payables', 'loans', 'cashflow', 'system', 'users'];
+/* Access: this account is always the administrator (the same id is written into firestore.rules). Everyone else
+   needs a member record that the administrator creates on the Users and access page. */
+const ADMIN_UID = '8mmPFyVxfVYZLimYcIttLv1JQ0C3', COMPANY = 'cyrox';
+const SECTIONS = [['bank', 'Bank and cash'], ['rec', 'To receive'], ['pay', 'To pay'], ['stl', 'Short-term loans'], ['loans', 'Loans']];
+const ACCESS = [['viewer', 'View only: sees everything, changes nothing'], ['editor', 'Can edit everything'], ['custom', 'Custom: choose for each section']];
+let ME = {role: null, perm: {}, name: ''};
+const isAdmin = () => ME.role === 'admin';
+const can = c => ME.role === 'admin' || ME.role === 'editor' || (ME.role === 'custom' && c !== 'settings' && ME.perm?.[c] === 'edit');
+const canAny = () => ME.role === 'admin' || ME.role === 'editor' || (ME.role === 'custom' && SECTIONS.some(([c]) => ME.perm?.[c] === 'edit'));
+const roleName = r => ({admin: 'Administrator', viewer: 'View only', editor: 'Can edit everything', custom: 'Custom access'})[r] || '';
+const COLS = ['bank', 'rec', 'pay', 'stl', 'loans', 'cust', 'sup', 'cats'];
+const FREQ = {Monthly: 1, Quarterly: 3, 'Semi-annual': 6, Annual: 12};
+const ACC_TYPES = ['Current account', 'Savings account', 'Fixed deposit', 'Foreign currency account', 'Cash in hand', 'Petty cash', 'Other'];
+const CURR = ['LKR', 'USD', 'EUR', 'GBP', 'AUD', 'JPY', 'INR', 'CNY', 'AED'];
+const LOAN_TYPES = ['Term loan', 'Leasing', 'Project loan', 'Vehicle loan', 'Housing loan', 'Other'];
+const METHODS = ['Bank transfer', 'Cheque', 'Cash', 'Card', 'Online payment', 'Other'];
+const STATUS = {Open: 'Not paid yet', Partial: 'Part paid', Overdue: 'Overdue', Paid: 'Paid'};
+const DEFN = {day: 45, week: 26, month: 18};
+const NOPT = {day: [31, 45, 60, 90, 120], week: [13, 26, 39, 52], month: [12, 18, 24, 36]};
+const QUICK = [['pick:rec', 'Money received', 'A customer paid an invoice', 'in'], ['pick:pay', 'Payment made', 'You paid a supplier bill', 'out'],
+  ['bank:all', 'Bank balances', "Enter today's balances"], ['rec:new', 'New sales invoice', 'Money a customer will pay you'],
+  ['pay:new', 'New supplier bill', 'Money you must pay a supplier'], ['stl:new', 'New short-term loan', 'An STL drawn from a bank'],
+  ['loan:new', 'New loan or lease', 'Repaid in installments'], ['bank:new', 'New bank account', 'Or cash in hand, petty cash'],
+  ['system', 'System Management', 'Customers, suppliers and categories'], ['backup', 'Backup and restore', 'Google Drive backup, download or restore'], ['users', 'Users and access', 'Who can see or change the records'], ['lock', 'Sign out', 'Ask for the password again']];
+
+const S = {bank: [], rec: [], pay: [], stl: [], loans: [], cust: [], sup: [], cats: [], set: {}, got: new Set(), db: null, conn: 'connecting'};
+const U = {view: 'dashboard', reqAmt: '', reqDate: '', recQ: '', recF: 'open', payQ: '', payF: 'open', cfP: 'week', cfFrom: '', cfN: '', sysT: 'cust', sysQ: '', dlg: null};
+let M = null, pendingDlg = null, toastTimer = 0, lastDay = today();
+
+/* ---------- calculations ---------- */
+function bankInfo(a) {
+  const cur = a.currency || 'LKR', has = a.balance !== '' && a.balance != null, bal = num(a.balance), rate = num(a.rate);
+  const lkr = cur === 'LKR' ? bal : rate ? bal * rate : 0;
+  return {...a, cur, has, bal, rate, lkr: has ? lkr : 0, needRate: has && cur !== 'LKR' && !rate, od: num(a.od)};
+}
+function invInfo(x, t) {
+  const pays = Array.isArray(x.payments) ? x.payments : [];
+  const paid = sum(pays, p => num(p.amount)), amt = num(x.amount), bal = Math.max(0, r2(amt - paid));
+  const cash = isDate(x.expected) ? x.expected : isDate(x.due) ? x.due : isDate(x.date) ? x.date : t;
+  const status = bal <= 0 ? 'Paid' : cash < t ? 'Overdue' : paid > 0 ? 'Partial' : 'Open';
+  const last = pays.map(p => p.date).filter(isDate).sort().pop() || '';
+  return {...x, party: x.party || '', no: x.no || '', date: x.date || '', pays, paid, amt, bal, cash, status, last};
+}
+function stlInfo(x, t) {
+  const amt = num(x.amount), rate = num(x.rate);
+  const days = isDate(x.drawn) && isDate(x.maturity) ? Math.max(0, dd(x.maturity, x.drawn)) : 0;
+  const interest = x.interest !== '' && x.interest != null ? num(x.interest) : r2(amt * rate / 100 * days / 365);
+  const total = amt + interest, settled = x.status === 'Settled' || x.status === 'Rolled over';
+  const os = settled ? 0 : Math.max(0, r2(total - num(x.repaid)));
+  return {...x, amt, rate, days, interest, total, os, toGo: os > 0 && isDate(x.maturity) ? dd(x.maturity, t) : null};
+}
+function loanInfo(x, t) {
+  const n = Math.max(0, Math.floor(num(x.count))), m = FREQ[x.freq] || 1, inst = num(x.inst), ok = isDate(x.first) && n > 0;
+  let paid = 0;
+  if (ok) while (paid < n && addM(x.first, paid * m) < t) paid++;
+  if (x.status === 'Settled') paid = n;
+  const rem = n - paid, rr = num(x.rate) / 100 * m / 12;
+  const dates = []; if (ok) for (let k = paid; k < n; k++) dates.push(addM(x.first, k * m));
+  const est = rr > 0 ? inst * (1 - Math.pow(1 + rr, -rem)) / rr : rem * inst;
+  const capital = x.status === 'Settled' ? 0 : x.capital !== '' && x.capital != null ? num(x.capital) : r2(est);
+  return {...x, n, m, inst, paid, rem, dates, next: dates[0] || '', last: ok ? addM(x.first, (n - 1) * m) : '', remPay: rem * inst, capital, ok, est: x.status !== 'Settled' && rem > 0 && (x.capital === '' || x.capital == null)};
+}
+function model() {
+  const t = today(), t6 = addD(t, 6), t29 = addD(t, 29);
+  const bank = S.bank.map(bankInfo).sort((a, b) => String(a.bank || '').localeCompare(String(b.bank || '')));
+  const rec = S.rec.map(x => invInfo(x, t)), pay = S.pay.map(x => invInfo(x, t));
+  const stl = S.stl.map(x => stlInfo(x, t)), loans = S.loans.map(x => loanInfo(x, t));
+  const debt = [];
+  stl.forEach(s => { if (s.os > 0 && isDate(s.maturity)) debt.push({date: s.maturity, amount: s.os, lender: s.bank || '', ref: s.ref || '', kind: 'STL maturity', src: 'stl', id: s.id}); });
+  loans.forEach(l => l.dates.forEach(d => debt.push({date: d, amount: l.inst, lender: l.bank || '', ref: l.ref || '', kind: 'Loan installment', src: 'loan', id: l.id})));
+  debt.sort((a, b) => a.date.localeCompare(b.date));
+  const inR = (f, e) => sum(rec, x => x.bal > 0 && x.cash >= f && (!e || x.cash <= e) ? x.bal : 0);
+  const outR = (f, e) => sum(pay, x => x.bal > 0 && x.cash >= f && (!e || x.cash <= e) ? x.bal : 0);
+  const debtR = (f, e) => sum(debt, x => x.date >= f && (!e || x.date <= e) ? x.amount : 0);
+  const overIn = sum(rec, x => x.status === 'Overdue' ? x.bal : 0), overOut = sum(pay, x => x.status === 'Overdue' ? x.bal : 0);
+  const overDebt = sum(debt, x => x.date < t ? x.amount : 0);
+  const cash = sum(bank, a => a.lkr), od = sum(bank, a => a.od);
+  const base = cash + (S.set.countOverdue ? overIn : 0) - overOut - overDebt;
+  const proj = e => base + inR(t, e) - outR(t, e) - debtR(t, e);
+  const withBal = bank.filter(a => a.has);
+  const stamps = withBal.filter(a => isDate(a.checkedDate)).map(a => a.checkedDate + 'T' + (a.checkedTime || '00:00')).sort();
+  const w0 = mon(t), W = [];
+  for (let i = 0; i < 13; i++) { const s = addD(w0, 7 * i), e = addD(s, 6), f = s < t ? t : s; W.push({s, e, i: inR(f, e), o: outR(f, e) + debtR(f, e), c: proj(e)}); }
+  const low = W.reduce((a, w) => w.c < a.c ? w : a, W[0]);
+  return {t, t6, t29, bank, rec, pay, stl, loans, debt, inR, outR, debtR, overIn, overOut, overDebt, cash, od, base, proj, W, low,
+    recTot: sum(rec, x => x.bal), payTot: sum(pay, x => x.bal), stlTot: sum(stl, x => x.os), loanCap: sum(loans, x => x.capital),
+    loan30: sum(debt, x => x.src === 'loan' && x.date >= t && x.date <= t29 ? x.amount : 0),
+    stl30: sum(debt, x => x.src === 'stl' && x.date >= t && x.date <= t29 ? x.amount : 0),
+    latest: stamps[stamps.length - 1] || '', oldest: stamps[0] || '', stale: withBal.filter(a => a.checkedDate !== t).length, nAcc: withBal.length};
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  M = model();
+  rNav(); rDash(); rBank(); rLedger('rec'); rLedger('pay'); rLoansView(); rCF(); rLists(); rSys(); rUsers();
+  byId('optOverdue').checked = !!S.set.countOverdue; byId('optOD').checked = !!S.set.useOD;
+  const ready = S.got.has('set') && !!S.db && can('settings');
+  byId('optOverdue').disabled = !ready; byId('optOD').disabled = !ready;
+  byId('optNote').textContent = S.db && !can('settings') ? 'These two settings apply to every forecast in the app. Only the administrator or a user who can edit everything can change them.' : 'These two settings apply to every forecast in the app.';
+}
+function applyRole() {
+  const b = document.body.classList;
+  b.toggle('not-admin', !isAdmin());
+  for (const [c] of SECTIONS) b.toggle('ro-' + c, !can(c));
+  b.toggle('ro-all', !canAny());
+  const w = byId('whoami');
+  w.innerHTML = user && ME.role ? `<b>${esc(ME.name || user.email || '')}</b>${esc(roleName(ME.role))}` : '';
+  if (U.view === 'users' && !isAdmin()) route('dashboard');
+}
+function accessText(m) {
+  if (m.role === 'editor') return 'Can edit everything';
+  if (m.role === 'custom') { const ed = SECTIONS.filter(([c]) => m.perm?.[c] === 'edit').map(x => x[1]); return ed.length ? 'Sees everything; can edit ' + ed.join(', ') : 'View only'; }
+  return 'View only: sees everything, changes nothing';
+}
+function rUsers() {
+  const el = byId('usersList'); if (!el || !isAdmin()) return;
+  const L = (S.members || []).slice().sort((a, b) => String(a.name || a.username).localeCompare(String(b.name || b.username)));
+  const pwDay = m => { const t = m.pwAt?.toDate?.(); return t ? 'Own password since ' + fd(ymd(t)) : 'Has their own password'; };
+  el.innerHTML = `<div class="urow"><div><b>${esc(user?.email || '')}</b><small>You</small></div><div class="uacc">Administrator: full control of all records, users and backups</div><div><span class="chip Paid">Active</span></div><div></div></div>` +
+    (L.length ? L.map(m => `<div class="urow"><div><b>${esc(m.name || m.username)}</b><small>User name: ${esc(m.username)}</small></div><div class="uacc">${esc(accessText(m))}<small>${esc(m.first ? 'Has not signed in with the first password yet' : pwDay(m))}</small></div><div><span class="chip ${m.active === false ? 'Overdue' : m.first ? 'Soon' : 'Paid'}">${m.active === false ? 'Switched off' : m.first ? 'Not signed in yet' : 'Active'}</span></div><div class="rowacts"><button class="btn" type="button" data-open="user:reset:${esc(m.id)}">Reset password</button><button class="btn" type="button" data-open="user:edit:${esc(m.id)}">Edit</button></div></div>`).join('')
+      : '<p class="empty">No other users yet. Press “+ Add user” to give someone access.</p>');
+}
+function rNav() {
+  const oR = M.rec.filter(x => x.status === 'Overdue').length, oP = M.pay.filter(x => x.status === 'Overdue').length;
+  const mat = M.stl.filter(s => s.os > 0 && s.toGo < 0).length;
+  const set = (id, n, tip) => { const e = byId(id); e.textContent = n || ''; e.title = n ? tip : ''; };
+  set('bd-receivables', oR, plural(oR, 'overdue invoice')); set('bd-payables', oP, plural(oP, 'overdue bill'));
+  set('bd-bank', M.stale, plural(M.stale, 'account') + ' not checked today'); set('bd-loans', mat, plural(mat, 'matured STL'));
+}
+function alerts() {
+  const A = [], t = M.t;
+  const oR = M.rec.filter(x => x.status === 'Overdue'), oP = M.pay.filter(x => x.status === 'Overdue');
+  if (BK.off) A.push(['warn', 'Automatic Google Drive backup is not set up on this computer', 'Set it up', 'act', 'bk:choose']);
+  if (BK.paused) A.push(['warn', 'Google Drive backup is paused', 'Resume', 'act', 'bk:resume']);
+  if (M.stale) A.push(['warn', `${plural(M.stale, 'bank account')} not checked today`, 'Update balances', 'open', 'bank:all']);
+  if (can('rec')) openRises().forEach(m => A.push(['warn', `LKR ${money(m.left)} came into ${m.name} (balance checked ${stampTxt(m.stamp)}) but no invoice is marked received for it, so the forecast counts it twice`,
+    'Which invoice?', 'act', `mv:pick:${m.acct}:${m.stamp.replace(':', '.')}`, ...(can('bank') ? ['Not an invoice', 'act', `mv:ok:${m.acct}:${m.stamp.replace(':', '.')}`] : [])]));
+  if (oR.length) A.push(['bad', `${plural(oR.length, 'customer invoice')} overdue: LKR ${money(sum(oR, x => x.bal))}`, 'See them', 'act', 'go:receivables:Overdue']);
+  if (oP.length) A.push(['bad', `${plural(oP.length, 'supplier bill')} overdue: LKR ${money(sum(oP, x => x.bal))}`, 'See them', 'act', 'go:payables:Overdue']);
+  M.stl.filter(s => s.os > 0 && s.toGo !== null && s.toGo < 0).forEach(s => A.push(['bad', `STL ${s.ref || ''} from ${s.bank || 'bank'} matured ${plural(-s.toGo, 'day')} ago: LKR ${money(s.os)}`, 'Record repayment', 'open', 'stl:repay:' + s.id]));
+  M.stl.filter(s => s.os > 0 && s.toGo !== null && s.toGo >= 0 && s.toGo <= 7).forEach(s => A.push(['warn', `STL ${s.ref || ''} from ${s.bank || 'bank'} matures ${s.toGo === 0 ? 'today' : 'on ' + fd(s.maturity)}: LKR ${money(s.os)}`, 'See STL', 'act', 'go:stl']));
+  const dueOut = M.pay.filter(x => x.bal > 0 && x.cash >= t && x.cash <= M.t6);
+  if (dueOut.length) A.push(['warn', `${plural(dueOut.length, 'supplier bill')} to pay in the next 7 days: LKR ${money(sum(dueOut, x => x.bal))}`, 'See them', 'act', 'go:payables:week']);
+  if (M.low && M.low.c < 0) A.push(['bad', `Cash runs short by LKR ${money(-M.low.c)} in the week of ${fd(M.low.s)}`, 'See forecast', 'act', 'scroll:weeksPanel']);
+  return A;
+}
+function upItems(L, t) {
+  return L.length ? `<ul class="up">${L.map(i => { const days = dd(i.date, t), inner = `<span class="w"><b>${esc(i.who)}</b><small>${esc(i.what)}</small></span><span class="r"><b>${money(i.amt)}</b><small class="${days < 0 ? 'bad' : days === 0 ? 'warnT' : ''}">${esc(fds(i.date))} · ${daysTxt(days)}</small></span>`;
+    return `<li>${i.open ? `<button type="button" class="it" data-open="${esc(i.open)}" title="${esc(i.tip)}">${inner}</button>` : `<div class="it">${inner}</div>`}</li>`; }).join('')}</ul>` : '';
+}
+function rDash() {
+  const t = M.t, t29 = M.t29, co = !!S.set.countOverdue;
+  byId('today').textContent = fd(t, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const A = S.got.size >= 6 ? alerts() : [];
+  byId('alerts').innerHTML = A.length ? `<h2>Needs attention</h2><ul>${A.map(a => `<li class="al ${a[0]}"><span>${esc(a[1])}</span><span class="alb"><button type="button" class="btn sm" data-${a[3]}="${esc(a[4])}">${esc(a[2])}</button>${a[5] ? `<button type="button" class="btn sm" data-${a[6]}="${esc(a[7])}">${esc(a[5])}</button>` : ''}</span></li>`).join('')}</ul>` : M.nAcc ? '<p class="allok">Nothing needs attention today.</p>' : '';
+  byId('hand').innerHTML = `<h2>Money in hand now</h2>
+    <p class="big"><span>LKR</span>${money(M.cash)}</p>
+    <div class="pair"><div><span>Approved overdraft limits</span><b>${money(M.od)}</b></div><div><span>Available incl. overdraft</span><b>${money(M.cash + M.od)}</b></div></div>
+    <p class="chk">${M.nAcc ? 'Balances last checked ' + esc(stampTxt(M.latest)) : 'No bank balances yet.'}</p>
+    ${M.stale ? `<p class="flag">Not checked today: ${plural(M.stale, 'account')} (oldest check ${esc(stampTxt(M.oldest))})</p>` : M.nAcc ? '<p class="flag ok">All balances checked today</p>' : ''}
+    <button class="btn" type="button" data-open="bank:all">Update bank balances</button>`;
+  const p30 = M.proj(t29), low = M.low;
+  const T = [
+    ['#receivables', 'To receive from customers', money(M.recTot), M.overIn ? 'Overdue ' + money(M.overIn) : 'Nothing overdue', M.overIn > 0],
+    ['#payables', 'To pay suppliers', money(M.payTot), M.overOut ? 'Overdue ' + money(M.overOut) : 'Nothing overdue', M.overOut > 0],
+    ['#loans', 'Loan and STL repayments, next 30 days', money(M.debtR(t, t29) + M.overDebt), 'Total borrowings ' + money(M.stlTot + M.loanCap), M.overDebt > 0],
+    ['#weeksPanel', 'Expected balance in 30 days', money(p30), `Lowest in 13 weeks ${money(low.c)}`, low.c < 0, p30 < 0]];
+  byId('tiles').innerHTML = T.map(x => `<a class="tile" href="${x[0]}"${x[0] === '#weeksPanel' ? ' data-act="scroll:weeksPanel"' : ''}><span>${x[1]}</span><b class="${x[5] ? 'bad' : ''}">${x[2]}</b><small class="${x[4] ? 'bad' : ''}">${x[3]}</small></a>`).join('');
+  rReq();
+  const ri = M.rec.filter(x => x.bal > 0).sort((a, b) => a.cash.localeCompare(b.cash));
+  const po = [...M.pay.filter(x => x.bal > 0).map(x => ({who: x.party, what: [x.no, STATUS[x.status]].filter(Boolean).join(' · '), amt: x.bal, date: x.cash, open: 'pay:recv:' + x.id, tip: 'Record payment'})),
+    ...M.debt.map(d => ({who: d.lender, what: [d.ref, d.kind].filter(Boolean).join(' · '), amt: d.amount, date: d.date, open: d.src === 'stl' ? 'stl:repay:' + d.id : '', tip: 'Record repayment'}))].sort((a, b) => a.date.localeCompare(b.date));
+  byId('inSub').textContent = `Overdue LKR ${money(M.overIn)} · next 30 days LKR ${money(M.inR(t, t29))}`;
+  byId('outSub').textContent = `Overdue LKR ${money(M.overOut + M.overDebt)} · next 30 days LKR ${money(M.outR(t, t29) + M.debtR(t, t29))}`;
+  byId('nIn').innerHTML = ri.length ? upItems(ri.slice(0, 6).map(x => ({who: x.party, what: [x.no, STATUS[x.status]].filter(Boolean).join(' · '), amt: x.bal, date: x.cash, open: 'rec:recv:' + x.id, tip: 'Record money received'})), t) + `<p class="hint">Tap an invoice to record money received.</p>${ri.length > 6 ? `<a class="more" href="#receivables">See all ${ri.length}</a>` : ''}` : '<p class="empty">Nothing to receive.</p>';
+  byId('nOut').innerHTML = po.length ? upItems(po.slice(0, 6), t) + `<p class="hint">Tap a bill to record a payment.</p>${po.length > 6 ? `<a class="more" href="#payables">See all bills</a> · <a class="more" href="#loans">See loans</a>` : ''}` : '<p class="empty">Nothing to pay.</p>';
+  const oNet = (co ? M.overIn : 0) - M.overOut - M.overDebt;
+  const H = [['Due today', t], ['Next 7 days', M.t6], ['Next 14 days', addD(t, 13)], ['Next 30 days', t29], ['Next 60 days', addD(t, 59)], ['Next 90 days', addD(t, 89)], ['Everything outstanding', '']];
+  let rows = `<tr><td>Overdue (past due, unpaid)</td><td>before ${esc(fds(t))}</td><td class="r">${dash(M.overIn)}${M.overIn && !co ? '<small>not counted</small>' : ''}</td><td class="r">${dash(M.overOut)}</td><td class="r">${dash(M.overDebt)}</td><td class="r">${dash(oNet)}</td><td class="r b">${money(M.cash + oNet)}</td></tr>`;
+  rows += H.map(h => { const i = M.inR(t, h[1]), o = M.outR(t, h[1]), d = M.debtR(t, h[1]), n = i - o - d, b = M.base + n;
+    return `<tr><td>${h[0]}</td><td>${h[1] ? 'to ' + esc(fd(h[1])) : 'any date'}</td><td class="r">${dash(i)}</td><td class="r">${dash(o)}</td><td class="r">${dash(d)}</td><td class="r">${dash(n)}</td><td class="r b ${b < 0 ? 'bad' : ''}">${money(b)}</td></tr>`; }).join('');
+  byId('hz').innerHTML = `<thead><tr><th>Period</th><th>Until</th><th class="r">To receive</th><th class="r">Supplier payments</th><th class="r">STL and loans</th><th class="r">Net</th><th class="r">Projected balance</th></tr></thead><tbody>${rows}</tbody>`;
+  const W = M.W, mio = Math.max(1, ...W.map(w => Math.max(w.i, w.o))), mc = Math.max(1, ...W.map(w => Math.abs(w.c)));
+  const wt = byId('wkTitle');
+  wt.textContent = low.c < 0 ? `Next 13 weeks: cash runs short by LKR ${money(-low.c)} in the week of ${fd(low.s)}` : `Next 13 weeks: lowest balance LKR ${money(low.c)}, week of ${fd(low.s)}`;
+  wt.className = low.c < 0 ? 'bad' : '';
+  byId('weeks').innerHTML = `<div class="wk wh"><div>Week</div><div>Money in</div><div>Money out</div><div>Closing balance</div></div>` + W.map((w, k) =>
+    `<div class="wk ${k === 0 ? 'now' : ''}"><div class="wl">${k === 0 ? 'This week' : k === 1 ? 'Next week' : 'Week ' + (k + 1)}<small>${esc(fds(w.s))} – ${esc(fds(w.e))}</small></div>
+     <div><span class="v ${w.i ? 'okT' : 'mut'}">${w.i ? '+' + money(w.i) : '–'}</span><i class="bi" style="width:${(w.i / mio * 100).toFixed(1)}%"></i></div>
+     <div><span class="v ${w.o ? 'bad' : 'mut'}">${w.o ? '−' + money(w.o) : '–'}</span><i class="bo" style="width:${(w.o / mio * 100).toFixed(1)}%"></i></div>
+     <div class="cl"><b class="${w.c < 0 ? 'bad' : ''}">${money(w.c)}</b><i class="bc ${w.c < 0 ? 'neg' : ''}" style="width:${(Math.abs(w.c) / mc * 100).toFixed(1)}%"></i></div></div>`).join('');
+  const n1 = M.cash + M.recTot - M.payTot - M.stlTot;
+  const L = [['Money in hand (bank and cash)', M.cash], ['Add: receivables outstanding', M.recTot], ['Less: payables outstanding', -M.payTot], ['Less: short-term loans', -M.stlTot], ['Net short-term liquidity', n1, 1], ['Less: loan capital outstanding', -M.loanCap], ['Net position after all borrowings', n1 - M.loanCap, 1]];
+  byId('liq').innerHTML = L.map(l => `<div class="${l[2] ? 't' : ''}"><span>${l[0]}</span><span class="${l[1] < 0 && l[2] ? 'bad' : ''}">${money(l[1])}</span></div>`).join('');
+  byId('start').hidden = !(S.got.has('bank') && !S.bank.length);
+}
+function rReq() {
+  if (!M) return;
+  const t = M.t, amt = num(U.reqAmt), rd = isDate(U.reqDate) && U.reqDate > t ? U.reqDate : t;
+  const co = !!S.set.countOverdue, uo = !!S.set.useOD;
+  const L = [
+    ['Money in hand now', M.cash],
+    [co ? 'Add: overdue receivables' : 'Overdue receivables (not counted)', co ? M.overIn : 0, !co && M.overIn > 0 ? money(M.overIn) : ''],
+    ['Add: receivables due ' + fds(t) + ' – ' + fd(rd), M.inR(t, rd)],
+    ['Less: overdue supplier payments', -M.overOut],
+    ['Less: supplier payments due by ' + fd(rd), -M.outR(t, rd)],
+    ['Less: STL and loan repayments due by ' + fd(rd), -(M.overDebt + M.debtR(t, rd))]];
+  const proj = sum(L, l => l[1]), left = proj - amt, odAdd = uo ? M.od : 0, left2 = left + odAdd;
+  let rows = L.map(l => `<tr><td>${esc(l[0])}</td><td class="r">${l[2] ? `<span class="mut">${l[2]}</span>` : dash(l[1])}</td></tr>`).join('');
+  rows += `<tr class="tot"><td>Projected balance on ${esc(fd(rd))}</td><td class="r">${money(proj)}</td></tr><tr><td>Less: this payment</td><td class="r">${dash(-amt)}</td></tr><tr class="tot ${left < 0 ? 'neg' : 'pos'}"><td>Surplus / (shortfall)</td><td class="r">${money(left)}</td></tr>`;
+  if (uo) rows += `<tr><td>Add: approved overdraft limits</td><td class="r">${dash(odAdd)}</td></tr><tr class="tot ${left2 < 0 ? 'neg' : 'pos'}"><td>Surplus / (shortfall) incl. overdraft</td><td class="r">${money(left2)}</td></tr>`;
+  byId('reqCalc').innerHTML = rows;
+  const v = byId('verdict');
+  if (!amt) { v.className = 'verdict'; v.innerHTML = '<b>Type the amount and the date</b><span>You will see straight away whether the money is there.</span>'; }
+  else if (left >= 0) { v.className = 'verdict ok'; v.innerHTML = `<b>Yes, you can pay LKR ${money(amt)} on ${esc(fd(rd))}</b><span>Balance left after paying: LKR ${money(left)}</span>`; }
+  else if (uo && left2 >= 0) { v.className = 'verdict warn'; v.innerHTML = `<b>Only by using your overdraft</b><span>Own funds short by LKR ${money(-left)}. Overdraft left after paying: LKR ${money(left2)}</span>`; }
+  else { v.className = 'verdict bad'; v.innerHTML = `<b>Not enough funds: short by LKR ${money(-(uo ? left2 : left))}</b><span>${!uo && M.od > 0 ? `Your approved overdraft of LKR ${money(M.od)} is not included. ` : ''}${!co && M.overIn > 0 ? `Overdue receivables of LKR ${money(M.overIn)} could be collected. ` : ''}Arrange funds before ${esc(fd(rd))}.</span>`; }
+}
+function rBank() {
+  const t = M.t;
+  byId('bankSum').textContent = M.nAcc ? `Last checked ${stampTxt(M.latest)}` : 'Every bank account, plus cash in hand.';
+  byId('bankTiles').innerHTML = [['Total money in hand', money(M.cash)], ['Approved overdraft limits', money(M.od)], ['Available incl. overdraft', money(M.cash + M.od)], ['Not checked today', M.stale ? plural(M.stale, 'account') : 'None', M.stale > 0]]
+    .map(x => `<div class="tile"><span>${x[0]}</span><b class="${x[2] ? 'bad' : ''}">${x[1]}</b></div>`).join('');
+  byId('bankList').innerHTML = M.bank.length ? M.bank.map(a => {
+    const fresh = a.checkedDate === t, ago = isDate(a.checkedDate) ? dd(t, a.checkedDate) : null;
+    return `<div class="acct">
+      <div><b>${esc(a.bank)}</b><small>${esc([a.account, a.accNo].filter(Boolean).join(' · '))}</small><small>${esc([a.type, a.cur].filter(Boolean).join(' · '))}${a.od ? ' · overdraft limit ' + money(a.od) : ''}</small></div>
+      <div class="ab"><b>${a.cur !== 'LKR' ? esc(a.cur) + ' ' : ''}${a.has ? money(a.bal) : '–'}</b>${a.cur !== 'LKR' && a.has ? `<small>${a.needRate ? '<span class="bad">Enter the exchange rate</span>' : 'LKR ' + money(a.lkr) + ' at ' + esc(a.rate)}</small>` : ''}</div>
+      <div class="ac">${isDate(a.checkedDate) ? `Checked ${esc(fdw(a.checkedDate))}${a.checkedTime ? ', ' + esc(t12(a.checkedTime)) : ''}<small class="${fresh ? 'okT' : 'warnT'}">${fresh ? 'Today' : ago + ' day' + (ago === 1 ? '' : 's') + ' ago'}</small>` : '<span class="bad">Not checked yet</span>'}</div>
+      <div class="aa rowacts"><button class="btn primary" type="button" data-open="bank:upd:${esc(a.id)}">Update</button><button class="btn" type="button" data-open="bank:edit:${esc(a.id)}">Edit</button></div>
+    </div>`; }).join('') : '<p class="empty">No accounts yet. Press “+ Add account” for each bank account and for cash in hand.</p>';
+}
+const FILT = {open: x => x.bal > 0, Overdue: x => x.status === 'Overdue', week: x => x.bal > 0 && x.cash >= M.t && x.cash <= M.t6, later: x => x.bal > 0 && x.cash > M.t6, Paid: x => x.bal <= 0, all: () => true};
+function rLedger(k) {
+  const R = k === 'rec', L = R ? M.rec : M.pay, fk = R ? 'recF' : 'payF', q = (R ? U.recQ : U.payQ).trim().toLowerCase();
+  if (!FILT[U[fk]]) U[fk] = 'open';
+  const f = U[fk];
+  const C = [['Overdue', 'Overdue'], ['week', 'Due in 7 days'], ['later', 'Due later'], ['open', R ? 'All to receive' : 'All to pay'], ['Paid', 'Fully paid'], ['all', R ? 'All invoices' : 'All bills']];
+  byId(R ? 'recChips' : 'payChips').innerHTML = C.map(([v, l]) => { const a = L.filter(FILT[v]);
+    return `<button type="button" class="chipb ${v === 'Overdue' && a.length ? 'alert' : ''}" data-f="${k}:${v}" aria-pressed="${f === v}"><span>${l}</span><b>${a.length}</b>${v === 'Paid' || v === 'all' ? '' : `<small>LKR ${money(sum(a, x => x.bal))}</small>`}</button>`; }).join('');
+  const rows = L.filter(FILT[f]).filter(x => !q || (x.party + ' ' + x.no + ' ' + (x.cat || '') + ' ' + (x.notes || '')).toLowerCase().includes(q))
+    .sort((a, b) => f === 'Paid' || f === 'all' ? b.date.localeCompare(a.date) : a.cash.localeCompare(b.cash));
+  const box = byId(R ? 'recList' : 'payList');
+  if (!L.length) { box.innerHTML = `<p class="empty">No ${R ? 'invoices' : 'bills'} yet. Press “+ ${R ? 'New invoice' : 'New bill'}” to add one.</p>`; return; }
+  if (!rows.length) { box.innerHTML = `<p class="empty">${q ? 'Nothing matches your search.' : 'Nothing here.'}</p>`; return; }
+  box.innerHTML = `<div class="lr lh"><div>${R ? 'Customer' : 'Supplier'}</div><div class="r">Amount</div><div class="r">${R ? 'Received' : 'Paid'}</div><div class="r">Balance</div><div>Status</div><div></div></div>` +
+    rows.map(x => `<div class="lr ${x.bal > 0 ? '' : 'paid'}">
+      <div class="c1"><b>${esc(x.party)}</b><small>${esc([x.no, fd(x.date), x.cat].filter(Boolean).join(' · '))}</small>${x.notes ? `<small>${esc(x.notes)}</small>` : ''}</div>
+      <div class="c2 r">${money(x.amt)}</div><div class="c3 r">${dash(x.paid)}</div>
+      <div class="c4 r"><b>${dash(x.bal)}</b><small class="m">of ${money(x.amt)}</small></div>
+      <div class="c5"><span class="chip ${x.status}">${STATUS[x.status]}</span><small class="${x.status === 'Overdue' ? 'bad' : ''}">${x.bal > 0 ? (isDate(x.expected) && x.expected !== x.due ? (R ? 'Expected ' : 'Planned ') : 'Due ') + esc(fds(x.cash)) + ' · ' + daysTxt(dd(x.cash, M.t)) : x.last ? (R ? 'Received ' : 'Paid ') + esc(fd(x.last)) : ''}</small></div>
+      <div class="c6 rowacts">${x.bal > 0 ? `<button class="btn primary" type="button" data-open="${k}:recv:${esc(x.id)}">${R ? 'Receive' : 'Pay'}</button>` : ''}<button class="btn" type="button" data-open="${k}:edit:${esc(x.id)}">Edit</button></div>
+    </div>`).join('');
+}
+function rLoansView() {
+  byId('loanTiles').innerHTML = [['STL outstanding', money(M.stlTot)], ['STL due in next 30 days', money(M.stl30)], ['Loan capital outstanding', money(M.loanCap)], ['Loan installments, next 30 days', money(M.loan30)]]
+    .map(x => `<div class="tile"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const SL = M.stl.slice().sort((a, b) => (b.os > 0) - (a.os > 0) || String(a.maturity || '').localeCompare(String(b.maturity || '')));
+  byId('stlTable').innerHTML = !SL.length ? '<tbody><tr><td class="empty" data-l="">No short-term loans yet. Press “+ New STL” when you draw one.</td></tr></tbody>' :
+    `<thead><tr><th>Bank</th><th>Ref.</th><th>Drawn</th><th class="r">Amount</th><th class="r">Rate</th><th>Maturity</th><th class="r">Interest</th><th class="r">Total due</th><th class="r">Outstanding</th><th>Status</th><th></th></tr></thead><tbody>` +
+    SL.map(s => { const st = s.os <= 0 ? `<span class="chip Settled">${esc(s.status && s.status !== 'Active' ? s.status : 'Settled')}</span>` : s.toGo < 0 ? `<span class="chip Overdue">Matured ${plural(-s.toGo, 'day')} ago</span>` : s.toGo <= 7 ? `<span class="chip Soon">${s.toGo === 0 ? 'Due today' : 'Due in ' + plural(s.toGo, 'day')}</span>` : `<span class="chip Active">Due in ${s.toGo} days</span>`;
+      return `<tr><td>${esc(s.bank)}${s.purpose ? `<small>${esc(s.purpose)}</small>` : ''}</td><td>${esc(s.ref)}</td><td>${esc(fd(s.drawn))}</td><td class="r">${money(s.amt)}</td><td class="r">${s.rate ? s.rate.toFixed(2) + '%' : '–'}</td><td>${esc(fd(s.maturity))}<small>${s.days} days</small></td><td class="r">${money(s.interest)}</td><td class="r">${money(s.total)}</td><td class="r"><b>${dash(s.os)}</b></td><td>${st}</td>
+        <td><div class="rowacts">${s.os > 0 ? `<button class="btn primary" type="button" data-open="stl:repay:${esc(s.id)}">Repay</button>` : ''}<button class="btn" type="button" data-open="stl:edit:${esc(s.id)}">Edit</button></div></td></tr>`; }).join('') + '</tbody>';
+  const LL = M.loans.slice().sort((a, b) => (b.rem > 0) - (a.rem > 0) || String(a.next).localeCompare(String(b.next)));
+  byId('loanTable').innerHTML = !LL.length ? '<tbody><tr><td class="empty" data-l="">No loans yet. Press “+ New loan” to add a term loan or lease.</td></tr></tbody>' :
+    `<thead><tr><th>Bank</th><th>Ref.</th><th class="r">Loan amount</th><th class="r">Installment</th><th>Paid</th><th>Next installment</th><th>Final</th><th class="r">Remaining payments</th><th class="r">Capital outstanding</th><th></th></tr></thead><tbody>` +
+    LL.map(l => `<tr><td>${esc(l.bank)}<small>${esc([l.type, l.rate ? num(l.rate).toFixed(2) + '%' : ''].filter(Boolean).join(' · '))}</small></td><td>${esc(l.ref)}</td><td class="r">${money(num(l.amount))}</td><td class="r">${money(l.inst)}<small>${esc(l.freq || 'Monthly')}</small></td><td>${l.paid} of ${l.n}</td>
+      <td>${l.next ? esc(fd(l.next)) + `<small>${daysTxt(dd(l.next, M.t))}</small>` : '<span class="chip Settled">Finished</span>'}</td><td>${esc(fd(l.last))}</td><td class="r">${dash(l.remPay)}</td><td class="r"><b>${dash(l.capital)}</b>${l.est ? '<small>estimated</small>' : ''}</td>
+      <td><div class="rowacts"><button class="btn" type="button" data-open="loan:edit:${esc(l.id)}">Edit</button></div></td></tr>`).join('') + '</tbody>';
+}
+const defFrom = p => { const t = today(), first = t.slice(0, 8) + '01'; return p === 'day' ? first : p === 'week' ? mon(first) : addM(first, -2); };
+function cfPeriods() {
+  const P = U.cfP, from = isDate(U.cfFrom) ? U.cfFrom : defFrom(P), n = num(U.cfN) || DEFN[P], out = [];
+  for (let i = 0; i < n; i++) {
+    let s, e, lab;
+    let l1, l2;
+    if (P === 'day') { s = e = addD(from, i); lab = fdw(s); l1 = fd(s, {weekday: 'short', day: '2-digit', month: 'short'}); l2 = s.slice(0, 4); }
+    else if (P === 'week') { s = addD(mon(from), 7 * i); e = addD(s, 6); lab = fds(s) + ' – ' + fd(e) + ' (wk ' + isoWk(s) + ')'; l1 = fds(s) + ' – ' + fds(e); l2 = e.slice(0, 4) + ' · week ' + isoWk(s); }
+    else { s = addM(from.slice(0, 8) + '01', i); e = addD(addM(s, 1), -1); lab = pd(s).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}); l1 = pd(s).toLocaleDateString('en-GB', {month: 'long'}); l2 = s.slice(0, 4); }
+    out.push({s, e, lab, l1, l2});
+  }
+  return out;
+}
+function cfRows() {
+  const t = M.t, rp = M.rec.flatMap(x => x.pays.map(p => ({d: p.date, a: num(p.amount)}))), pp = M.pay.flatMap(x => x.pays.map(p => ({d: p.date, a: num(p.amount)})));
+  const In = (a, s, e, f) => sum(a, x => f(x) >= s && f(x) <= e ? (x.a ?? x.amt) : 0);
+  return cfPeriods().map(p => {
+    const fut = p.e >= t, f = p.s < t ? t : p.s;
+    const r = {...p, arB: In(M.rec, p.s, p.e, x => x.date), arR: In(rp, p.s, p.e, x => x.d), apB: In(M.pay, p.s, p.e, x => x.date), apP: In(pp, p.s, p.e, x => x.d), fut, now: p.s <= t && t <= p.e};
+    r.net = r.arR - r.apP;
+    if (fut) { r.ei = M.inR(f, p.e); r.eo = M.outR(f, p.e); r.ed = M.debtR(f, p.e); r.en = r.ei - r.eo - r.ed; r.bal = M.proj(p.e); }
+    return r; });
+}
+function rCF() {
+  $$('#cfSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === U.cfP)));
+  const fi = byId('cfFrom'); if (document.activeElement !== fi) fi.value = isDate(U.cfFrom) ? U.cfFrom : defFrom(U.cfP);
+  const sel = byId('cfN'), want = NOPT[U.cfP].map(String).join();
+  if ([...sel.options].map(o => o.value).join() !== want) sel.innerHTML = NOPT[U.cfP].map(n => `<option value="${n}">${n} ${U.cfP === 'day' ? 'days' : U.cfP === 'week' ? 'weeks' : 'months'}</option>`).join('');
+  sel.value = String(num(U.cfN) || DEFN[U.cfP]);
+  const R = cfRows(), T = k => sum(R, r => r[k] || 0);
+  const word = U.cfP === 'day' ? 'day' : U.cfP === 'week' ? 'week' : 'month';
+  byId('cfTable').innerHTML = `<thead><tr class="grp"><th rowspan="2" class="pc">${word[0].toUpperCase() + word.slice(1)}</th><th colspan="5" class="ga">Actual: what was recorded</th><th colspan="5" class="gf sep">Forecast: from today</th></tr>
+    <tr><th class="r">Sales billed</th><th class="r">Received</th><th class="r">Bills received</th><th class="r">Paid</th><th class="r">Net</th><th class="r sep">Money in</th><th class="r">Supplier payments</th><th class="r">STL and loans</th><th class="r">Net</th><th class="r">Projected balance</th></tr></thead><tbody>` +
+    R.map(r => `<tr class="${r.now ? 'hl' : ''}"><td class="pc"><b>${esc(r.l1)}</b><small>${esc(r.l2)}${r.now ? ' · now' : ''}</small></td><td class="r">${dash(r.arB)}</td><td class="r">${dash(r.arR)}</td><td class="r">${dash(r.apB)}</td><td class="r">${dash(r.apP)}</td><td class="r">${dash(r.net)}</td>${r.fut ? `<td class="r sep">${dash(r.ei)}</td><td class="r">${dash(r.eo)}</td><td class="r">${dash(r.ed)}</td><td class="r">${dash(r.en)}</td><td class="r b ${r.bal < 0 ? 'bad' : ''}">${money(r.bal)}</td>` : `<td colspan="5" class="past sep">Past ${word}</td>`}</tr>`).join('') +
+    `<tr class="tot"><td class="pc">Total</td><td class="r">${dash(T('arB'))}</td><td class="r">${dash(T('arR'))}</td><td class="r">${dash(T('apB'))}</td><td class="r">${dash(T('apP'))}</td><td class="r">${dash(T('net'))}</td><td class="r sep">${dash(T('ei'))}</td><td class="r">${dash(T('eo'))}</td><td class="r">${dash(T('ed'))}</td><td class="r">${dash(T('en'))}</td><td></td></tr></tbody>`;
+}
+function rLists() {
+  const fill = (id, L) => { byId(id).innerHTML = L.map(c => `<option value="${esc(c)}"></option>`).join(''); };
+  fill('dl-cat', allCats()); fill('dl-nat', natures());
+}
+
+/* ---------- saving ---------- */
+const strip = o => { const {id, ...rest} = o; return JSON.parse(JSON.stringify(rest)); };
+const emsg = e => String(e?.message || e || '');
+const errMsg = e => { const m = emsg(e); return e?.human ? m : e?.code === 'permission-denied' ? 'Not allowed to save. Sign out and sign in again.' : e?.code === 'resource-exhausted' ? 'The free cloud limit for today is reached. Try again tomorrow.' : m === 'offline' ? 'You are signed out, so this cannot be saved.' : 'Could not save: ' + m; };
+/* Cloud storage: Google Firebase, the same account as Cashbook. Each record is one small document at
+   users/{your account}/cashflow/{collection}__{record id}, holding the record as JSON text (firestore.rules lets
+   only your own account read or write it). Saves show at once and upload in the background; offline they wait
+   on this device and upload when the connection is back. Every device you sign in on sees changes within seconds. */
+const FB = window.FIREBASE_CONFIG && window.firebase ? window.firebase : null;
+let auth = null, fs = null, user = null, unsub = null, pendingN = 0, lastSync = 0;
+const DEVICE = (() => { try { let d = localStorage.getItem('cyrox-cf-device'); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem('cyrox-cf-device', d); } return d; } catch { return 'web'; } })();
+const CO = () => fs.collection('companies').doc(COMPANY);
+const CF = () => CO().collection('records');          // the company's records, shared with the users you allow
+const MEMBERS = () => CO().collection('members');     // one document per user, named by their account id
+const LOGINS = () => CO().collection('logins');       // user name -> the sign-in address made for it, looked up when signing in
+const OLD = () => fs.collection('users').doc(user.uid).collection('cashflow');   // where the first version kept records
+const docKey = (col, id) => col + '__' + id;
+const newId = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const cloudDoc = r => { const d = {...r}; delete d.id; const text = JSON.stringify(d); if (text.length > 190000) throw Object.assign(new Error('This record is too large to save.'), {human: true}); return {d: text, u: Date.now(), by: DEVICE, t: FB.firestore.FieldValue.serverTimestamp()}; };
+function setBusy(d) { pendingN = Math.max(0, pendingN + d); const b = byId('busy'); b.hidden = !pendingN; b.textContent = navigator.onLine ? 'Saving…' : 'Offline: will upload later'; syncStatus(); }
+function cloudWrite(p) { setBusy(1); p.then(() => { lastSync = Date.now(); }, e => toast(errMsg(e), true)).finally(() => setBusy(-1)); }
+/* several records in one save, all or nothing (400 at a time): [collection, id, record or null to delete] */
+function writeOps(ops) {
+  if (!S.db) throw new Error('offline');
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = fs.batch();
+    ops.slice(i, i + 400).forEach(([c, id, r]) => { const ref = CF().doc(docKey(c, id)); if (r) b.set(ref, cloudDoc(r)); else b.delete(ref); });
+    cloudWrite(b.commit());
+  }
+}
+const DB = {
+  collection: col => ({doc: id => { const did = id || newId(), ref = () => CF().doc(docKey(col, did)); return {id: did,
+    set: async data => { cloudWrite(ref().set(cloudDoc(JSON.parse(JSON.stringify(data))))); },
+    delete: async () => { cloudWrite(ref().delete()); }}; }}),
+  doc: p => { const [c, i] = p.split('/'); return DB.collection(c).doc(i); }
+};
+function applySnap(snap) {
+  const out = {settings: []}; for (const c of COLS) out[c] = [];
+  snap.forEach(doc => { const k = doc.id, i = k.indexOf('__'); if (i < 1) return; const c = k.slice(0, i); if (!out[c]) return;
+    try { const r = JSON.parse(doc.data().d); r.id = k.slice(i + 2); out[c].push(r); } catch { /* skip a damaged record */ } });
+  for (const c of COLS) S[c] = out[c];
+  S.set = out.settings.find(x => x.id === 'main') || {};
+  for (const c of [...COLS, 'set']) S.got.add(c);
+  render();
+}
+function syncStatus(m) {
+  const el = byId('syncStatus'); if (!el) return;
+  if (!user) { el.innerHTML = ''; return; }
+  el.innerHTML = !navigator.onLine ? '<b class="warnT">Offline</b>Saved on this device. It uploads when you are back online.'
+    : pendingN || m?.hasPendingWrites ? '<b>Saving to the cloud…</b>' : '<b class="okT">Saved in the cloud</b>Same records on every device you sign in on.';
+}
+addEventListener('online', () => { setBusy(0); }); addEventListener('offline', () => { setBusy(0); });
+async function put(col, id, data) {
+  if (!S.db) throw new Error('offline');
+  const c = S.db.collection(col), ref = id ? c.doc(id) : c.doc();
+  await ref.set(JSON.parse(JSON.stringify(data)));
+  return ref.id;
+}
+async function del(col, item, label) {
+  try { await S.db.collection(col).doc(item.id).delete(); }
+  catch (e) { toast(errMsg(e), true); return; }
+  const raw = strip(item);
+  toast(label + ' deleted.', false, async () => { try { await put(col, item.id, raw); toast('Restored.'); } catch (e) { toast(errMsg(e), true); } });
+}
+function toast(msg, bad, undo) {
+  const t = byId('toast'); clearTimeout(toastTimer);
+  t.className = bad ? 'bad' : ''; t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button" id="undo">Undo</button>' : ''}`; t.hidden = false;
+  if (undo) byId('undo').onclick = () => { t.hidden = true; undo(); };
+  toastTimer = setTimeout(() => { t.hidden = true; }, undo ? 9000 : 5000);
+}
+
+/* ---------- dialogs and forms ---------- */
+const dlg = byId('dlg');
+const fel = id => byId('f-' + id);
+const val = id => { const e = fel(id); return e ? e.value.trim() : ''; };
+const nv = id => { const v = val(id); return v === '' ? '' : Number(v); };
+const find = (col, id) => S[col].find(x => x.id === id);
+const showDlg = () => { if (!dlg.open) dlg.showModal(); };
+const dhead = title => `<header><h2>${esc(title)}</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>`;
+function field(f) {
+  const id = 'f-' + f.id, lab = esc(f.label) + (f.req ? ' <span class="req">*</span>' : '');
+  let ctl;
+  if (f.type === 'select') ctl = `<select id="${esc(id)}">${f.opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  else if (f.type === 'textarea') ctl = `<textarea id="${esc(id)}" rows="2"></textarea>`;
+  else ctl = `<input id="${esc(id)}" type="${f.type || 'text'}"${f.type === 'number' ? ` inputmode="decimal" step="any"${f.neg ? '' : ' min="0"'}` : ''}${f.type === 'password' ? ' inputmode="numeric" maxlength="12"' : ''}${f.list ? ` list="${f.list}"` : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''} autocomplete="off">`;
+  return `<label class="${f.wide ? 'wide' : ''}" for="${esc(id)}"><span>${lab}</span>${ctl}${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</label>`;
+}
+function openForm(spec) {
+  U.dlg = {key: spec.key};
+  dlg.innerHTML = `<form id="frm" class="dw" novalidate>${dhead(spec.title)}
+    <div class="fbody">${spec.top || ''}<div class="fgrid">${spec.fields.map(field).join('')}</div><div id="fextra">${spec.extra || ''}</div><p class="err" id="ferr" role="alert"></p></div>
+    <footer>${spec.onDelete ? '<button type="button" class="btn danger" id="fdel">Delete</button>' : ''}<span class="sp"></span><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" id="fsave" type="submit">${esc(spec.saveLabel || 'Save')}</button></footer></form>`;
+  spec.fields.forEach(f => { const e = fel(f.id); const v = spec.values?.[f.id]; if (v != null && v !== '') e.value = v; else if (f.type === 'select') e.selectedIndex = 0; });
+  if (spec.onExtra) spec.onExtra();
+  byId('frm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const err = byId('ferr'); err.textContent = '';
+    for (const f of spec.fields) {
+      const v = val(f.id);
+      if (f.req && !v) { err.textContent = f.label + ' is required.'; fel(f.id).focus(); return; }
+      if (v && f.type === 'number' && !Number.isFinite(Number(v))) { err.textContent = f.label + ' must be a number.'; return; }
+      if (v && f.type === 'number' && !f.neg && Number(v) < 0) { err.textContent = f.label + ' cannot be negative.'; return; }
+      if (v && f.type === 'date' && !isDate(v)) { err.textContent = f.label + ' must be a valid date.'; return; }
+    }
+    const bad = spec.check?.(); if (bad) { err.textContent = bad; err.scrollIntoView({block: 'nearest'}); return; }
+    const b = byId('fsave'); b.disabled = true;
+    try { await spec.onSave(); closeDlg(); if (spec.done) toast(spec.done); }
+    catch (e) { err.textContent = errMsg(e); b.disabled = false; }
+  });
+  if (spec.onDelete) byId('fdel').onclick = () => { closeDlg(); spec.onDelete(); };
+  showDlg();
+  (spec.focus ? fel(spec.focus) : $('#frm input,#frm select'))?.focus();
+}
+function closeDlg() { if (dlg.open) dlg.close(); U.dlg = null; }
+/* which section an action changes, so it can be checked against this user's access */
+function allowed(key) {
+  const [k, mode] = String(key).split(':');
+  if (k === 'menu' || k === 'lock' || k === 'system') return true;
+  if (SYS[k]) return mode === 'list' || can(k);   // the administrator and users who can edit everything
+  if (k === 'backup' || k === 'users' || k === 'user') return isAdmin();
+  const c = k === 'pick' ? mode : k === 'loan' ? 'loans' : k;
+  return SECTIONS.some(([s]) => s === c) ? can(c) : false;
+}
+function openMenu() {
+  U.dlg = {key: 'menu'};
+  dlg.innerHTML = `<div class="dw">${dhead('What do you want to record?')}<div class="fbody"><div class="qgrid">${QUICK.filter(q => allowed(q[0])).map(q => `<button type="button" class="qa ${q[3] || ''}" data-open="${q[0]}"><b>${esc(q[1])}</b><small>${esc(q[2])}</small></button>`).join('')}</div></div></div>`;
+  showDlg(); $('.qa', dlg)?.focus();
+}
+function openPick(k) {
+  if (!M) return;
+  const R = k === 'rec', H = U.recvHint && U.recvHint.k === k ? U.recvHint : null, by = (a, b) => a.cash.localeCompare(b.cash), same = x => !!H && near(x.bal, H.amount);
+  const L = (R ? M.rec : M.pay).filter(x => x.bal > 0 && (!H || !isDate(H.d) || x.date <= H.d)).sort(H ? (a, b) => (same(b) - same(a)) || by(a, b) : by);
+  U.dlg = {key: 'pick:' + k};
+  dlg.innerHTML = `<div class="dw">${dhead(R ? 'Which invoice was paid?' : 'Which bill did you pay?')}<div class="fbody">
+    ${H ? `<p class="mvh">LKR ${money(H.amount)} came into <b>${esc(H.name)}</b> by the balance check on ${esc(stampTxt(H.chk))}. Which invoice did it pay? The receipt is saved as already in that balance, so the money is counted once.</p>` : ''}
+    <label for="f-pq">Search<input id="f-pq" type="search" placeholder="${R ? 'Customer or invoice no.' : 'Supplier or bill no.'}" autocomplete="off"></label>
+    <ul class="pick" id="pickList"></ul>
+    <p class="note">Not on the list? <button type="button" class="lnk" data-open="${k}:new">Add a new ${R ? 'invoice' : 'bill'}</button></p></div></div>`;
+  const draw = () => { const q = byId('f-pq').value.trim().toLowerCase(), a = L.filter(x => !q || (x.party + ' ' + x.no).toLowerCase().includes(q));
+    byId('pickList').innerHTML = a.length ? a.map(x => `<li><button type="button" class="it" data-open="${k}:recv:${esc(x.id)}"><span class="w"><b>${esc(x.party)}</b><small>${esc([x.no, STATUS[x.status]].filter(Boolean).join(' · '))}</small></span><span class="r"><b>${money(x.bal)}</b><small class="${same(x) ? 'okT' : x.status === 'Overdue' ? 'bad' : ''}">${same(x) ? 'Same amount' : esc(fds(x.cash)) + ' · ' + daysTxt(dd(x.cash, M.t))}</small></span></button></li>`).join('') : `<li class="empty">${L.length ? 'Nothing matches.' : R ? 'No invoices waiting for payment.' : 'No bills waiting for payment.'}</li>`; };
+  byId('f-pq').addEventListener('input', draw); draw();
+  showDlg(); byId('f-pq').focus();
+}
+function fBank(id, key) {
+  const a = id ? find('bank', id) : null; if (id && !a) return toast('That account no longer exists.', true);
+  openForm({key, title: a ? 'Edit account' : 'Add account', values: a || {currency: 'LKR', type: 'Current account', checkedDate: today(), checkedTime: nowHM()},
+    fields: [{id: 'bank', label: 'Bank or location', req: 1, ph: 'Bank name, or Cash in hand'}, {id: 'account', label: 'Branch or account name'}, {id: 'accNo', label: 'Account no.'},
+      {id: 'type', label: 'Account type', type: 'select', opts: ACC_TYPES}, {id: 'currency', label: 'Currency', type: 'select', opts: CURR}, {id: 'rate', label: 'Exchange rate to LKR', type: 'number', hint: 'Only for foreign currency accounts'},
+      {id: 'od', label: 'Approved overdraft limit (LKR)', type: 'number', hint: 'Leave empty if none'}, {id: 'balance', label: 'Current balance', type: 'number', neg: 1, hint: 'In the account currency. Minus if overdrawn.'},
+      {id: 'checkedDate', label: 'Balance checked on', type: 'date'}, {id: 'checkedTime', label: 'Checked at (time)', type: 'time'}, {id: 'notes', label: 'Notes', type: 'textarea', wide: 1}],
+    check: () => val('currency') !== 'LKR' && val('balance') !== '' && !(num(val('rate')) > 0) ? 'Enter the exchange rate to LKR for a ' + val('currency') + ' account.' : '',
+    onSave: async () => {
+      const d = {bank: val('bank'), account: val('account'), accNo: val('accNo'), type: val('type'), currency: val('currency'), rate: nv('rate'), od: nv('od'), balance: nv('balance'), checkedDate: val('checkedDate'), checkedTime: val('checkedTime'), notes: val('notes'), history: a?.history || []};
+      if (d.balance !== '' && (!a || String(a.balance) !== String(d.balance) || a.checkedDate !== d.checkedDate || a.checkedTime !== d.checkedTime)) d.history = [{d: d.checkedDate, t: d.checkedTime, bal: d.balance}, ...d.history].slice(0, 30);
+      await put('bank', id, d); },
+    done: a ? 'Account saved.' : 'Account added.',
+    onDelete: a ? () => del('bank', a, 'Account') : null});
+}
+/* ---------- bank balances, receipts and payments: count each amount once ----------
+   A bank balance is what was seen at the bank, so recording a receipt never changes it unless the user asks.
+   Each balance check is compared with the balance just before it; a rise that no receipt explains is shown
+   on the dashboard until an invoice is marked against it, because until then the forecast counts it twice. */
+const accName = a => (a.bank || 'Account') + (a.account ? ' · ' + a.account : '');
+const stampOf = (d, t) => isDate(d) ? d + 'T' + (t || '00:00') : '';
+const lkrOf = (a, v) => a.cur === 'LKR' ? v : a.rate ? v * a.rate : 0;
+const near = (bal, amt) => Math.abs(bal - amt) <= Math.max(1, bal * 0.02);
+const MOVE_DAYS = 14;
+function checksOf(raw) {
+  const a = bankInfo(raw), h = Array.isArray(raw.history) ? raw.history : [], out = [];
+  for (let i = 0; i < h.length - 1; i++) {
+    const e = h[i], p = h[i + 1];
+    if (e.pid || e.bal === '' || e.bal == null || p.bal === '' || p.bal == null || !a.has) continue;
+    out.push({d: e.d, t: e.t, stamp: stampOf(e.d, e.t), ok: !!e.ok, move: r2(lkrOf(a, num(e.bal) - num(p.bal)))});
+  }
+  return out;
+}
+/* receipts (rec) or payments (pay) already marked as part of one balance check of one account */
+const taggedTo = (k, acct, stamp) => sum(S[k], x => sum(Array.isArray(x.payments) ? x.payments : [], p => p.acct === acct && p.chk === stamp ? num(p.amount) : 0));
+function openRises() {
+  if (!M) return [];
+  const open = M.rec.filter(x => x.bal > 0); if (!open.length) return [];
+  const from = addD(M.t, -MOVE_DAYS), minBal = Math.min(...open.map(x => x.bal)), out = [];
+  for (const raw of S.bank) for (const c of checksOf(raw)) {
+    if (c.ok || !isDate(c.d) || c.d < from || c.move <= 0) continue;
+    const left = r2(c.move - taggedTo('rec', raw.id, c.stamp));
+    if (left >= minBal * 0.98 && open.some(x => x.date <= c.d)) out.push({...c, acct: raw.id, name: accName(raw), left});
+  }
+  return out.sort((a, b) => b.stamp.localeCompare(a.stamp));
+}
+/* which balance check a receipt marked "already in the balance" belongs to: the latest recent check whose
+   unexplained rise (or fall, for a payment) covers it, otherwise the latest check */
+function pickCheck(k, raw, amt) {
+  const sg = k === 'rec' ? 1 : -1, from = addD(today(), -MOVE_DAYS);
+  const c = checksOf(raw).find(c => !c.ok && c.d >= from && sg * c.move - taggedTo(k, raw.id, c.stamp) >= amt * 0.98);
+  return c ? c.stamp : stampOf(raw.checkedDate, raw.checkedTime);
+}
+function moveAct(what, acct, stamp) {
+  const raw = find('bank', acct); if (!raw) return toast('That account no longer exists.', true);
+  if (what === 'pick') {
+    const m = openRises().find(x => x.acct === acct && x.stamp === stamp); if (!m) return;
+    U.recvHint = {k: 'rec', acct, chk: stamp, d: m.d, amount: m.left, name: m.name};
+    return openKey('pick:rec');
+  }
+  if (what === 'ok') {
+    if (!can('bank')) return toast('Only a user who can edit Bank and cash can do that.', true);
+    const h = (Array.isArray(raw.history) ? raw.history : []).map(e => ({...e})), e = h.find(e => !e.pid && stampOf(e.d, e.t) === stamp); if (!e) return;
+    e.ok = 1; const b = strip(raw); b.history = h;
+    put('bank', acct, b).then(() => toast('Noted: that money was not an invoice payment.', false, () => { e.ok = 0; delete e.ok; put('bank', acct, b).catch(er => toast(errMsg(er), true)); }), er => toast(errMsg(er), true));
+  }
+}
+/* The box under a balance being typed: how much it moved since the last entry, and the open invoices (money in)
+   or bills (money out) to tick so each amount is recorded once */
+function moveBox(spec) {
+  const ticks = new Map(), exp = new Set();
+  const parts = () => !M ? [] : spec.pairs().map(({raw, v}) => {
+    const a = bankInfo(raw); if (!a.has || v === '' || !Number.isFinite(Number(v)) || (a.cur !== 'LKR' && !a.rate)) return null;
+    const move = r2(lkrOf(a, Number(v) - a.bal)); if (Math.abs(move) < 0.5) return null;
+    const k = move > 0 ? 'rec' : 'pay', amt = Math.abs(move), d = spec.date();
+    const L = M[k].filter(x => x.bal > 0 && (!isDate(d) || x.date <= d))
+      .sort((x, y) => (near(y.bal, amt) - near(x.bal, amt)) || x.cash.localeCompare(y.cash));
+    return {raw, a, move, k, amt, L, can: can(k)};
+  }).filter(Boolean);
+  const tkey = (acct, k, id) => acct + '|' + k + '|' + id;
+  const live = () => { const P = parts(), ok = new Set(); P.forEach(p => p.can && p.L.forEach(x => ok.add(tkey(p.raw.id, p.k, x.id)))); return [...ticks].filter(([key]) => ok.has(key)); };
+  const sumLine = p => { const s = sum([...ticks].filter(([key]) => key.startsWith(p.raw.id + '|' + p.k + '|')), ([, v]) => num(v));
+    return `Ticked: LKR ${money(s)} of the ${money(p.amt)} ${p.move > 0 ? 'that came in' : 'that went out'}`; };
+  const draw = () => {
+    const el = byId('fmoves'); if (!el || !M) return;
+    el.innerHTML = parts().map(p => {
+      const R = p.k === 'rec', all = exp.has(p.raw.id), show = all ? p.L : p.L.slice(0, 5);
+      const head = `<h3>${esc(accName(p.raw))} ${R ? 'went up' : 'went down'} by LKR ${money(p.amt)}</h3>`;
+      if (!p.can) return `<div class="mv">${head}<p class="note">${R ? 'If a customer paid, someone who can edit To receive should mark the invoice received.' : 'If you paid a supplier, someone who can edit To pay should mark the bill paid.'}</p></div>`;
+      if (!p.L.length) return `<div class="mv">${head}<p class="note">No open ${R ? 'invoices' : 'bills'} to match.</p></div>`;
+      return `<div class="mv" data-mvacct="${esc(p.raw.id)}">${head}<p class="note">${R ? 'Did a customer pay? Tick the invoices this money is for. They are marked received as already in this balance, so the money is not counted twice.' : 'Did you pay a supplier? Tick the bills this money paid. They are marked paid as already taken out of this balance.'}</p>
+        <ul class="mvl">${show.map(x => { const key = tkey(p.raw.id, p.k, x.id), on = ticks.has(key);
+          return `<li><label class="mvi"><input type="checkbox" data-mv="${esc(key)}"${on ? ' checked' : ''}><span class="w"><b>${esc(x.party)}</b><small>${esc([x.no, 'due ' + fds(x.cash)].filter(Boolean).join(' · '))}</small></span><span class="r"><b>${money(x.bal)}</b>${near(x.bal, p.amt) ? '<small class="okT">Same amount</small>' : ''}</span></label>${on ? `<input class="mva" type="number" inputmode="decimal" step="any" min="0" data-mva="${esc(key)}" value="${esc(ticks.get(key))}" aria-label="Amount ${R ? 'received from' : 'paid to'} ${esc(x.party)}">` : ''}</li>`; }).join('')}</ul>
+        ${p.L.length > 5 && !all ? `<button type="button" class="lnk" data-mvall="${esc(p.raw.id)}">Show all ${p.L.length} ${R ? 'open invoices' : 'open bills'}</button>` : ''}
+        <p class="mvsum" data-mvsum="${esc(p.raw.id + '|' + p.k)}">${sumLine(p)}</p></div>`; }).join('');
+  };
+  const frm = byId('frm');
+  frm.addEventListener('input', e => {
+    const t = e.target;
+    if (t.matches('[data-mva]')) { ticks.set(t.dataset.mva, t.value); const [acct, k] = t.dataset.mva.split('|'), p = parts().find(p => p.raw.id === acct && p.k === k), s = $(`[data-mvsum="${acct}|${k}"]`); if (p && s) s.textContent = sumLine(p); return; }
+    if (spec.watch(t)) draw();
+  });
+  frm.addEventListener('change', e => {
+    const t = e.target; if (!t.matches('[data-mv]')) return;
+    const key = t.dataset.mv, [acct, k, id] = key.split('|');
+    if (t.checked) { const p = parts().find(p => p.raw.id === acct && p.k === k), x = p?.L.find(x => x.id === id); if (!x) return;
+      const used = sum([...ticks].filter(([q]) => q.startsWith(acct + '|' + k + '|')), ([, v]) => num(v)), left = r2(p.amt - used);
+      ticks.set(key, String(r2(left > 0 ? Math.min(x.bal, left) : x.bal))); }
+    else ticks.delete(key);
+    draw(); $(`[data-mva="${key}"]`)?.focus();
+  });
+  frm.addEventListener('click', e => { const b = e.target.closest('[data-mvall]'); if (b) { exp.add(b.dataset.mvall); draw(); } });
+  draw();
+  return {
+    check: () => { const L = live(), seen = new Set();
+      for (const [key, v] of L) { const [, k, id] = key.split('|'), x = M[k].find(x => x.id === id); if (!x) continue;
+        if (seen.has(k + id)) return `${x.no || x.party} is ticked under two accounts.`; seen.add(k + id);
+        if (!(num(v) > 0)) return `Enter the amount for ${x.no || x.party}, or untick it.`;
+        if (num(v) > x.bal + 0.005) return `The amount for ${x.no || x.party} is more than its balance of LKR ${money(x.bal)}.`; }
+      return ''; },
+    take: live,
+    save: async (T, d, t) => { const n = {rec: 0, pay: 0};
+      for (const [key, v] of T) { const [acct, k, id] = key.split('|'), raw = find(k, id); if (!raw) continue;
+        const r = strip(raw); r.payments = [...(Array.isArray(raw.payments) ? raw.payments : []), {date: d, amount: r2(num(v)), method: '', note: 'Seen in the bank balance', acct, chk: stampOf(d, t)}];
+        await put(k, id, r); n[k]++; }
+      return [n.rec ? plural(n.rec, 'invoice') + ' marked received' : '', n.pay ? plural(n.pay, 'bill') + ' marked paid' : ''].filter(Boolean).join(', '); }
+  };
+}
+const bankHist = h => h.length ? `<div class="sub"><h3>Earlier balances</h3><table><tbody>${h.map(x => `<tr><td>${esc(fdw(x.d))}${x.t ? ', ' + esc(t12(x.t)) : ''}${x.pid ? `<small>${esc(x.note || 'Changed by a receipt or payment')}</small>` : x.ok ? '<small>Marked: the change was not an invoice payment</small>' : ''}</td><td class="r">${money(num(x.bal))}</td></tr>`).join('')}</tbody></table></div>` : '';
+const withHistory = (raw, bal, d, t) => ({...strip(raw), balance: bal, checkedDate: d, checkedTime: t, history: [{d, t, bal}, ...(Array.isArray(raw.history) ? raw.history : [])].slice(0, 30)});
+function fBankUpd(id, key) {
+  const a = find('bank', id); if (!a) return toast('That account no longer exists.', true);
+  const h = Array.isArray(a.history) ? a.history.slice(0, 8) : [];
+  let mb = null, msg = '';
+  openForm({key, title: 'Update balance', saveLabel: 'Save balance', focus: 'balance',
+    top: `<p><b>${esc(a.bank)}</b>${a.account ? ' · ' + esc(a.account) : ''}${a.accNo ? ' · ' + esc(a.accNo) : ''} · ${esc(a.currency || 'LKR')}</p>`,
+    values: {balance: '', checkedDate: today(), checkedTime: nowHM()},
+    fields: [{id: 'balance', label: 'Balance now (' + (a.currency || 'LKR') + ')', type: 'number', req: 1, neg: 1, wide: 1, ph: a.balance !== '' && a.balance != null ? 'Last: ' + money(num(a.balance)) : ''},
+      {id: 'checkedDate', label: 'Checked on', type: 'date', req: 1}, {id: 'checkedTime', label: 'Checked at', type: 'time', req: 1}],
+    extra: '<div id="fmoves"></div>' + bankHist(h),
+    onExtra: () => { mb = moveBox({pairs: () => [{raw: find('bank', id) || a, v: val('balance')}], date: () => val('checkedDate'), watch: t => t.id === 'f-balance' || t.id === 'f-checkedDate'}); },
+    check: () => mb?.check() || '',
+    onSave: async () => { const d = val('checkedDate'), t = val('checkedTime'), T = mb.take();
+      await put('bank', id, withHistory(find('bank', id) || a, nv('balance'), d, t)); msg = await mb.save(T, d, t); },
+    get done() { return 'Balance updated.' + (msg ? ' ' + msg + '.' : ''); }});
+}
+function fBankAll(key) {
+  if (!M) return;
+  const accs = M.bank; if (!accs.length) return fBank(null, 'bank:new');
+  let mb = null, msg = '';
+  openForm({key, title: 'Update bank balances', saveLabel: 'Save balances', focus: 'bal-' + accs[0].id,
+    top: '<p class="mut">Type the balance of each account you checked. Leave the others empty.</p>',
+    values: {checkedDate: today(), checkedTime: nowHM()},
+    fields: [...accs.map(a => ({id: 'bal-' + a.id, label: `${a.bank}${a.account ? ' · ' + a.account : ''} (${a.cur})`, type: 'number', neg: 1, wide: 1, ph: a.has ? `Last: ${money(a.bal)}${isDate(a.checkedDate) ? ' on ' + fds(a.checkedDate) : ''}` : 'No balance yet'})),
+      {id: 'checkedDate', label: 'Checked on', type: 'date', req: 1}, {id: 'checkedTime', label: 'Checked at', type: 'time', req: 1}],
+    extra: '<div id="fmoves"></div>',
+    onExtra: () => { mb = moveBox({pairs: () => accs.map(a => ({raw: find('bank', a.id), v: val('bal-' + a.id)})).filter(p => p.raw), date: () => val('checkedDate'), watch: t => t.id === 'f-checkedDate' || t.id.startsWith('f-bal-')}); },
+    check: () => accs.some(a => val('bal-' + a.id) !== '') ? mb?.check() || '' : 'Type at least one balance.',
+    onSave: async () => { const d = val('checkedDate'), tm = val('checkedTime'), T = mb.take();
+      for (const a of accs) { const v = val('bal-' + a.id), raw = find('bank', a.id); if (v === '' || !raw) continue; await put('bank', a.id, withHistory(raw, Number(v), d, tm)); }
+      msg = await mb.save(T, d, tm); },
+    get done() { return 'Balances updated.' + (msg ? ' ' + msg + '.' : ''); }});
+}
+/* a receipt or payment that changed a bank balance was removed: change the balance back, if nothing was entered on that account since */
+async function undoAdds(gone) {
+  const missed = [];
+  for (const acct of new Set(gone.map(p => p.acct))) {
+    const raw = find('bank', acct); if (!raw) continue;
+    const mine = gone.filter(p => p.acct === acct), h = Array.isArray(raw.history) ? raw.history.slice() : [];
+    let bal = num(raw.balance), n = 0;
+    if (can('bank')) while (h.length && h[0].pid && mine.some(p => p.pid === h[0].pid)) { const p = mine.find(q => q.pid === h[0].pid); bal = r2(bal - num(p.added)); h.shift(); n++; }
+    if (n) { const b = strip(raw); b.balance = bal; b.history = h; await put('bank', acct, b); }
+    if (n < mine.length) missed.push(accName(raw));
+  }
+  return missed.length ? `Check the balance of ${missed.join(' and ')}: it was not changed back, because ${can('bank') ? 'it has been updated since' : 'you cannot edit bank balances'}.` : 'The bank balance was changed back.';
+}
+/* ---------- customers: categories, credit periods and duplicate invoices ----------
+   Agreed terms are records {name, note, terms: [{cat, days}]} in the "cust" collection (never in this public file),
+   suppliers are {name, nature, days, note} in "sup" and categories {name, days} in "cats".
+   Every saved invoice also counts: a customer without agreed terms gets the category and credit days of the last invoice. */
+const tidy = s => String(s ?? '').replace(/\\+(?=['"])/g, '').replace(/\s+/g, ' ').trim();
+const ckey = s => tidy(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
+/* the same customer however it is typed: Sample Traders ( PVT ) LTD = sample traders */
+const nkey = s => { const w = tidy(s).toLowerCase().replace(/['’`]/g, '').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean), k = w.filter(x => !/^(pvt|private|ltd|limited|mr|mrs|ms|dr)$/.test(x)); return (k.length ? k : w).join(''); };
+/* the same number however it is typed: INV-1001 = inv 1001 */
+const noKey = s => String(s ?? '').trim().toLowerCase().replace(/[\s\-_.#]+/g, '-').replace(/^-|-$/g, '').replace(/(\p{L})-(?=\d)/gu, '$1');
+const hasDays = t => t && t.days !== '' && t.days != null;
+const custFor = party => { const k = nkey(party); return k ? S.cust.find(c => nkey(c.name) === k) || null : null; };
+/* this customer's earlier invoices, newest first */
+const invsOf = (party, skip) => { const k = nkey(party); return k ? S.rec.filter(x => x.id !== skip && nkey(x.party) === k).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))) : []; };
+const uniqBy = (L, f) => { const m = new Map(); for (const x of L) { const k = f(x); if (k && !m.has(k)) m.set(k, x); } return [...m.values()]; };
+const custCats = (party, skip) => uniqBy([...(custFor(party)?.terms || []).map(t => t.cat), ...invsOf(party, skip).map(x => x.cat)].filter(Boolean), ckey);
+const catFor = cat => { const k = ckey(cat); return k ? S.cats.find(c => ckey(c.name) === k) || null : null; };
+const allCats = () => uniqBy([...S.cats.map(c => c.name), ...S.cust.flatMap(c => (c.terms || []).map(t => t.cat)), ...S.rec.map(x => x.cat)].filter(Boolean), ckey).sort((a, b) => a.localeCompare(b));
+const custNames = () => uniqBy([...S.cust.map(c => c.name), ...S.rec.map(x => tidy(x.party))].filter(Boolean), nkey).sort((a, b) => a.localeCompare(b));
+const daysCr = n => n === 0 ? 'No credit, due on the invoice date' : plural(n, 'day') + ' credit';
+/* how many credit days this customer gets for this category, and where that comes from */
+function creditFor(party, cat, skip) {
+  if (!nkey(party)) return null;
+  const c = custFor(party), T = c?.terms || [], ck = ckey(cat), known = T.filter(hasDays), note = c?.note || '';
+  const hit = ck ? T.find(t => ckey(t.cat) === ck) || T.find(t => !ckey(t.cat)) : T.length === 1 ? T[0] : null;
+  if (hasDays(hit)) return {days: num(hit.days), why: 'agreed', note};
+  if (!ck && T.length > 1) return {ask: T.map(t => hasDays(t) ? t : {cat: t.cat, days: catFor(t.cat)?.days}).filter(hasDays), note};
+  const usual = catFor(ck ? cat : hit?.cat); if (hasDays(usual)) return {days: num(usual.days), why: 'cat', note};
+  if (!hit && known.length && known.every(t => num(t.days) === num(known[0].days))) return {days: num(known[0].days), why: 'agreed', note};
+  const L = invsOf(party, skip).filter(x => isDate(x.date) && isDate(x.due) && x.due >= x.date);
+  const last = ck ? L.find(x => ckey(x.cat) === ck) || L.find(x => !ckey(x.cat)) : L[0];
+  if (last) return {days: dd(last.due, last.date), why: 'last', no: last.no || '', note};
+  const peers = ck ? S.cust.flatMap(o => o.terms || []).filter(t => ckey(t.cat) === ck && hasDays(t)) : [];
+  if (peers.length > 1 && peers.every(t => num(t.days) === num(peers[0].days))) return {days: num(peers[0].days), why: 'group', note};
+  return {note};
+}
+const supFor = party => { const k = nkey(party); return k ? S.sup.find(c => nkey(c.name) === k) || null : null; };
+/* what suppliers supply, as typed before, so the same words are offered again */
+const natures = () => uniqBy(S.sup.map(c => c.nature).filter(Boolean), ckey).sort((a, b) => a.localeCompare(b));
+const supInfo = n => { const c = supFor(n); return [c?.nature, hasDays(c) ? plural(num(c.days), 'day') : ''].filter(Boolean).join(' · '); };
+const billsOf = party => { const k = nkey(party); return k ? S.pay.filter(x => nkey(x.party) === k) : []; };
+/* a bill's due date is filled in only from credit days saved for the supplier */
+const supCredit = party => { if (!nkey(party)) return null; const c = supFor(party); return {...(hasDays(c) ? {days: num(c.days), why: 'agreed'} : {}), note: c?.note || ''}; };
+/* an invoice or bill that is already saved: block = the same document, otherwise it only looks alike */
+function findDup(k, d, skip) {
+  const R = k === 'rec', n = noKey(d.no), p = nkey(d.party), amt = r2(num(d.amount)); let alike = null;
+  for (const x of S[k]) {
+    if (x.id === skip) continue;
+    const sameP = !!p && nkey(x.party) === p, xn = noKey(x.no);
+    if (n && xn === n && (R || sameP)) return {x, block: true, by: 'no'};
+    if (sameP && amt > 0 && x.date === d.date && r2(num(x.amount)) === amt) { if (!n || !xn) return {x, block: true, by: 'same'}; alike = alike || {x, block: false}; }
+  }
+  return alike;
+}
+function dupText(k, q) {
+  const w = k === 'rec' ? 'invoice' : 'bill', x = q.x, det = `${tidy(x.party)}, ${fd(x.date)}, LKR ${money(num(x.amount))}`;
+  return q.by === 'no' ? `Already saved: ${w} ${x.no} (${det}). The same ${w} can't be saved twice.`
+    : q.block ? `Already saved: ${x.no ? w + ' ' + x.no : (k === 'rec' ? 'an ' : 'a ') + w + ' without a number'} (${det}). The same ${w} can't be saved twice. If this is a different one, enter its number.`
+    : `Check: ${w} ${x.no} has the same ${k === 'rec' ? 'customer' : 'supplier'}, date and amount. Save only if this is a different ${w}.`;
+}
+/* ---------- System Management: customers, suppliers and categories ----------
+   Names typed on invoices and bills are listed too, so each list is complete before anything is added here.
+   A new name is also written to the saved invoices, bills and customers that use it, all in one save. */
+const SYS = {
+  cust: {tab: 'Customers', one: 'customer', ph: 'Customer, category or note', form: fCust, hint: 'The due date of a new invoice is filled in from these credit days. A customer you type on an invoice is added here by itself.',
+    rows: () => custNames().map(n => { const c = custFor(n), L = invsOf(n), last = c ? null : L[0], cr = last ? creditFor(n, last.cat) : null;
+      return {n, note: c?.note, used: L.length ? plural(L.length, 'invoice') : '', key: c ? 'cust:edit:' + c.id : 'cust:from:' + last.id,
+        info: c ? (c.terms?.length ? c.terms.map(termTxt) : ['No credit days yet']) : [(last.cat ? last.cat + ': ' : '') + (hasDays(cr) ? plural(cr.days, 'day') + (cr.why === 'last' ? ', from the last invoice' : '') : 'no credit days yet')]}; })},
+  sup: {tab: 'Suppliers', one: 'supplier', ph: 'Supplier, nature of supply or note', form: fSup, hint: 'If a supplier has credit days, the due date of a new bill is filled in from them. A supplier you type on a bill is added here by itself.',
+    rows: () => partyNames('pay').map(n => { const c = supFor(n), L = billsOf(n);
+      return {n, note: c?.note, used: L.length ? plural(L.length, 'bill') : '', key: c ? 'sup:edit:' + c.id : 'sup:from:' + L[0].id, info: [c?.nature, hasDays(c) ? daysCr(num(c.days)) : 'No credit days yet'].filter(Boolean)}; })},
+  cats: {tab: 'Categories', one: 'category', ph: 'Category', form: fCat, hint: 'Categories are chosen on sales invoices and on customers. A category you type there is added here by itself.',
+    rows: () => allCats().map(n => { const c = catFor(n), u = catUse(n);
+      return {n, used: u.rec.length ? plural(u.rec.length, 'invoice') : '', key: c ? 'cats:edit:' + c.id : 'cats:from:' + encodeURIComponent(n), info: [u.cust.length ? plural(u.cust.length, 'customer') : 'No customers yet', hasDays(c) ? 'Usually ' + (num(c.days) === 0 ? 'no credit' : plural(num(c.days), 'day') + ' credit') : ''].filter(Boolean)}; })}
+};
+const termTxt = t => { const u = hasDays(t) ? t : catFor(t.cat); return `${t.cat || 'All categories'}: ${hasDays(u) ? (num(u.days) === 0 ? 'no credit (0 days)' : plural(num(u.days), 'day')) + (u === t ? '' : ', usual for the category') : 'no credit days yet'}`; };
+const catUse = cat => { const k = ckey(cat); return {cust: k ? S.cust.filter(c => (c.terms || []).some(t => ckey(t.cat) === k)) : [], rec: k ? S.rec.filter(x => ckey(x.cat) === k) : []}; };
+function showSys(t) { if (U.sysT !== t) { U.sysT = t; U.sysQ = byId('sysQ').value = ''; } persist(); rSys(); }
+function rSys() {
+  if (!SYS[U.sysT]) U.sysT = 'cust';
+  const T = SYS[U.sysT], ed = can(U.sysT), q = U.sysQ.trim().toLowerCase(), all = T.rows(), L = all.filter(r => !q || [r.n, r.note, ...r.info].join(' ').toLowerCase().includes(q));
+  byId('sysIntro').textContent = (ed ? 'Create and edit the' : 'The') + ' customers, suppliers and categories used on your invoices and bills.';
+  byId('sysSeg').innerHTML = Object.entries(SYS).map(([k, t]) => `<button type="button" data-s="${k}" aria-pressed="${k === U.sysT}">${t.tab}<span>${k === U.sysT ? all.length : t.rows().length}</span></button>`).join('');
+  const add = byId('sysAdd'); add.hidden = !ed; add.dataset.open = U.sysT + ':new'; add.textContent = '+ Add ' + T.one;
+  byId('sysQ').placeholder = T.ph; byId('sysHint').textContent = T.hint;
+  byId('sysList').innerHTML = L.length ? L.map(r => `<div class="urow"><div><b>${esc(r.n)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}</div><div class="uacc">${r.info.map(i => `<span>${esc(i)}</span>`).join('')}</div><div class="uuse mut">${esc(r.used)}</div><div class="rowacts">${ed ? `<button class="btn" type="button" data-open="${esc(r.key)}" aria-label="Edit ${esc(r.n)}">Edit</button>` : ''}</div></div>`).join('')
+    : `<p class="empty">${all.length ? 'Nothing matches your search.' : `No ${T.tab.toLowerCase()} yet.${ed ? ` Press “+ Add ${T.one}” to add one.` : ''}`}</p>`;
+}
+const badDays = d => d !== '' && !/^\d{1,3}$/.test(d) ? 'Credit days must be a whole number from 0 to 999.' : '';
+/* a name must be new, unless it is this record's own name */
+const badName = (names, key, name, was) => { if (!key(name)) return 'Enter a name with letters or numbers.'; const o = names.find(n => key(n) === key(name)); return o && key(o) !== key(was) ? `${o} is already on the list. Press Edit next to it instead.` : ''; };
+const renamed = (k, was, name) => S[k].filter(x => nkey(x.party) === nkey(was) && x.party !== name).map(x => [k, x.id, {...x, party: name}]);
+const alsoTxt = (n, w) => n ? ` ${plural(n, w)} updated.` : '';
+/* what the form says about a name that is in use: renaming reaches the saved records, and it cannot be deleted */
+const useNote = (who, txt) => txt ? `<p class="note">This ${who} has ${txt}. A new name is changed there too. It can't be deleted while it is in use.</p>` : '';
+function fCust(mode, id, key) {
+  const c = mode === 'edit' ? find('cust', id) : null; if (mode === 'edit' && !c) return toast('That customer no longer exists.', true);
+  const inv = mode === 'from' ? find('rec', id) : null; if (mode === 'from' && !inv) return toast('That customer no longer exists.', true);
+  const was = c ? c.name : inv ? inv.party : '', cr = inv ? creditFor(inv.party, inv.cat) : null, n = invsOf(was).length; let also = 0;
+  let rows = c ? (c.terms || []).map(t => ({cat: t.cat || '', days: t.days ?? ''})) : inv ? [{cat: inv.cat || '', days: hasDays(cr) ? cr.days : ''}] : [];
+  if (!rows.length) rows = [{cat: '', days: ''}];
+  const draw = () => { byId('ctRows').innerHTML = rows.map((r, i) => `<div class="ctr"><label for="ct-c${i}"><span>Category</span><input id="ct-c${i}" data-ct="cat:${i}" list="dl-cat" autocomplete="off" value="${esc(r.cat)}"></label>
+      <label for="ct-d${i}"><span>Credit days</span><input id="ct-d${i}" data-ct="days:${i}" type="number" inputmode="numeric" min="0" step="1" value="${esc(r.days)}"></label>
+      <button type="button" class="btn danger sm" data-ctrm="${i}" aria-label="Remove this category">Remove</button></div>`).join(''); };
+  openForm({key, title: c || inv ? 'Edit customer' : 'Add customer', values: c || (inv ? {name: tidy(inv.party)} : {}),
+    fields: [{id: 'name', label: 'Customer', req: 1, wide: 1}, {id: 'note', label: 'Payment terms or note', wide: 1, ph: 'For example: cheque on delivery'}],
+    extra: '<div class="sub"><h3>Categories and credit days</h3><div id="ctRows"></div><button type="button" class="lnk" id="ctAdd">+ Add another category</button><p class="note">Leave the days empty if none are agreed; 0 means due on the invoice date. Changes apply to new invoices. Saved invoices keep their due dates.</p></div>' + useNote('customer', n ? plural(n, 'invoice') : ''),
+    onExtra: () => { draw(); const box = byId('ctRows');
+      box.addEventListener('input', e => { const t = e.target.dataset?.ct; if (t) { const [f, i] = t.split(':'); rows[i][f] = e.target.value; } });
+      box.addEventListener('click', e => { const b = e.target.closest('[data-ctrm]'); if (b) { rows.splice(Number(b.dataset.ctrm), 1); if (!rows.length) rows = [{cat: '', days: ''}]; draw(); } });
+      byId('ctAdd').onclick = () => { rows.push({cat: '', days: ''}); draw(); byId('ct-c' + (rows.length - 1)).focus(); }; },
+    check: () => { const bad = badName(custNames(), nkey, val('name'), was); if (bad) return bad;
+      const seen = new Set(); for (const r of rows) { const d = String(r.days).trim(); if (!ckey(r.cat) && d === '') continue;
+        const bd = badDays(d); if (bd) return bd;
+        if (seen.has(ckey(r.cat))) return `${tidy(r.cat) || 'An empty category'} is entered twice.`; seen.add(ckey(r.cat)); }
+      return ''; },
+    onSave: async () => { const cats = allCats(), name = tidy(val('name')), more = inv || (c && tidy(was) !== name) ? renamed('rec', was, name) : []; also = more.length;
+      writeOps([['cust', c?.id || newId(), {name, note: val('note'), terms: rows.filter(r => ckey(r.cat) || String(r.days).trim() !== '').map(r => ({cat: cats.find(z => ckey(z) === ckey(r.cat)) || tidy(r.cat), days: String(r.days).trim() === '' ? '' : Number(r.days)}))}], ...more]); },
+    get done() { return (c || inv ? 'Customer saved.' : 'Customer added.') + alsoTxt(also, 'invoice'); },
+    onDelete: c && !n ? () => del('cust', c, 'Customer') : null});
+}
+function fSup(mode, id, key) {
+  const c = mode === 'edit' ? find('sup', id) : null, bill = mode === 'from' ? find('pay', id) : null; if (mode !== 'new' && !c && !bill) return toast('That supplier no longer exists.', true);
+  const was = c ? c.name : bill ? bill.party : '', n = billsOf(was).length; let also = 0;
+  openForm({key, title: c || bill ? 'Edit supplier' : 'Add supplier', values: c || (bill ? {name: tidy(bill.party)} : {}),
+    fields: [{id: 'name', label: 'Supplier', req: 1}, {id: 'nature', label: 'Nature of Supply', list: 'dl-nat', ph: 'For example: packaging, transport'}, {id: 'days', label: 'Credit days', type: 'number', hint: 'Fills in the due date of new bills. Leave empty if none are agreed; 0 means due on the bill date.'}, {id: 'note', label: 'Payment terms or note', ph: 'For example: 50% advance'}],
+    extra: useNote('supplier', n ? plural(n, 'bill') : ''),
+    check: () => badName(partyNames('pay'), nkey, val('name'), was) || badDays(val('days')),
+    onSave: async () => { const name = tidy(val('name')), more = bill || (c && tidy(was) !== name) ? renamed('pay', was, name) : []; also = more.length;
+      writeOps([['sup', c?.id || newId(), {name, nature: S.sup.find(z => z.id !== c?.id && ckey(z.nature) === ckey(val('nature')))?.nature || tidy(val('nature')), days: nv('days'), note: val('note')}], ...more]); },
+    get done() { return (c || bill ? 'Supplier saved.' : 'Supplier added.') + alsoTxt(also, 'bill'); },
+    onDelete: c && !n ? () => del('sup', c, 'Supplier') : null});
+}
+function fCat(mode, id, key) {
+  const c = mode === 'edit' ? find('cats', id) : null; if (mode === 'edit' && !c) return toast('That category no longer exists.', true);
+  const was = c ? c.name : mode === 'from' ? decodeURIComponent(id) : '', k = ckey(was), u = catUse(was); let also = '';
+  openForm({key, title: was ? 'Edit category' : 'Add category', values: c || {name: was},
+    fields: [{id: 'name', label: 'Category', req: 1, wide: 1}, {id: 'days', label: 'Usual credit days', type: 'number', wide: 1, hint: 'Optional. Used for a customer who has no credit days of their own for this category.'}],
+    extra: useNote('category', [u.cust.length ? plural(u.cust.length, 'customer') : '', u.rec.length ? plural(u.rec.length, 'invoice') : ''].filter(Boolean).join(' and ')),
+    check: () => badName(allCats(), ckey, val('name'), was) || badDays(val('days')),
+    onSave: async () => { const name = tidy(val('name')), ops = [['cats', c?.id || newId(), {name, days: nv('days')}]];
+      if (was && tidy(was) !== name) { u.cust.forEach(x => ops.push(['cust', x.id, {...x, terms: x.terms.map(t => ckey(t.cat) === k ? {...t, cat: name} : t)}])); u.rec.forEach(x => ops.push(['rec', x.id, {...x, cat: name}]));
+        also = [u.cust.length ? plural(u.cust.length, 'customer') : '', u.rec.length ? plural(u.rec.length, 'invoice') : ''].filter(Boolean).join(' and '); }
+      writeOps(ops); },
+    get done() { return (was ? 'Category saved.' : 'Category added.') + (also ? ` ${also} updated.` : ''); },
+    onDelete: c && !u.cust.length && !u.rec.length ? () => del('cats', c, 'Category') : null});
+}
+/* the suggestion list under a customer or supplier field: type, then click a name or press Enter to confirm it.
+   A name that is not in the records gets its own last line, "+ New customer", so Enter never picks a wrong one unseen */
+const partyNames = k => k === 'rec' ? custNames() : uniqBy([...S.sup.map(c => c.name), ...S.pay.map(x => tidy(x.party))].filter(Boolean), nkey).sort((a, b) => a.localeCompare(b));
+const custInfo = n => { const C = custCats(n); if (C.length > 1) return C.length + ' categories'; const cr = creditFor(n, C[0] || ''); return [C[0], hasDays(cr) ? plural(cr.days, 'day') : ''].filter(Boolean).join(' · '); };
+function nameBox(inp, k, next) {
+  const R = k === 'rec', who = R ? 'customer' : 'supplier', lab = inp.closest('label'), ul = document.createElement('ul');
+  let L = [], at = 0, busy = false;
+  ul.className = 'sug'; ul.id = inp.id + '-list'; ul.hidden = true; ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-label', R ? 'Customers' : 'Suppliers');
+  lab.classList.add('sugw'); lab.insertAdjacentHTML('beforeend', '<small id="partyHint" role="status"></small>'); lab.append(ul);
+  for (const [a, v] of [['role', 'combobox'], ['aria-autocomplete', 'list'], ['aria-expanded', 'false'], ['aria-controls', ul.id], ['aria-label', R ? 'Customer' : 'Supplier']]) inp.setAttribute(a, v);
+  const known = v => partyNames(k).some(n => nkey(n) === nkey(v));
+  const hint = () => { byId('partyHint').textContent = ckey(inp.value) && !known(inp.value) ? `New ${who}: saved with this ${R ? 'invoice' : 'bill'}.` : ''; };
+  const shut = () => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
+  const mark = () => { [...ul.children].forEach((li, i) => li.setAttribute('aria-selected', i === at)); const li = ul.children[at]; if (li) { inp.setAttribute('aria-activedescendant', li.id); if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight; } };
+  const open = () => {
+    const q = tidy(inp.value), ql = q.toLowerCase(), qk = nkey(q), qc = ckey(q);
+    const rank = n => { if (!q) return 0; const l = n.toLowerCase(); return l.startsWith(ql) || (qk && nkey(n).startsWith(qk)) ? 0 : l.split(/[^\p{L}\p{M}\p{N}]+/u).some(w => w.startsWith(ql)) ? 1 : qc.length > 2 && ckey(n).includes(qc) ? 2 : 9; };
+    L = partyNames(k).map(n => ({n, r: rank(n)})).filter(x => x.r < 9).sort((a, b) => a.r - b.r);
+    if (qc && !known(q)) L.push({n: q, isNew: true});
+    if (!L.length) return shut();
+    at = Math.max(0, L.findIndex(x => !x.isNew && qk && nkey(x.n) === qk));
+    ul.innerHTML = L.map((x, i) => `<li role="option" id="${ul.id}-${i}" data-i="${i}">${x.isNew ? `<span>+ New ${who} “${esc(x.n)}”</span>` : `<span>${esc(x.n)}</span><small>${esc(R ? custInfo(x.n) : supInfo(x.n))}</small>`}</li>`).join('');
+    ul.style.top = (inp.offsetTop + inp.offsetHeight + 4) + 'px';
+    const was = ul.hidden; ul.hidden = false; inp.setAttribute('aria-expanded', 'true'); ul.scrollTop = 0; mark(); if (was) ul.scrollIntoView({block: 'nearest'}); };
+  const pick = i => { const x = L[i]; if (!x) return; busy = true; inp.value = x.n; for (const t of ['input', 'change']) inp.dispatchEvent(new Event(t, {bubbles: true})); busy = false; shut(); hint(); next(); };
+  inp.addEventListener('input', () => { if (busy) return; byId('partyHint').textContent = ''; open(); });
+  inp.addEventListener('click', () => { if (ul.hidden) open(); });
+  inp.addEventListener('blur', () => { shut(); hint(); });
+  inp.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (ul.hidden) return open(); at = (at + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length; mark(); }
+    else if (e.key === 'Enter' && !ul.hidden) { e.preventDefault(); pick(at); }
+    else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); shut(); } });
+  ul.addEventListener('mousedown', e => e.preventDefault());
+  ul.addEventListener('click', e => { e.preventDefault(); const li = e.target.closest('li'); if (li) pick(Number(li.dataset.i)); });
+}
+function fInv(k, id, key) {
+  const R = k === 'rec', x = id ? find(k, id) : null; if (id && !x) return toast('That record no longer exists.', true);
+  let pays = x && Array.isArray(x.payments) ? x.payments.map(p => ({...p})) : [], msg = '';
+  if (pendingDlg?.pays && pendingDlg.key === key) pays = pendingDlg.pays;
+  const acctTxt = p => { if (!p.acct) return ''; const b = find('bank', p.acct); return (R ? 'into ' : 'from ') + (b ? accName(b) : 'a deleted account') + (p.pid ? (R ? ', added to its balance' : ', taken off its balance') : ''); };
+  const drawPays = () => { const el = byId('fextra'); if (!el) return;
+    el.innerHTML = pays.length ? `<div class="sub"><h3>${R ? 'Money received' : 'Payments made'}</h3><table><tbody>${pays.map((p, i) => `<tr><td>${esc(fd(p.date))}<small>${esc([p.method, p.note, acctTxt(p)].filter(Boolean).join(' · '))}</small></td><td class="r">${money(num(p.amount))}</td><td class="r"><button type="button" class="btn danger sm" data-rmpay="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '';
+    $$('[data-rmpay]').forEach(b => b.onclick = () => { pays.splice(Number(b.dataset.rmpay), 1); drawPays(); }); };
+
+  /* duplicates: checked while typing and again on save. An edit is checked only if it changes what identifies the record */
+  const ident = () => ({date: val('date'), party: val('party'), no: val('no'), amount: val('amount')});
+  const dup = () => { const d = ident(); if (x && d.date === x.date && nkey(d.party) === nkey(x.party) && noKey(d.no) === noKey(x.no) && r2(num(d.amount)) === r2(num(x.amount))) return null; return findDup(k, d, id); };
+  const drawDup = () => { const el = byId('dupHint'), q = dup(); el.textContent = q ? dupText(k, q) : ''; el.className = q ? (q.block ? 'bad' : 'warnT') : ''; fel('no').setAttribute('aria-invalid', q?.block ? 'true' : 'false'); };
+
+  /* sales invoices: category and automatic due date */
+  let catBy = !!x?.cat, dueAuto = !x;
+  /* the expected payment date follows the due date until a different date is entered */
+  let dueWas = x?.due || '', expAuto = !x?.expected || x.expected === x.due;
+  const followDue = () => { const d = val('due'); if (R && expAuto && d !== dueWas) fel('expected').value = d; dueWas = d; };
+  const catVal = () => { const v = val('cat'); if (v !== '__new') return v; const t = tidy(val('catNew')); return allCats().find(c => ckey(c) === ckey(t)) || t; };
+  const drawCats = sel => { const mine = custCats(val('party'), id), mk = new Set(mine.map(ckey)), rest = uniqBy([...allCats(), sel].filter(c => c && !mk.has(ckey(c))), ckey);
+    const opt = c => { const cr = creditFor(val('party'), c, id); return `<option value="${esc(c)}">${esc(c)}${mk.has(ckey(c)) && hasDays(cr) ? ' (' + plural(cr.days, 'day') + ')' : ''}</option>`; };
+    fel('cat').innerHTML = `<option value="">Choose a category</option>${mine.length ? `<optgroup label="For this customer">${mine.map(opt).join('')}</optgroup>` : ''}${rest.length ? (mine.length ? `<optgroup label="Other categories">${rest.map(opt).join('')}</optgroup>` : rest.map(opt).join('')) : ''}<option value="__new">+ New category</option>`;
+    fel('cat').value = [...mine, ...rest].find(c => ckey(c) === ckey(sel)) || ''; showNew(); };
+  const showNew = () => { fel('catNew').closest('label').hidden = val('cat') !== '__new'; };
+  const dueFor = () => { const cr = R ? creditFor(val('party'), catVal(), id) : supCredit(val('party')); return {cr, due: hasDays(cr) && isDate(val('date')) ? addD(val('date'), cr.days) : ''}; };
+  const drawDue = fill => { const {cr, due} = dueFor(); if (fill && dueAuto) fel('due').value = due; followDue();
+    const note = cr?.note ? ' ' + cr.note + (/[.!?]$/.test(cr.note) ? '' : '.') : '', now = val('due');
+    const src = !hasDays(cr) ? '' : cr.why === 'last' ? `${daysCr(cr.days)}, the same as this customer's last invoice${cr.no ? ' (' + cr.no + ')' : ''}.` : cr.why === 'group' ? `${daysCr(cr.days)}, as for other customers in this category.` : cr.why === 'cat' ? `${daysCr(cr.days)}, usual for this category.` : `${daysCr(cr.days)}.`;
+    const typing = document.activeElement === fel('party') && !partyNames(k).some(n => nkey(n) === nkey(val('party')));
+    byId('dueHint').innerHTML = !cr || typing ? (R ? 'Filled in by itself when you choose the customer. You can change it.' : 'Filled in by itself if this supplier has credit days in System Management. You can change it.')
+      : cr.ask ? `Choose the category to fill this in${cr.ask.length ? ': ' + esc(cr.ask.map(t => `${t.cat} ${plural(num(t.days), 'day')}`).join(', ')) : ''}.${esc(note)}`
+      : !src && cr.note ? `No fixed credit days, so enter the due date.${esc(note)}`
+      : !src && !R ? 'No credit days are saved for this supplier, so enter the due date.'
+      : !src ? `No credit period for this customer${catVal() ? ' and category' : ''} yet. Enter the due date and it will be suggested next time.`
+      : !due || now === due ? esc(src + note)
+      : `${esc(src)} That would be ${esc(fd(due))}. <button type="button" class="lnk" id="dueUse">Use ${esc(fds(due))}</button>${esc(note)}`;
+    const u = byId('dueUse'); if (u) u.onclick = e => { e.preventDefault(); fel('due').value = due; dueAuto = true; drawDue(); }; };
+  const onParty = () => { const C = custCats(val('party'), id), cur = catVal(); let s = cur;
+    if (C.length) { if (!C.some(c => ckey(c) === ckey(cur))) { s = C.length === 1 ? C[0] : ''; catBy = false; } } else if (!catBy) s = '';
+    if (val('cat') === '__new' && s === cur) return showNew(); drawCats(s); };
+  const canon = () => { const v = tidy(val('party')); return x ? v : partyNames(k).find(n => nkey(n) === nkey(v)) || v; };
+
+  openForm({key, title: x ? (R ? 'Edit invoice' : 'Edit bill') : (R ? 'New sales invoice' : 'New supplier bill'), values: x || {date: today()},
+    fields: [{id: 'date', label: R ? 'Invoice date' : 'Bill date', type: 'date', req: 1}, {id: 'party', label: R ? 'Customer' : 'Supplier', req: 1, ph: 'Type a name to search'},
+      ...(R ? [{id: 'cat', label: 'Category', type: 'select', opts: []}, {id: 'catNew', label: 'New category', ph: 'Type the category name'}] : []),
+      {id: 'no', label: R ? 'Invoice no.' : 'Bill no.'}, {id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1},
+      {id: 'due', label: 'Due date', type: 'date', req: 1}, {id: 'expected', label: R ? 'Expected payment date' : 'Planned payment date', type: 'date', hint: R ? 'Filled in from the due date. Change it to the cheque date or the date promised.' : 'Optional: the date you plan to pay'},
+      {id: 'notes', label: 'Notes', type: 'textarea', wide: 1}],
+    onExtra: () => { drawPays();
+      fel('no').closest('label').insertAdjacentHTML('beforeend', '<small id="dupHint" role="status"></small>');
+      for (const i of ['date', 'party', 'no', 'amount']) fel(i).addEventListener('input', drawDup);
+      fel('party').addEventListener('change', () => { const c = canon(); if (c !== val('party')) { fel('party').value = c; drawDup(); } });
+      nameBox(fel('party'), k, () => fel(R && !val('cat') ? 'cat' : 'no').focus());
+      fel('due').closest('label').insertAdjacentHTML('beforeend', '<small id="dueHint"></small>');
+      if (R) drawCats(x?.cat || ''); if (x) dueAuto = !!x.due && x.due === dueFor().due;
+      fel('date').addEventListener('input', () => drawDue(true));
+      fel('party').addEventListener('input', () => { if (R) onParty(); drawDue(true); }); fel('party').addEventListener('blur', () => drawDue());
+      if (R) { fel('cat').addEventListener('change', () => { catBy = !!val('cat'); showNew(); if (val('cat') === '__new') fel('catNew').focus(); drawDue(true); });
+        fel('catNew').addEventListener('input', () => drawDue(true)); }
+      fel('due').addEventListener('input', () => { dueAuto = !val('due'); drawDue(); });
+      fel('expected').addEventListener('input', () => { expAuto = !val('expected') || val('expected') === val('due'); });
+      drawDue(); },
+    check: () => { if (!S.got.has(k)) return 'Your records are still loading. Try again in a moment.';
+      if (R && val('cat') === '__new' && !ckey(val('catNew'))) return 'Type the new category, or choose one from the list.';
+      const q = dup(); return q?.block ? dupText(k, q) : ''; },
+    onSave: async () => { await put(k, id, {date: val('date'), party: canon(), ...(R ? {cat: catVal()} : {}), no: val('no'), amount: nv('amount'), due: val('due'), expected: val('expected'), notes: val('notes'), payments: pays});
+      const gone = (x && Array.isArray(x.payments) ? x.payments : []).filter(p => p.pid && p.acct && !pays.some(q => q.pid === p.pid));
+      if (gone.length) msg = await undoAdds(gone); },
+    get done() { return (x ? 'Saved.' : (R ? 'Invoice added.' : 'Bill added.')) + (msg ? ' ' + msg : ''); },
+    onDelete: x ? () => del(k, x, R ? 'Invoice' : 'Bill') : null});
+  U.dlg.getPays = () => pays;
+}
+function fRecv(k, id, key) {
+  const R = k === 'rec', x = id ? find(k, id) : null; if (!x) return toast('That record no longer exists.', true);
+  const info = invInfo(x, today()), H = U.recvHint && U.recvHint.k === k ? U.recvHint : null;
+  const accs = S.bank.slice().sort((a, b) => accName(a).localeCompare(accName(b)));
+  let last = ''; try { last = localStorage.getItem('cyrox-cf-acct-' + k) || ''; } catch {}
+  const acct0 = H?.acct || (accs.some(a => a.id === last) ? last : accs[0]?.id || '');
+  let choice = H ? 'included' : '', auto = false, msg = '';
+  const curAcc = () => { const r = find('bank', byId('f-acct')?.value || ''); return r ? bankInfo(r) : null; };
+  const drawBank = () => {
+    const el = byId('fbank'); if (!el) return;
+    const a = curAcc();
+    if (!a || !a.has) { choice = ''; el.innerHTML = `<p class="bkn mut">${a ? 'This account has no balance yet, so' : 'No account is linked, so'} no bank balance is changed.</p>`; return; }
+    const amt = num(val('amount')), d = val('date'), inAcc = a.cur === 'LKR' ? amt : a.rate ? amt / a.rate : null;
+    const okAdd = can('bank') && inAcc != null, nb = inAcc == null ? null : r2(a.bal + (R ? inAcc : -inAcc));
+    const sg = R ? 1 : -1, from = addD(today(), -MOVE_DAYS);
+    const seen = amt > 0 ? checksOf(a).find(c => !c.ok && c.d >= from && sg * c.move - taggedTo(k, a.id, c.stamp) >= amt * 0.98) : null;
+    if (!okAdd) choice = 'included';
+    else if (seen && !choice) { choice = 'included'; auto = true; }
+    else if (!seen && auto) { choice = ''; auto = false; }
+    const stamp = stampOf(a.checkedDate, a.checkedTime);
+    const note = seen ? `<p class="bkn okT">LKR ${money(sg * seen.move - taggedTo(k, a.id, seen.stamp))} ${R ? 'came into' : 'went out of'} this account by the balance check on ${esc(stampTxt(seen.stamp))} and is not marked against ${R ? 'an invoice' : 'a bill'} yet, so this ${R ? 'money' : 'payment'} is most likely already in the balance.</p>`
+      : choice === 'included' && isDate(d) && isDate(a.checkedDate) && a.checkedDate < d ? `<p class="bkn warnT">The balance was last checked before the date ${R ? 'received' : 'paid'}. Keep “already in” only if the money ${R ? 'was in the bank' : 'had left the bank'} by then.</p>` : '';
+    el.innerHTML = `<p class="bkn">Balance you last entered: <b>${esc(a.cur)} ${money(a.bal)}</b>${stamp ? ', checked ' + esc(stampTxt(stamp)) : ''}</p>
+      <div class="rads" role="radiogroup" aria-label="Bank balance">
+        <label class="rad"><input type="radio" name="inbank" value="included"${choice === 'included' ? ' checked' : ''}><span><b>${R ? 'The money is already in this balance' : 'The payment is already out of this balance'}</b><small>Nothing changes. Choose this if you entered the balance after the money ${R ? 'came in' : 'went out'}.</small></span></label>
+        <label class="rad${okAdd ? '' : ' off'}"><input type="radio" name="inbank" value="added"${choice === 'added' ? ' checked' : ''}${okAdd ? '' : ' disabled'}><span><b>${R ? 'Add it to the balance' : 'Take it off the balance'}${nb != null && okAdd ? `: ${money(a.bal)} → ${money(nb)}` : ''}</b><small>${!can('bank') ? 'Only a user who can edit Bank and cash can change a balance.' : inAcc == null ? 'Enter the exchange rate on this account first.' : (a.cur !== 'LKR' ? `LKR ${money(amt)} is ${esc(a.cur)} ${money(inAcc)} at ${esc(a.rate)}. ` : '') + `Choose this if the money ${R ? 'came in' : 'went out'} after you last entered the balance.`}</small></span></label>
+      </div>${note}`;
+  };
+  openForm({key, title: R ? 'Record money received' : 'Record payment made', saveLabel: R ? 'Save receipt' : 'Save payment', focus: 'amount',
+    top: `<p><b>${esc(info.party)}</b>${info.no ? ' · ' + esc(info.no) : ''}</p><div class="sumbox"><div><span>${R ? 'Invoice' : 'Bill'} amount</span><b>${money(info.amt)}</b></div><div><span>${R ? 'Received' : 'Paid'} so far</span><b>${money(info.paid)}</b></div><div><span>Balance</span><b>${money(info.bal)}</b></div></div>`,
+    values: {date: H && isDate(H.d) ? H.d : today(), amount: H ? r2(Math.min(info.bal, H.amount)) : info.bal, method: 'Bank transfer'},
+    fields: [{id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1, hint: 'The full balance is filled in. Change it for a part payment.'}, {id: 'date', label: R ? 'Date received' : 'Date paid', type: 'date', req: 1},
+      {id: 'method', label: 'Paid by', type: 'select', opts: METHODS}, {id: 'note', label: 'Reference', ph: 'Cheque no. or bank reference'}],
+    extra: `<div class="sub"><h3>Bank account</h3><label for="f-acct"><span>${R ? 'Paid into' : 'Paid from'}</span><select id="f-acct">${accs.map(a => `<option value="${esc(a.id)}">${esc(accName(a))} (${esc(a.currency || 'LKR')})</option>`).join('')}<option value="">${R ? 'Not into a bank account' : 'Not from a bank account'}</option></select></label><div id="fbank"></div></div>`,
+    onExtra: () => {
+      byId('f-acct').value = acct0;
+      byId('f-acct').addEventListener('change', () => { choice = ''; auto = false; drawBank(); });
+      fel('amount').addEventListener('input', drawBank); fel('date').addEventListener('input', drawBank);
+      byId('fbank').addEventListener('change', e => { if (e.target.name === 'inbank') { choice = e.target.value; auto = false; drawBank(); } });
+      drawBank(); },
+    check: () => { const amt = num(val('amount'));
+      if (!(amt > 0)) return 'Enter an amount above zero.';
+      if (amt > info.bal + 0.005) return `The amount is more than the balance of LKR ${money(info.bal)}.`;
+      const a = curAcc(); if (a && a.has && !choice) return R ? 'Choose whether this money is already in the bank balance, or should be added to it.' : 'Choose whether this payment is already out of the bank balance, or should be taken off it.';
+      return ''; },
+    onSave: async () => {
+      const raw = find('bank', byId('f-acct').value), a = raw ? bankInfo(raw) : null, amt = r2(num(val('amount'))), cur = find(k, id) || x;
+      const p = {date: val('date'), amount: amt, method: val('method'), note: val('note')};
+      let b = null;
+      if (a) { p.acct = a.id; try { localStorage.setItem('cyrox-cf-acct-' + k, a.id); } catch {} }
+      if (a && a.has && choice === 'included') p.chk = H && H.acct === a.id ? H.chk : pickCheck(k, raw, amt);
+      if (a && a.has && choice === 'added') {
+        const ch = r2((R ? 1 : -1) * (a.cur === 'LKR' ? amt : amt / a.rate)), nb = r2(a.bal + ch);
+        p.pid = newId(); p.added = ch;
+        b = strip(raw); b.balance = nb;
+        b.history = [{d: today(), t: nowHM(), bal: nb, pid: p.pid, note: (R ? 'Received: ' : 'Paid: ') + [cur.no, cur.party].filter(Boolean).join(' · ')}, ...(Array.isArray(raw.history) ? raw.history : [])].slice(0, 30);
+        msg = `${accName(raw)} is now ${a.cur} ${money(nb)}.`;
+      }
+      const d = strip(cur); d.payments = [...(Array.isArray(cur.payments) ? cur.payments : []), p]; await put(k, id, d);
+      if (b) await put('bank', raw.id, b);
+    },
+    get done() { return (R ? 'Money received recorded.' : 'Payment recorded.') + (msg ? ' ' + msg : ''); }});
+}
+function fSTL(id, key) {
+  const s = id ? find('stl', id) : null; if (id && !s) return toast('That STL no longer exists.', true);
+  openForm({key, title: s ? 'Edit short-term loan' : 'New short-term loan', values: s || {drawn: today(), status: 'Active'},
+    fields: [{id: 'bank', label: 'Bank', req: 1}, {id: 'ref', label: 'Facility / ref. no.'}, {id: 'purpose', label: 'Purpose', wide: 1},
+      {id: 'drawn', label: 'Drawdown date', type: 'date', req: 1}, {id: 'amount', label: 'Loan amount (LKR)', type: 'number', req: 1},
+      {id: 'rate', label: 'Interest rate (% per year)', type: 'number', ph: '13.5'}, {id: 'maturity', label: 'Maturity date', type: 'date', req: 1},
+      {id: 'interest', label: 'Interest amount (optional)', type: 'number', hint: 'Leave empty to calculate it'}, {id: 'repaid', label: 'Amount repaid so far', type: 'number'},
+      {id: 'status', label: 'Status', type: 'select', opts: ['Active', 'Settled', 'Rolled over']}, {id: 'notes', label: 'Notes', type: 'textarea', wide: 1}],
+    check: () => val('maturity') < val('drawn') ? 'Maturity date must be after the drawdown date.' : '',
+    onSave: async () => { await put('stl', id, {bank: val('bank'), ref: val('ref'), purpose: val('purpose'), drawn: val('drawn'), amount: nv('amount'), rate: nv('rate'), maturity: val('maturity'), interest: nv('interest'), repaid: nv('repaid'), status: val('status'), notes: val('notes'), repayments: s?.repayments || []}); },
+    done: s ? 'Saved.' : 'STL added.',
+    onDelete: s ? () => del('stl', s, 'STL') : null});
+}
+function fRepay(id, key) {
+  const s = find('stl', id); if (!s) return toast('That STL no longer exists.', true);
+  const info = stlInfo(s, today());
+  openForm({key, title: 'Record STL repayment', saveLabel: 'Save repayment', focus: 'amount',
+    top: `<p><b>${esc(info.bank)}</b>${info.ref ? ' · ' + esc(info.ref) : ''}</p><div class="sumbox"><div><span>Total due</span><b>${money(info.total)}</b></div><div><span>Repaid so far</span><b>${money(num(s.repaid))}</b></div><div><span>Outstanding</span><b>${money(info.os)}</b></div></div>`,
+    values: {date: today(), amount: info.os},
+    fields: [{id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1}, {id: 'date', label: 'Date repaid', type: 'date', req: 1}],
+    check: () => !(num(val('amount')) > 0) ? 'Enter an amount above zero.' : '',
+    onSave: async () => { const d = strip(s); d.repaid = r2(num(s.repaid) + num(val('amount'))); d.repayments = [...(Array.isArray(s.repayments) ? s.repayments : []), {date: val('date'), amount: nv('amount')}]; if (d.repaid >= info.total - 0.005) d.status = 'Settled'; await put('stl', id, d); },
+    done: 'Repayment recorded.'});
+}
+function fLoan(id, key) {
+  const l = id ? find('loans', id) : null; if (id && !l) return toast('That loan no longer exists.', true);
+  openForm({key, title: l ? 'Edit loan' : 'New loan or lease', values: l || {type: 'Term loan', freq: 'Monthly', status: 'Active'},
+    fields: [{id: 'bank', label: 'Bank or lender', req: 1}, {id: 'ref', label: 'Loan ref. no.'}, {id: 'type', label: 'Loan type', type: 'select', opts: LOAN_TYPES},
+      {id: 'granted', label: 'Grant date', type: 'date'}, {id: 'amount', label: 'Loan amount (LKR)', type: 'number'}, {id: 'rate', label: 'Interest rate (% per year)', type: 'number'},
+      {id: 'freq', label: 'Repayment frequency', type: 'select', opts: Object.keys(FREQ)}, {id: 'count', label: 'Number of installments (total)', type: 'number', req: 1},
+      {id: 'inst', label: 'Installment amount (LKR)', type: 'number', req: 1}, {id: 'first', label: 'First installment date', type: 'date', req: 1},
+      {id: 'capital', label: 'Capital outstanding per bank statement', type: 'number', hint: 'Optional. If empty it is estimated.'}, {id: 'status', label: 'Status', type: 'select', opts: ['Active', 'Settled']},
+      {id: 'notes', label: 'Notes', type: 'textarea', wide: 1}],
+    check: () => !(Number.isInteger(Number(val('count'))) && Number(val('count')) > 0) ? 'Number of installments must be a whole number.' : '',
+    onSave: async () => { await put('loans', id, {bank: val('bank'), ref: val('ref'), type: val('type'), granted: val('granted'), amount: nv('amount'), rate: nv('rate'), freq: val('freq'), count: nv('count'), inst: nv('inst'), first: val('first'), capital: nv('capital'), status: val('status'), notes: val('notes')}); },
+    done: l ? 'Saved.' : 'Loan added.',
+    onDelete: l ? () => del('loans', l, 'Loan') : null});
+}
+/* ---------- backups ----------
+   Automatic: on a PC (Chrome or Edge) you choose a folder inside your Google Drive folder once, for example
+   H: > My Drive > Cash Flow Backups. While the system is open it checks every 2 minutes and, if anything changed,
+   writes CashFlow-backup-latest.json and CashFlow-backup-YYYY-MM-DD.json (one per day, the last 60 days are kept).
+   Google Drive for desktop uploads them. By hand: download a backup file, or restore one (add to or replace your records). */
+const BK = (() => {
+  const EVERY = 120000, KEEP = 60, can = 'showDirectoryPicker' in window && window.isSecureContext;
+  let dir = null, perm = 'none', st = {}, busy = false, err = '';
+  try { st = JSON.parse(localStorage.getItem('cyrox-cf-backup') || '{}') || {}; } catch {}
+  const saveSt = () => { try { localStorage.setItem('cyrox-cf-backup', JSON.stringify(st)); } catch {} };
+  const idb = (mode, fn) => new Promise((res, rej) => {
+    const o = indexedDB.open('cyrox-cf-backup', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('kv');
+    o.onerror = () => rej(o.error);
+    o.onsuccess = () => { const tx = o.result.transaction('kv', mode), r = fn(tx.objectStore('kv')); tx.oncomplete = () => { o.result.close(); res(r?.result); }; tx.onerror = () => rej(tx.error); };
+  });
+  const records = () => ({bank: S.bank, rec: S.rec, pay: S.pay, stl: S.stl, loans: S.loans, cust: S.cust, sup: S.sup, cats: S.cats, settings: S.set.id ? [S.set] : []});
+  const fileText = () => JSON.stringify({app: 'cyrox-cashflow', version: 1, saved: new Date().toISOString(), data: records()}, null, 1);
+  const hashOf = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + s.length.toString(36); };
+  const ready = () => !!S.db && S.got.size >= 6 && isAdmin();
+  async function init() {
+    if (!can) return;
+    try { dir = await idb('readonly', s => s.get('dir')); } catch {}
+    if (dir) { try { perm = await dir.queryPermission({mode: 'readwrite'}); } catch { perm = 'none'; } }
+    status(); if (perm === 'granted') run();
+  }
+  async function choose() {
+    let d;
+    try { d = await showDirectoryPicker({id: 'cyrox-cf-backups', mode: 'readwrite', startIn: 'documents'}); }
+    catch (e) { if (e.name !== 'AbortError') toast('That folder cannot be used: ' + e.message, true); return; }
+    dir = d; perm = 'granted'; st = {folder: d.name}; saveSt();
+    try { await idb('readwrite', s => s.put(d, 'dir')); } catch {}
+    await run(true); if (!err) toast('Backups go to “' + d.name + '” every 2 minutes'); redraw();
+  }
+  async function resume() {
+    if (!dir) return choose();
+    try { perm = await dir.requestPermission({mode: 'readwrite'}); } catch { perm = 'denied'; }
+    if (perm === 'granted') await run(true); redraw();
+  }
+  async function stop() { dir = null; perm = 'none'; st = {}; err = ''; saveSt(); try { await idb('readwrite', s => s.delete('dir')); } catch {} redraw(); toast('Automatic Drive backups are off'); }
+  async function write(name, text) { const fh = await dir.getFileHandle(name, {create: true}), w = await fh.createWritable(); await w.write(text); await w.close(); }
+  async function run(force) {
+    if (!dir || perm !== 'granted' || !ready() || busy) return;
+    const h = hashOf(JSON.stringify(records()));
+    if (!force && h === st.hash) return;
+    busy = true;
+    try {
+      const text = fileText();
+      await write('CashFlow-backup-latest.json', text); await write('CashFlow-backup-' + today() + '.json', text);
+      st.last = Date.now(); st.hash = h; err = ''; saveSt();
+      if (st.pruned !== today()) { st.pruned = today(); saveSt(); prune(); }
+    } catch (e) { if (e.name === 'NotAllowedError' || e.name === 'SecurityError') perm = 'prompt'; else err = e.message || String(e); }
+    busy = false; redraw();
+  }
+  async function prune() { const cut = addD(today(), -KEEP); try { for await (const [name] of dir.entries()) { const m = /^CashFlow-backup-(\d{4}-\d{2}-\d{2})\.json$/.exec(name); if (m && m[1] < cut) await dir.removeEntry(name); } } catch {} }
+  setInterval(() => run(), EVERY);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) run(); });
+  const ago = ms => { if (!ms) return 'not yet'; const s = (Date.now() - ms) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : new Date(ms).toLocaleString('en-GB'); };
+  function status() {
+    const el = byId('backupStatus'); if (!el) return;
+    el.innerHTML = !can || !user || !isAdmin() ? '' : !dir ? '<b class="warnT">Drive backup off</b><button type="button" class="lnk" data-act="bk:choose">Set it up</button>'
+      : perm !== 'granted' ? '<b class="warnT">Drive backup paused</b><button type="button" class="lnk" data-act="bk:resume">Resume</button>'
+      : err ? '<b class="bad">Drive backup problem</b>' + esc(err) : '<b>Drive backup · every 2 min</b>Last ' + ago(st.last);
+  }
+  setInterval(status, 30000);
+  function redraw() { status(); drawBk(); if (M) rDash(); }
+  function card() {
+    if (!can) return '<p class="mut">Automatic backups to a folder work in Chrome or Edge on a computer. Here, use “Download backup file” below. Your records are also saved in the cloud.</p>';
+    if (!dir) return '<p class="mut">Choose a folder inside your Google Drive folder, for example <b>H: › My Drive › Cash Flow Backups</b>. While the system is open on this computer, it saves a full backup there every 2 minutes when something changed, and Google Drive uploads it.</p><div class="bkrow"><button class="btn primary" type="button" data-act="bk:choose">Choose backup folder</button></div>';
+    return `<div class="kv"><span>Folder</span><b>${esc(dir.name)}</b></div><div class="kv"><span>Last backup</span><b class="${err ? 'bad' : ''}">${perm !== 'granted' ? 'Paused: press Resume' : err ? esc(err) : ago(st.last)}</b></div>
+      <div class="bkrow">${perm !== 'granted' ? '<button class="btn primary" type="button" data-act="bk:resume">Resume backups</button>' : '<button class="btn" type="button" data-act="bk:now">Back up now</button>'}<button class="btn" type="button" data-act="bk:choose">Change folder</button><button class="btn" type="button" data-act="bk:stop">Stop</button></div>
+      <p class="note">Files: CashFlow-backup-latest.json and one per day for the last ${KEEP} days. After the computer restarts, the browser may ask once to allow the folder again: choose “Allow on every visit”.</p>`;
+  }
+  function download() {
+    const name = 'CashFlow-backup-' + today() + '.json', a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([fileText()], {type: 'application/json'})); a.download = name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast('Downloading ' + name);
+  }
+  return {init, choose, resume, stop, run, status, card, download, fileText, get can() { return can; }, get off() { return isAdmin() && can && !dir; }, get paused() { return isAdmin() && can && !!dir && perm !== 'granted'; }};
+})();
+let restoreFile = null;
+function fBackup() {
+  U.dlg = {key: 'backup'};
+  dlg.innerHTML = `<div class="dw">${dhead('Backup and restore')}<div class="fbody" id="bkBody"></div></div>`;
+  restoreFile = null; drawBk(); showDlg();
+}
+function drawBk() {
+  const el = byId('bkBody'); if (!el) return;
+  el.innerHTML = `<div class="sub" style="margin-top:0"><h3>Saved in the cloud</h3><p class="mut">Every change is saved in your cloud account at once. Sign in on any computer or phone and your records are there.</p></div>
+    <div class="sub"><h3>Automatic Google Drive backup, every 2 minutes</h3>${BK.card()}</div>
+    <div class="sub"><h3>Backup file</h3><p class="mut">Save a copy of all your records as one file.</p><div class="bkrow"><button class="btn" type="button" data-act="bk:download">Download backup file</button></div></div>
+    <div class="sub"><h3>Restore from a backup</h3><p class="mut">Pick a backup file, for example CashFlow-backup-latest.json in your Cash Flow Backups folder.</p>
+      <label for="f-restore">Backup file<input id="f-restore" type="file" accept=".json,application/json"></label><div id="rsChoice"></div></div>`;
+  byId('f-restore').addEventListener('change', onRestoreFile);
+}
+async function onRestoreFile(e) {
+  const f = e.target.files?.[0], box = byId('rsChoice'); restoreFile = null; if (!f) { box.innerHTML = ''; return; }
+  let obj; try { obj = JSON.parse(await f.text()); } catch { box.innerHTML = '<p class="err">That file is not a backup file.</p>'; return; }
+  if (obj?.app !== 'cyrox-cashflow' || !obj.data) { box.innerHTML = '<p class="err">That file is not a cash flow backup.</p>'; return; }
+  restoreFile = obj; const n = c => (Array.isArray(obj.data[c]) ? obj.data[c].length : 0);
+  box.innerHTML = `<p>The file from ${esc(fd(String(obj.saved || '').slice(0, 10)) || 'an unknown date')} holds ${plural(n('bank'), 'bank account')}, ${plural(n('rec'), 'invoice')}, ${plural(n('pay'), 'bill')}, ${plural(n('stl'), 'STL')} and ${plural(n('loans'), 'loan')}. From System Management: ${plural(n('cust'), 'customer')}, ${plural(n('sup'), 'supplier')} and ${n('cats')} ${n('cats') === 1 ? 'category' : 'categories'}.</p>
+    <p class="mut"><b>Add to my records</b> keeps everything you have and adds what is only in the file. <b>Replace my records</b> makes your records exactly the file, on every device.</p>
+    <div class="bkrow"><button class="btn primary" type="button" data-act="bk:add">Add to my records</button><button class="btn danger" type="button" data-act="bk:replace" id="rsReplace">Replace my records</button></div>`;
+}
+function restore(mode) {
+  if (!restoreFile || !S.db) return;
+  const D = restoreFile.data, ops = [];
+  for (const c of [...COLS, 'settings']) {
+    if (!Array.isArray(D[c])) continue;   // a file from before this kind of record existed leaves yours as they are
+    const mine = c === 'settings' ? (S.set.id ? [S.set] : []) : S[c], have = new Set(mine.map(x => x.id)), theirs = (Array.isArray(D[c]) ? D[c] : []).filter(r => r && typeof r === 'object' && /^[A-Za-z0-9_-]{1,64}$/.test(String(r.id || '')));
+    for (const r of theirs) if (mode === 'replace' || !have.has(String(r.id))) ops.push([c, String(r.id), r]);
+    if (mode === 'replace') { const keep = new Set(theirs.map(r => String(r.id))); for (const id of have) if (!keep.has(id)) ops.push([c, id, null]); }
+  }
+  writeOps(ops);
+  restoreFile = null; closeDlg();
+  toast(ops.length ? `Restored: ${ops.length} record${ops.length === 1 ? '' : 's'} ${mode === 'replace' ? 'changed' : 'added'}.` : 'Nothing to add: you already have every record in that file.');
+}
+/* ---------- users and access (administrator only) ----------
+   A user has a user name, not an email. Firebase needs an address, so the app makes one that can never receive mail.
+   The first password is replaced by the user at the first sign-in; until then the security rules show them nothing.
+   Nobody can change another person's Firebase password from an app, so a reset makes a new sign-in for the same user
+   and removes the old one: the old password, and every device signed in with it, stops working. */
+const INTERNAL = 'users.cyrox-cashflow.invalid';
+const normUser = s => String(s ?? '').trim().toLowerCase();
+const okUser = n => n.length >= 2 && n.length <= 30 && /^[a-z0-9]+([._-][a-z0-9]+)*$/.test(n);
+/* Firebase refuses passwords under 6 characters; a first password equal to a short user name is lengthened here and at sign-in */
+const authPw = p => p.length < 6 ? p + '#cyrox' : p;
+/* the user name typed as the password counts however it is capitalised */
+const asPw = (p, n) => normUser(p) === n ? n : p;
+const human = m => Object.assign(new Error(m), {human: true});
+let helperAuth = null;
+/* a second, unseen sign-in that creates the account, so the administrator stays signed in */
+async function newAccount(username, pw) {
+  if (!helperAuth) { const h = FB.initializeApp(window.FIREBASE_CONFIG, 'cyrox-helper').auth(); await h.setPersistence(FB.auth.Auth.Persistence.NONE); helperAuth = h; }
+  const email = `${username}.${[...crypto.getRandomValues(new Uint8Array(5))].map(b => b.toString(16).padStart(2, '0')).join('')}@${INTERNAL}`;
+  try { const c = await helperAuth.createUserWithEmailAndPassword(email, authPw(asPw(pw, username))); helperAuth.signOut().catch(() => {}); return {uid: c.user.uid, email}; }
+  catch (x) { throw human(x?.code === 'auth/network-request-failed' ? 'No internet connection. Connect and try again.'
+    : /admin-restricted-operation|operation-not-allowed/.test(x?.code || '') ? 'Firebase is not allowing new sign-ins. In Firebase, open Authentication, Settings, User actions, tick Enable create (sign-up) and save. Then try again.'
+    : x?.code === 'auth/too-many-requests' ? 'Too many new sign-ins in a short time. Wait a few minutes and try again.' : 'The sign-in could not be created: ' + emsg(x)); }
+}
+/* save a user with a new sign-in; for a reset, the old one is removed in the same save */
+async function issueLogin(data, pw, old) {
+  setBusy(1);
+  try {
+    const a = await newAccount(data.username, pw), b = fs.batch();
+    b.set(MEMBERS().doc(a.uid), {...data, email: a.email, first: true, updated: Date.now()});
+    if (old) { b.delete(MEMBERS().doc(old.id)); if (old.username !== data.username) b.delete(LOGINS().doc(old.username)); }
+    b.set(LOGINS().doc(data.username), {email: a.email});
+    await b.commit(); lastSync = Date.now();
+  } finally { setBusy(-1); }
+}
+const badUser = (n, own) => !n ? 'User name is required.' : n.includes('@') ? 'Use a short user name, not an email address.'
+  : !okUser(n) ? 'A user name has 2 to 30 letters or numbers, without spaces. A dot, hyphen or underscore can go between them.'
+  : (S.members || []).some(x => x.id !== own && x.username === n) ? `The user name “${n}” is already used by another user.` : '';
+function fReset(id, key) {
+  const m = (S.members || []).find(x => x.id === id); if (!m) return toast('That user no longer exists.', true);
+  openForm({key, title: 'Reset password', saveLabel: 'Reset password', fields: [],
+    top: `<p>Reset the password of <b>${esc(m.name || m.username)}</b>?</p><ul class="steps"><li>The password becomes the user name: <b>${esc(m.username)}</b></li><li>The old password stops working, and they are signed out on every device.</li><li>They create a new password at the next sign-in.</li></ul>`,
+    onSave: () => issueLogin({name: m.name || '', username: m.username, role: m.role, perm: m.perm || {}, active: m.active !== false, created: m.created || Date.now()}, m.username, m),
+    done: `Password reset. ${m.name || m.username} signs in with “${m.username}” as the user name and the password.`});
+}
+function fUser(id, key) {
+  const m = id ? (S.members || []).find(x => x.id === id) : null; if (id && !m) return toast('That user no longer exists.', true);
+  const accLabel = r => (ACCESS.find(a => a[0] === r) || ACCESS[0])[1];
+  const vals = {name: m?.name || '', uname: m?.username || '', access: accLabel(m?.role || 'viewer'), active: m?.active === false ? 'Switched off' : 'Active'};
+  let pwAuto = true;
+  SECTIONS.forEach(([c]) => { vals['p_' + c] = m?.perm?.[c] === 'edit' ? 'Can edit' : 'View only'; });
+  let msg = '';
+  const showPerms = () => { const custom = val('access') === ACCESS[2][1]; SECTIONS.forEach(([c]) => { const l = fel('p_' + c)?.closest('label'); if (l) l.hidden = !custom; }); };
+  openForm({key, title: m ? 'Edit user' : 'Add user', saveLabel: m ? 'Save' : 'Add user',
+    values: vals,
+    fields: [{id: 'name', label: 'Name', req: 1, ph: 'e.g. Managing Director', wide: !!m}, {id: 'uname', label: 'User name', req: 1, wide: !!m, hint: m ? 'What they type to sign in.' + (m.first ? ' Their first password changes with it.' : ' Their password stays the same if you change it.') : 'What they type to sign in. Letters and numbers, no spaces.'},
+      ...(m ? [] : [{id: 'pw', label: 'First password', req: 1, wide: 1, hint: 'The same as the user name, unless you type another one. They must replace it with their own at the first sign-in.'}]),
+      {id: 'access', label: 'What can they do?', type: 'select', opts: ACCESS.map(a => a[1]), wide: 1},
+      ...SECTIONS.map(([c, l]) => ({id: 'p_' + c, label: l, type: 'select', opts: ['View only', 'Can edit']})),
+      {id: 'active', label: 'Access', type: 'select', opts: ['Active', 'Switched off']}],
+    onExtra: () => { showPerms(); fel('access').addEventListener('change', showPerms);
+      for (const i of ['uname', 'pw']) { const e = fel(i); if (e) { e.autocapitalize = 'none'; e.spellcheck = false; } }
+      if (!m) { fel('uname').addEventListener('input', () => { if (pwAuto) fel('pw').value = normUser(val('uname')); });
+        fel('pw').addEventListener('input', () => { pwAuto = !val('pw') || val('pw') === normUser(val('uname')); }); } },
+    check: () => badUser(normUser(val('uname')), m?.id),
+    onSave: async () => {
+      const role = (ACCESS.find(a => a[1] === val('access')) || ACCESS[0])[0], username = normUser(val('uname'));
+      const perm = {}; SECTIONS.forEach(([c]) => { perm[c] = role === 'editor' || (role === 'custom' && val('p_' + c) === 'Can edit') ? 'edit' : 'view'; });
+      const data = {name: val('name'), username, role, perm, active: val('active') === 'Active'};
+      if (!m) { const pw = val('pw'); await issueLogin({...data, created: Date.now()}, pw);
+        msg = asPw(pw, username) === username ? `User added. ${data.name} signs in with “${username}” as the user name and the password.` : `User added. ${data.name} signs in with the user name “${username}” and the first password you typed.`; return; }
+      if (username !== m.username && m.first) { await issueLogin({...data, created: m.created || Date.now()}, username, m); msg = `User saved. ${data.name} now signs in with “${username}” as the user name and the password.`; return; }
+      const b = fs.batch(); b.update(MEMBERS().doc(m.id), {...data, updated: Date.now()});
+      if (username !== m.username) { b.set(LOGINS().doc(username), {email: m.email}); b.delete(LOGINS().doc(m.username)); }
+      cloudWrite(b.commit()); msg = 'User saved.';
+    },
+    get done() { return msg; },
+    onDelete: m ? () => { const raw = {...m}; delete raw.id; const b = fs.batch(); b.delete(MEMBERS().doc(m.id)); b.delete(LOGINS().doc(m.username)); cloudWrite(b.commit());
+      toast((m.name || m.username) + ' removed: no more access.', false, () => { const u = fs.batch(); u.set(MEMBERS().doc(m.id), raw); u.set(LOGINS().doc(m.username), {email: m.email}); cloudWrite(u.commit()); toast('Restored.'); }); } : null});
+}
+function openKey(key, vals) {
+  const [k, mode, id] = String(key).split(':');
+  if (!allowed(key)) { if (S.db) toast(k === 'backup' || k === 'users' || k === 'user' ? 'Only the administrator can do that.' : 'You can see this, but you are not allowed to change it.', true); return; }
+  if (k === 'menu') openMenu();
+  else if (k === 'lock') { closeDlg(); lockNow(); }
+  else if (k === 'backup') fBackup();
+  else if (k === 'users') { closeDlg(); route('users'); }
+  else if (k === 'user') mode === 'reset' ? fReset(id, key) : fUser(mode === 'edit' ? id : null, key);
+  else if (k === 'pick') openPick(mode);
+  else if (k === 'system') { closeDlg(); route('system'); }
+  else if (SYS[k]) { if (mode === 'list') { closeDlg(); showSys(k); route('system'); } else SYS[k].form(mode, id, key); }
+  else if (k === 'bank') mode === 'all' ? fBankAll(key) : mode === 'upd' ? fBankUpd(id, key) : fBank(mode === 'edit' ? id : null, key);
+  else if (k === 'rec' || k === 'pay') mode === 'recv' ? fRecv(k, id, key) : fInv(k, mode === 'edit' ? id : null, key);
+  else if (k === 'stl') mode === 'repay' ? fRepay(id, key) : fSTL(mode === 'edit' ? id : null, key);
+  else if (k === 'loan') fLoan(mode === 'edit' ? id : null, key);
+  if (vals && dlg.open) for (const [i, v] of Object.entries(vals)) { const e = byId(i); if (e && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); } }
+}
+function act(s) {
+  const [c, v, f, g] = String(s).split(':');
+  if (c === 'mv') return moveAct(v, f, (g || '').replace('.', ':'));
+  if (c === 'scroll') { route('dashboard'); setTimeout(() => byId(v)?.scrollIntoView(), 30); return; }
+  if (c === 'bk') {
+    if (v === 'replace') { const b = byId('rsReplace'); if (b && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Yes, replace everything'; return; } }
+    return ({choose: BK.choose, resume: BK.resume, now: () => BK.run(true).then(() => toast('Backed up to Google Drive')), download: BK.download, add: () => restore('add'), replace: () => restore('replace'),
+      stop: () => BK.stop()})[v]?.();
+  }
+  if (c === 'go') {
+    if (f) { U[v === 'receivables' ? 'recF' : 'payF'] = f; persist(); }
+    route(v);
+  }
+}
+
+/* ---------- export ---------- */
+const csv = rows => rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+function ledgerRows(k) { const R = k === 'rec'; return [[R ? 'Invoice date' : 'Bill date', R ? 'Customer' : 'Supplier', ...(R ? ['Category'] : []), R ? 'Invoice no' : 'Bill no', 'Amount', R ? 'Received' : 'Paid', 'Balance', 'Due date', 'Expected date', 'Status', 'Notes'], ...(R ? M.rec : M.pay).map(x => [x.date, x.party, ...(R ? [x.cat || ''] : []), x.no, r2(x.amt), r2(x.paid), r2(x.bal), x.due || '', x.expected || '', STATUS[x.status], x.notes || ''])]; }
+function cfExport() { return [['Period', 'Start', 'End', 'Sales billed', 'Received', 'Bills received', 'Paid', 'Net actual', 'Expected in', 'Expected supplier payments', 'STL and loans', 'Net expected', 'Projected balance'], ...cfRows().map(r => [r.lab, r.s, r.e, r2(r.arB), r2(r.arR), r2(r.apB), r2(r.apP), r2(r.net), r.fut ? r2(r.ei) : '', r.fut ? r2(r.eo) : '', r.fut ? r2(r.ed) : '', r.fut ? r2(r.en) : '', r.fut ? r2(r.bal) : ''])]; }
+async function doExport(k) {
+  if (!M) return;
+  const data = csv(k === 'cf' ? cfExport() : ledgerRows(k)), name = (k === 'rec' ? 'receivables' : k === 'pay' ? 'payables' : 'cash-flow') + '-' + today() + '.csv';
+  try {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + data], {type: 'text/csv'})); a.download = name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast('Downloading ' + name);
+  } catch {
+    try { await navigator.clipboard.writeText(data); toast('Copied as CSV. Paste it into Excel or Google Sheets.'); } catch { toast('Export is not available here.', true); }
+  }
+}
+
+/* ---------- connection ---------- */
+function setConn(c) {
+  S.conn = c; const el = byId('conn');
+  const msg = {err: 'Could not read your records from the cloud. Check your internet connection, then reload the page.'}[c];
+  el.hidden = !msg; el.textContent = msg || '';
+}
+/* Sign-in: a Firebase account. The administrator uses their email (the same sign-in as Cashbook), everyone else the
+   user name the administrator gave them. The sign-in lasts until the app window or browser is closed, so the system
+   asks for the password each time it is opened.
+   Modes: wait, enter (user name and password), newpw (replace the first password), denied. */
+let lockMode = 'wait', lockSay = '', signPw = '', newDone = false;
+function showLock(mode, msg) {
+  lockMode = mode; const enter = mode === 'enter', np = mode === 'newpw';
+  if (enter && lockSay) { msg = lockSay; lockSay = ''; }
+  byId('lock').hidden = false;
+  byId('lockTitle').textContent = np ? 'Create your own password' : 'Cash flow management';
+  byId('lockMsg').textContent = msg || 'Sign in to open the system.';
+  byId('lockFields').hidden = byId('forgotBtn').hidden = byId('lockNote').hidden = !enter;
+  byId('newFields').hidden = !np; byId('lockBtn').hidden = !enter && !np;
+  byId('lockBtn').textContent = np ? 'Save my password' : 'Sign in'; byId('lockBtn').disabled = false;
+  byId('lockOut').hidden = mode !== 'denied' && !np;
+  byId('lockErr').textContent = ''; for (const i of ['lgPass', 'npA', 'npB']) byId(i).value = '';
+  if (enter || np) setTimeout(() => (np ? byId('npA') : byId('lgEmail').value ? byId('lgPass') : byId('lgEmail')).focus(), 30);
+}
+let unsubMe = null, unsubMembers = null;
+const NOBODY = () => ({role: null, perm: {}, name: ''});
+function clearData() { unsub?.(); unsub = null; unsubMembers?.(); unsubMembers = null; S.db = null; S.members = []; for (const c of COLS) S[c] = []; S.set = {}; S.got.clear(); render(); }
+function lockNow() { closeDlg(); unsubMe?.(); unsubMe = null; clearData(); ME = NOBODY(); applyRole(); if (auth?.currentUser) auth.signOut(); else showLock('enter'); }
+function startData() {
+  S.db = DB; byId('lock').hidden = true; setConn('ok');
+  unsub?.();
+  unsub = CF().onSnapshot({includeMetadataChanges: true}, snap => { applySnap(snap); syncStatus(snap.metadata); BK.status(); },
+    e => { setConn('err'); toast(errMsg(e), true); });
+  if (isAdmin()) {
+    unsubMembers?.();
+    unsubMembers = MEMBERS().onSnapshot(s => { S.members = s.docs.map(d => ({...d.data(), id: d.id})); rUsers(); }, () => {});
+    BK.init(); moveOld();
+  }
+}
+/* who is signing in: the administrator, a user the administrator added, or someone without access */
+function signedIn(u) {
+  newDone = false;
+  if (u.uid === ADMIN_UID) { signPw = ''; ME = {role: 'admin', perm: {}, name: ''}; applyRole(); startData(); return; }
+  showLock('wait', 'Checking your access…');
+  unsubMe?.();
+  unsubMe = MEMBERS().doc(u.uid).onSnapshot({includeMetadataChanges: true}, s => {
+    if (s.metadata.hasPendingWrites) return;   // wait until the cloud has the new password noted: only then may the records be read
+    const m = s.exists ? s.data() : null;
+    if (!m && s.metadata.fromCache) { if (!ME.role) showLock('wait', 'Checking your access… This needs an internet connection.'); return; }
+    if (!m || m.active === false) {
+      const known = !!ME.role || lockMode === 'newpw';
+      ME = NOBODY(); clearData(); applyRole(); closeDlg();
+      if (!m && known) { lockSay = 'Your password was reset, or your access was removed. Sign in again, or ask the administrator.'; unsubMe?.(); unsubMe = null; auth.signOut(); return; }
+      showLock('denied', m ? 'Your access to the cash flow system is switched off. Ask the administrator.' : 'This sign-in does not have access to the cash flow system. Ask the administrator.'); return;
+    }
+    if (m.first !== false) { if (lockMode !== 'newpw') { ownUser = m.username || ''; showLock('newpw', `Welcome${m.name ? ', ' + m.name : ''}. Before you start, replace the first password with one that only you know: at least 8 characters, and not your user name.`); } return; }
+    signPw = '';
+    const was = ME.role, same = was === m.role && ME.name === (m.name || '') && JSON.stringify(ME.perm) === JSON.stringify(m.perm || {});
+    ME = {role: m.role, perm: m.perm || {}, name: m.name || ''}; applyRole();
+    if (!unsub) startData(); else if (!same) render();
+    if (was && was !== m.role) toast('The administrator changed your access: ' + roleName(m.role) + '.');
+  }, e => showLock('denied', 'Your access could not be checked: ' + emsg(e)));
+}
+/* the first password is replaced here; the records open once both the password and the note of it are saved */
+let ownUser = '';
+async function saveNewPw() {
+  const a = byId('npA').value, z = byId('npB').value, err = byId('lockErr'), b = byId('lockBtn'), u = auth.currentUser; if (!u) return showLock('enter');
+  err.textContent = newDone ? '' : a.length < 8 ? 'Use at least 8 characters.' : normUser(a) === ownUser ? 'Your new password cannot be your user name.'
+    : a === signPw ? 'Choose a password that is different from the first one.' : a !== z ? 'The two passwords are not the same. Type them again.' : '';
+  if (err.textContent) return;
+  b.disabled = true;
+  try {
+    if (!newDone) { await u.updatePassword(a); newDone = true; }
+    await MEMBERS().doc(u.uid).update({first: false, pwAt: FB.firestore.FieldValue.serverTimestamp()});
+    toast('Your password is saved. Use it from now on.');
+  } catch (x) {
+    if (x?.code === 'auth/requires-recent-login') { lockSay = 'Please sign in again with your first password, then create your own.'; auth.signOut(); return; }
+    err.textContent = newDone ? 'Your new password is saved, but the system could not open. Check your internet connection and press Save my password again.' : x?.code === 'auth/weak-password' ? 'Choose a stronger password.' : authMsg(x);
+  } finally { b.disabled = false; }
+}
+/* the first version kept your records under your own account; move them into the shared company records once */
+async function moveOld() {
+  try {
+    const old = await OLD().get(); if (old.empty) return;
+    const cur = await CF().get(); if (!cur.empty) return;
+    const docs = old.docs;
+    for (let i = 0; i < docs.length; i += 400) { const b = fs.batch(); docs.slice(i, i + 400).forEach(d => b.set(CF().doc(d.id), d.data())); await b.commit(); }
+    toast(`Moved ${plural(docs.length, 'record')} into the shared company records.`);
+  } catch { /* nothing to move, or offline: tried again next time */ }
+}
+const authMsg = x => ({'auth/invalid-credential': 'The user name or password is not right.', 'auth/invalid-login-credentials': 'The user name or password is not right.',
+  'auth/wrong-password': 'The user name or password is not right.', 'auth/user-not-found': 'The user name or password is not right.',
+  'auth/invalid-email': 'The user name or password is not right.', 'auth/user-disabled': 'This account is switched off.',
+  'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.', 'auth/network-request-failed': 'No internet connection. Connect and try again.', unavailable: 'No internet connection. Connect and try again.'})[x?.code] || 'Could not sign in: ' + emsg(x);
+async function connect() {
+  if (!FB) { showLock('wait', location.protocol === 'file:' ? 'Open the system from its web link, not from this file.' : 'The sign-in could not load. Check your internet connection and reload the page.'); return; }
+  try {
+    FB.initializeApp(window.FIREBASE_CONFIG);
+    auth = FB.auth(); fs = FB.firestore();
+    try { await fs.enablePersistence({synchronizeTabs: true}); } catch { /* another tab or a private window: works without the offline copy */ }
+    await auth.setPersistence(FB.auth.Auth.Persistence.SESSION);
+  } catch (e) { showLock('wait', 'The system could not start: ' + emsg(e)); return; }
+  try { const em = localStorage.getItem('cyrox-cf-email'); if (em) byId('lgEmail').value = em; } catch {}
+  auth.onAuthStateChanged(u => { user = u; if (u) signedIn(u); else { unsubMe?.(); unsubMe = null; ME = NOBODY(); clearData(); applyRole(); showLock('enter'); } syncStatus(); BK.status(); });
+}
+async function submitLock(e) {
+  e.preventDefault();
+  if (lockMode === 'newpw') return saveNewPw();
+  if (lockMode !== 'enter') return;
+  const who = byId('lgEmail').value.trim(), err = byId('lockErr'), b = byId('lockBtn'); let pw = byId('lgPass').value, em = who;
+  err.textContent = '';
+  if (!who || !pw) { err.textContent = 'Enter your user name and password.'; return; }
+  b.disabled = true;
+  try {
+    if (!who.includes('@')) {
+      const n = normUser(who), d = okUser(n) ? await LOGINS().doc(n).get({source: 'server'}) : null;
+      if (!d?.exists) throw {code: 'auth/invalid-credential'};
+      em = d.data().email; pw = asPw(pw, n);
+    }
+    signPw = pw;
+    await auth.signInWithEmailAndPassword(em, authPw(pw)); try { localStorage.setItem('cyrox-cf-email', who); } catch {}
+  }
+  catch (x) { signPw = ''; err.textContent = authMsg(x); }
+  finally { b.disabled = false; }
+}
+async function forgotPw() {
+  const em = byId('lgEmail').value.trim(), err = byId('lockErr');
+  if (!em.includes('@')) { err.textContent = ''; byId('lockMsg').textContent = 'Ask the administrator to reset your password. Then sign in with your user name as the password, and create a new one. (Administrator: type your email first, then press Forgot password?)'; return; }
+  try { await auth.sendPasswordResetEmail(em); err.textContent = ''; byId('lockMsg').textContent = 'A link to set a new password was sent to ' + em + '. Check your email.'; }
+  catch (x) { err.textContent = authMsg(x); }
+}
+let setQ = Promise.resolve();
+function saveSet(k, v) {
+  if (!S.db || !S.got.has('set')) return;
+  S.set = {...S.set, [k]: v}; render();
+  const body = {...S.set};
+  setQ = setQ.then(() => S.db.doc('settings/main').set(body)).catch(e => toast(errMsg(e), true));
+}
+
+/* ---------- UI state ---------- */
+const persist = () => { try { const {dlg: _d, recvHint: _h, ...rest} = U; localStorage.setItem('cyrox-cf-ui', JSON.stringify(rest)); } catch {} };
+function route(h) {
+  const v = h === 'stl' ? 'loans' : h;
+  const prev = U.view; U.view = VIEWS.includes(v) && (v !== 'users' || isAdmin()) ? v : 'dashboard'; persist();
+  VIEWS.forEach(x => { byId('v-' + x).hidden = x !== U.view; });
+  $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + U.view ? 'page' : 'false'));
+  if (M) { rLedger('rec'); rLedger('pay'); }
+  if (h === 'stl') setTimeout(() => byId('sec-stl').scrollIntoView(), 30);
+  else if (prev !== U.view) scrollTo(0, 0);
+}
+function start(saved) {
+  let ls = {}; try { ls = JSON.parse(localStorage.getItem('cyrox-cf-ui') || '{}') || {}; } catch {}
+  const src = saved && Object.keys(saved).length ? saved : ls;
+  for (const k of ['view', 'reqAmt', 'reqDate', 'recQ', 'recF', 'payQ', 'payF', 'cfP', 'cfFrom', 'cfN', 'sysT']) if (typeof src[k] === 'string') U[k] = src[k];
+  if (!NOPT[U.cfP]) U.cfP = 'week';
+  for (const k of ['recF', 'payF']) if (U[k] === 'due') U[k] = 'open';
+  if (saved?.dlg?.key) pendingDlg = saved.dlg;
+  byId('reqAmt').value = U.reqAmt;
+  if (!isDate(U.reqDate) || U.reqDate < today()) U.reqDate = addD(today(), 7);
+  byId('reqDate').value = U.reqDate;
+  byId('recQ').value = U.recQ; byId('payQ').value = U.payQ;
+  const on = (id, ev, fn) => byId(id).addEventListener(ev, fn);
+  on('reqAmt', 'input', e => { U.reqAmt = e.target.value; persist(); rReq(); });
+  on('reqDate', 'input', e => { U.reqDate = e.target.value; persist(); rReq(); });
+  on('optOverdue', 'change', e => saveSet('countOverdue', e.target.checked));
+  on('optOD', 'change', e => saveSet('useOD', e.target.checked));
+  for (const k of ['rec', 'pay']) on(k + 'Q', 'input', e => { U[k + 'Q'] = e.target.value; persist(); if (M) rLedger(k); });
+  on('cfSeg', 'click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; U.cfP = b.dataset.p; U.cfFrom = ''; U.cfN = ''; persist(); if (M) rCF(); });
+  on('sysSeg', 'click', e => { const b = e.target.closest('button[data-s]'); if (b) showSys(b.dataset.s); });
+  on('sysQ', 'input', e => { U.sysQ = e.target.value; rSys(); });
+  on('cfFrom', 'change', e => { U.cfFrom = e.target.value; persist(); if (M) rCF(); });
+  on('cfN', 'change', e => { U.cfN = e.target.value; persist(); if (M) rCF(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]'); if (a) { e.preventDefault(); act(a.dataset.act); return; }
+    const ln = e.target.closest('a[href^="#"]'); if (ln) { e.preventDefault(); route(ln.getAttribute('href').slice(1)); return; }
+    const o = e.target.closest('[data-open]'); if (o) { openKey(o.dataset.open); return; }
+    if (e.target.closest('[data-close]')) { closeDlg(); return; }
+    const f = e.target.closest('[data-f]'); if (f) { const [k, v] = f.dataset.f.split(':'); U[k + 'F'] = v; persist(); if (M) rLedger(k); return; }
+    const x = e.target.closest('[data-export]'); if (x) doExport(x.dataset.export);
+  });
+  dlg.addEventListener('close', () => { U.dlg = null; U.recvHint = null; });
+  byId('lockForm').addEventListener('submit', submitLock);
+  byId('appLink').textContent = location.origin + location.pathname.replace(/index\.html$/, '');
+  byId('forgotBtn').addEventListener('click', forgotPw);
+  byId('lockOut').addEventListener('click', () => { if (auth?.currentUser) auth.signOut(); });
+  applyRole();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  setInterval(() => { const t = today(); if (t !== lastDay) { lastDay = t; if (M) render(); } }, 60000);
+  route(U.view); render(); connect();
+}
+start({});
+}
+</script>
+</body>
+</html>
