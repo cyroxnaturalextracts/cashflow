@@ -45,12 +45,14 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 - **Duplicates are blocked:** an invoice number can be saved only once (INV-1001 and inv 1001 count as the same), and so can an invoice without a number for the same customer, date and amount. Supplier bills are checked per supplier. If only the customer, date and amount match but the numbers differ, the form warns and lets you save.
 - Customer names and credit terms are private records in your cloud account. Never put them in these files: this repository is public.
 
-## The To receive list
-- **Columns:** Date, Invoice number, Customer, Category, Amount, Received, Balance, Notes and Status.
-- **Filter:** press the funnel next to a heading. Dates and amounts take a from and a to, the invoice number and notes search for any part of the text, and Customer, Category and Status are lists to tick. Filters can be combined. The line above the list shows how many invoices match and their total balance, and removes one filter or all of them. A filter works inside the box chosen at the top (Overdue, All to receive and so on), and is cleared when the app is reloaded or you sign out.
-- **Move a column:** drag its heading to the new place. On a touch screen, drag the small dots on the heading; with the keyboard, use the arrow keys on them. The order is remembered on that device. **Put the columns back in order** undoes it. On a phone, each invoice is a card and shows its details in the same order.
-- **The ⋯ button** on each invoice has **Edit**, **Receive** and **Void**.
-- **Void** keeps the invoice and its number in the list, marked Void, but it is no longer counted in any total, forecast or report. A reason can be added. **Restore**, in the same menu, brings it back. An invoice that already has money received can't be voided until that receipt is removed in **Edit**. Void invoices are under **Void** and **All invoices**.
+## The To receive and To pay lists
+Both pages work the same way.
+- **Columns in To receive:** Date, Invoice number, Customer, Category, Amount, Received, Balance, Notes and Status.
+- **Columns in To pay:** Date, Bill number, Supplier, Nature of Supply, Amount, Paid, Balance, Notes and Status. **Nature of Supply** comes from the supplier in **System Management**, so change it there and every bill of that supplier follows.
+- **Filter:** press the funnel next to a heading. Dates and amounts take a from and a to, the number and notes search for any part of the text, and Customer or Supplier, Category or Nature of Supply, and Status are lists to tick. Filters can be combined. The line above the list shows how many match and their total balance, and removes one filter or all of them. A filter works inside the box chosen at the top (Overdue, All to receive and so on), and is cleared when the app is reloaded or you sign out.
+- **Move a column:** drag its heading to the new place. On a touch screen, drag the small dots on the heading; with the keyboard, use the arrow keys on them. The order is remembered on that device, separately for each page. **Put the columns back in order** undoes it. On a phone, each invoice or bill is a card and shows its details in the same order.
+- **The ⋯ button** on each row has **Edit**, **Receive** (on a bill, **Pay**) and **Void**.
+- **Void** keeps the invoice or bill and its number in the list, marked Void, but it is no longer counted in any total, forecast or report. A reason can be added. **Restore**, in the same menu, brings it back. If money was already received or paid on it, remove that in **Edit** first. Void ones are under **Void** and **All invoices** or **All bills**.
 
 ## Bank balances and money received: each amount counted once
 The bank balance is always the figure you saw at the bank. Marking an invoice received does **not** add to it unless you choose that, so the same money is never added twice to **Money in hand**. While money is already in the bank balance but its invoice is still open, the forecast would count it twice, so the app helps you close that gap:
