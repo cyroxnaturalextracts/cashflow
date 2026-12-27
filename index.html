@@ -903,13 +903,15 @@ const ICO = {
   grip: '<svg width="8" height="14" viewBox="0 0 8 14" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.4"/><circle cx="6" cy="2" r="1.4"/><circle cx="2" cy="7" r="1.4"/><circle cx="6" cy="7" r="1.4"/><circle cx="2" cy="12" r="1.4"/><circle cx="6" cy="12" r="1.4"/></svg>',
   flt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg>',
   dots: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>'};
-/* the order of the rows: invoices by their running number, the longest group of digits in it (27Jan_AB_0123 is 123), so a month
-   name in front does not mix them up, and those without a number last; bills by their date, oldest first */
+/* the order of the rows, always with the latest one last. Invoices go by their running number, the longest group of digits in it
+   (27Jan_AB_0123 is 123), so a month name in front does not mix them up; those without a number go first. Bills go by their date,
+   and those of the same date in the order they were entered: the time is in the id that newId() makes. */
 const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0, natCmp = new Intl.Collator('en', {numeric: true, sensitivity: 'base'}).compare;
-const runNo = s => { const d = (String(s).match(/\d+/g) || []).reduce((a, b) => b.length >= a.length ? b : a, ''); return d ? +d : Infinity; };
+const runNo = s => { const d = (String(s).match(/\d+/g) || []).reduce((a, b) => b.length >= a.length ? b : a, ''); return d ? +d : -1; };
+const entered = x => { const m = /^r([0-9a-z]{8})/.exec(x.id); return m ? parseInt(m[1], 36) : 0; };
 const ledSort = {
-  rec: (a, b) => cmp(runNo(a.no), runNo(b.no)) || !a.no - !b.no || natCmp(a.no, b.no) || cmp(a.date, b.date),
-  pay: (a, b) => cmp(a.date || '9999', b.date || '9999') || !a.no - !b.no || natCmp(a.no, b.no) || natCmp(a.party, b.party)};
+  rec: (a, b) => cmp(runNo(a.no), runNo(b.no)) || natCmp(a.no, b.no) || cmp(a.date, b.date) || cmp(entered(a), entered(b)),
+  pay: (a, b) => cmp(a.date, b.date) || cmp(entered(a), entered(b)) || natCmp(a.no, b.no) || natCmp(a.party, b.party)};
 /* a long name written without spaces, such as One/Two, may go to the next line after its sign */
 const nameHtml = s => esc(String(s).replace(/([\/&,.()_-])(?=[^\s)])/g, '$1\u200b')).replace(/\u200b/g, '<wbr>');
 /* the due date has its own column, so the status only says how many days are left, unless another date is expected */
