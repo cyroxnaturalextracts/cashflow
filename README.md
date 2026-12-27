@@ -57,7 +57,7 @@ The bank balance is always the figure you saw at the bank. Marking an invoice re
 - The records are stored at `companies/cyrox/records/…`, separate from Cashbook's books, the users you allow are listed at `companies/cyrox/members/…`, and their user names at `companies/cyrox/logins/…`. The security rules (`firestore.rules`) decide who can read or change them.
 
 ## Backups
-- **Automatic, every 2 minutes (PC):** **Backup and restore › Choose backup folder**, pick **H: › My Drive › Cash Flow Backups** and allow it. While the system is open on the PC, it saves `CashFlow-backup-latest.json` and one file per day (the last 60 days are kept) whenever something changed. Google Drive uploads them. After the PC restarts, the browser may ask once to allow the folder again: choose **Allow on every visit**.
+- **Automatic, every 2 minutes (PC):** **Backup and restore › Choose backup folder**, pick your **Cash Flow Backups** folder (now in **H: › My Drive › Cash Flow Management System - Office**) and allow it. While the system is open on the PC, it saves `CashFlow-backup-latest.json` and one file per day (the last 60 days are kept) whenever something changed. Google Drive uploads them. After the PC restarts, the browser may ask once to allow the folder again: choose **Allow on every visit**.
 - **By hand:** **Backup and restore › Download backup file**.
 - **Restore:** **Backup and restore › Restore from a backup**, pick a file, then **Add to my records** (keeps everything you have and adds what is only in the file) or **Replace my records** (makes your records exactly the file, on every device).
 
