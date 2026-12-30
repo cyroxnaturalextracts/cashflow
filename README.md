@@ -45,6 +45,15 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 - **Duplicates are blocked:** an invoice number can be saved only once (INV-1001 and inv 1001 count as the same), and so can an invoice without a number for the same customer, date and amount. Supplier bills are checked per supplier. If only the customer, date and amount match but the numbers differ, the form warns and lets you save.
 - Customer names and credit terms are private records in your cloud account. Never put them in these files: this repository is public.
 
+## The chart on the dashboard: money in and money out
+- **Weekly, Monthly, Yearly:** the buttons redraw the chart, the three totals and the table under it. The choice is remembered on that device.
+  - Weekly: calendar weeks, Monday to Sunday: this week and the next 12, the same 13 weeks as in **Next 13 weeks**, plus up to 4 earlier weeks in which something was received or paid.
+  - Monthly: this month and at least the next 5 (up to 11 if money is expected later), plus up to 6 earlier months.
+  - Yearly: this year and the next (up to 5 more if money is expected later), plus up to 4 earlier years.
+- **Reading it:** money in goes up from the line, money out goes down, on the same scale. One shade is what was really received or paid; the other is what is still expected from today, by expected date (see the key above the chart). Point at a column, tap it, or use the arrow keys to see its figures.
+- **Overdue amounts are not in the chart**, because their date has passed. They are written under it.
+- The figures come from the same calculation as the **Cash flow report** (`flowRows`), plus repayments: recorded STL repayments, and loan installments on their due date. The chart only reads the records.
+
 ## The To receive and To pay lists
 Both pages work the same way.
 - **Columns in To receive:** Date, Invoice number, Customer, Category, Amount, Received, Balance, Due date, Notes and Status.
