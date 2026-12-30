@@ -97,10 +97,10 @@ main{padding:22px clamp(16px,2.6vw,36px) 64px;max-width:1760px;width:100%;contai
 .cft tr.hl td{background:var(--zone2)}
 .cft tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 /* access levels: hide what this user may not change */
-.ro-bank [data-open^="bank:"]:not(.it),.ro-rec [data-open^="rec:"]:not(.it),.ro-rec [data-open="pick:rec"],.ro-pay [data-open^="pay:"]:not(.it),.ro-pay [data-open="pick:pay"],
+.ro-bank [data-open^="bank:"]:not(.it),.ro-rec [data-open^="rec:"]:not(.it),.ro-rec [data-open="pick:rec"],.ro-pay [data-open^="pay:"]:not(.it),.ro-pay [data-open^="chq:"]:not(.it),.ro-pay [data-open="pick:pay"],
 .ro-stl [data-open^="stl:"]:not(.it),.ro-loans [data-open^="loan:"]:not(.it),.ro-all #quickBtn,.not-admin .admin-only,.not-admin [data-open^="cust:"],.not-admin [data-open^="sup:"],.not-admin [data-open^="cats:"],.not-admin [data-open="backup"],.not-admin [data-act^="bk:"],.not-admin #backupStatus,.not-admin #start{display:none!important}
 .ro-rec #recList .dots,.ro-pay #payList .dots{display:none}
-.ro-rec .it[data-open^="rec:"],.ro-pay .it[data-open^="pay:"],.ro-stl .it[data-open^="stl:"]{pointer-events:none}
+.ro-rec .it[data-open^="rec:"],.ro-pay .it[data-open^="pay:"],.ro-pay .it[data-open^="chq:"],.ro-stl .it[data-open^="stl:"]{pointer-events:none}
 .ro-rec #nIn .hint,.ro-pay #nOut .hint{display:none}
 label[hidden]{display:none}
 .urow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) auto minmax(80px,auto);gap:6px 18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
@@ -294,7 +294,8 @@ button.it:hover{background:var(--zone2)}
 .grip:focus-visible,.fbtn:focus-visible,.dots:focus-visible{outline:2px solid var(--brandT);outline-offset:1px}
 .rt td.k-date,.rt td.k-no,.rt td.k-due{white-space:nowrap}
 .rt td.k-party{font-weight:600;font-size:15px;min-width:9em;overflow-wrap:anywhere}
-.rt td.k-cat,.rt td.k-nat{min-width:7em}
+.rt td.k-cat,.rt td.k-nat,.rt td.k-acct{min-width:7em}
+.rt td.k-bill{min-width:9em;overflow-wrap:anywhere}
 .rt td.k-notes{min-width:8em;max-width:20em;color:var(--mut);overflow-wrap:anywhere;white-space:pre-line}
 .rt td.k-bal{font-weight:700;font-size:15px}
 .rt td.k-status{min-width:10em}
@@ -361,16 +362,17 @@ body.coldrag,body.coldrag *{cursor:grabbing!important}
  .rt td.k-party{grid-area:1/1/2/2;font-size:16px;min-width:0}
  .rt td.k-bal{grid-area:1/2/2/3;font-size:17px;padding-right:48px}
  .rt td.mc{position:absolute;top:4px;right:0;width:auto}
- .rt td.k-date,.rt td.k-no,.rt td.k-cat,.rt td.k-nat,.rt td.k-amt,.rt td.k-paid,.rt td.k-due,.rt td.k-notes{text-align:left;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere}
+ .rt td.k-date,.rt td.k-no,.rt td.k-cat,.rt td.k-nat,.rt td.k-bill,.rt td.k-acct,.rt td.k-amt,.rt td.k-paid,.rt td.k-due,.rt td.k-notes{text-align:left;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere}
  .rt td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut)}
  .rt td.nil{display:none}
  .rt td.k-notes,.rt td.k-status{grid-column:1/-1}
  .rt tbody tr:hover td{background:none}
 }
-.chip.Void{background:var(--zone2);color:var(--mut)}
+.chip.Void,.chip.Cancelled{background:var(--zone2);color:var(--mut)}
 .chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
-.chip.Paid,.chip.Settled{background:var(--inBg);color:var(--in)}
-.chip.Overdue{background:var(--outBg);color:var(--out)}
+.chip.Paid,.chip.Settled,.chip.Cleared{background:var(--inBg);color:var(--in)}
+.chip.Overdue,.chip.Returned{background:var(--outBg);color:var(--out)}
+.chip.Cheque,.chip.Waiting{box-shadow:inset 0 0 0 1px var(--brandT);color:var(--brandT)}
 .chip.Partial,.chip.Soon{background:var(--warnBg);color:var(--warn)}
 .chip.Open,.chip.Active{background:var(--zone2);color:var(--brandT)}
 
@@ -392,6 +394,10 @@ dialog .x{background:none;border:0;color:#fff;font-size:28px;line-height:1;min-w
 .fbody{padding:18px 20px;overflow:auto}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .fgrid .wide{grid-column:1/-1}
+.fgrid[hidden]{display:none}
+#chqDup:empty{display:none}#chqDup.bad{color:var(--out);font-weight:600}
+label.mva{font-weight:400;font-size:13px;color:var(--mut)}
+#chqNew{max-height:46dvh;overflow:auto}
 .fgrid label{align-content:start}
 .req{color:var(--out)}
 dialog footer{display:flex;gap:8px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -456,7 +462,8 @@ dialog footer .sp{flex:1}
  nav.side{position:fixed;inset:auto 0 0 0;height:auto;overflow:visible;flex-direction:row;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:var(--bg);z-index:20;box-shadow:0 -4px 16px #0000001a}
  nav.side a{flex:1 1 0;flex-direction:column;gap:2px;padding:6px 2px;font-size:13px;min-height:54px;justify-content:center;text-align:center}
  nav.side .l{display:none}nav.side .l2{display:block;white-space:nowrap}
- nav.side .navusers,nav.side .navsys{display:none}
+ nav.side .navusers,nav.side .navsys,nav.side .navchq{display:none}
+ nav.side a.near{background:var(--brand);color:#fff}
  nav.side .bdg{position:absolute;top:2px;left:calc(50% + 6px);margin:0;font-size:13px;line-height:18px;min-width:20px}
  .navfoot,.navth{display:none}#meBtn{display:inline-flex}
  main{padding-bottom:110px}
@@ -510,6 +517,7 @@ dialog footer .sp{flex:1}
   <a href="#bank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4zM5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/></svg><span class="l">Bank and cash</span><span class="l2">Bank</span><i class="bdg w" id="bd-bank"></i></a>
   <a href="#receivables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 9.5l5 5 5-5M4 16v4h16v-4"/></svg><span class="l">To receive</span><span class="l2">Receive</span><i class="bdg" id="bd-receivables"></i></a>
   <a href="#payables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M7 8l5-5 5 5M4 16v4h16v-4"/></svg><span class="l">To pay</span><span class="l2">Pay</span><i class="bdg" id="bd-payables"></i></a>
+  <a href="#cheques" class="navchq"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="1.5"/><path d="M6 10h7M6 14.5h4M14 14.8c.9-1.7 1.7-1.7 2.2-.2.4 1.1 1.1.9 1.8-.3"/></svg><span class="l">Cheques</span><span class="l2">Cheques</span><i class="bdg w" id="bd-cheques"></i></a>
   <a href="#loans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="l">Loans and STL</span><span class="l2">Loans</span><i class="bdg" id="bd-loans"></i></a>
   <a href="#cashflow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-6M20 20V9"/></svg><span class="l">Cash flow report</span><span class="l2">Reports</span><i class="bdg"></i></a>
   <a href="#system" class="admin-only navsys"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h8M18 18h2"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg><span class="l">System Management</span><span class="l2">System</span><i class="bdg"></i></a>
@@ -606,14 +614,29 @@ dialog footer .sp{flex:1}
 <section id="v-payables" class="view" aria-label="To pay" hidden>
   <div class="head">
     <div><h1>To pay</h1><p>Supplier bills and the payments made against them.</p></div>
-    <div class="acts"><button class="btn" type="button" data-open="sup:list">Suppliers</button><button class="btn" type="button" data-open="pay:new">+ New bill</button><button class="btn primary" type="button" data-open="pick:pay">Record payment made</button></div>
+    <div class="acts"><button class="btn" type="button" data-open="sup:list">Suppliers</button><a class="btn" href="#cheques">Cheques</a><button class="btn" type="button" data-open="pay:new">+ New bill</button><button class="btn primary" type="button" data-open="pick:pay">Record payment made</button></div>
   </div>
   <div id="payChips" class="fchips" role="group" aria-label="Show"></div>
   <label class="search" for="payQ">Search<input id="payQ" type="search" placeholder="Supplier, nature of supply, bill no. or note" autocomplete="off"></label>
   <div id="payFb" class="fbar" role="status" data-led="pay"></div>
   <div id="payList" class="led rtw" data-led="pay"></div>
-  <p class="hint">The status changes by itself. When you pay a supplier, press ⋯ on that bill, then Pay. To pay later, press ⋯, then Edit, and change the planned payment date. Drag a column heading to move it.</p>
+  <p class="hint">The status changes by itself. When you pay a supplier, press ⋯ on that bill, then Pay. When you give a cheque with a later date, press ⋯, then Issue a cheque: the bill is paid when the cheque clears. To pay later, press ⋯, then Edit, and change the planned payment date. Drag a column heading to move it.</p>
   <div class="acts" style="margin-top:12px"><button class="btn" type="button" data-export="pay">Export as CSV</button></div>
+</section>
+
+<section id="v-cheques" class="view" aria-label="Cheques" hidden>
+  <div class="head">
+    <div><h1>Cheques</h1><p>Cheques you gave to suppliers, until the bank pays them.</p></div>
+    <div class="acts"><button class="btn primary" type="button" data-open="chq:new">+ New cheque</button></div>
+  </div>
+  <div id="chqFill" class="alerts" style="margin:0 0 14px"></div>
+  <div id="chqChips" class="fchips" role="group" aria-label="Show"></div>
+  <label class="search" for="chqQ">Search<input id="chqQ" type="search" placeholder="Cheque number, supplier, bill or note" autocomplete="off"></label>
+  <div id="chqFb" class="fbar" role="status" data-led="chq"></div>
+  <div id="chqList" class="led rtw" data-led="chq"></div>
+  <p class="hint">Waiting cheques are listed with the next one to leave your bank first, and the forecast counts them on their cheque date. When the bank has paid one, press ⋯, then “Cleared by the bank”: its bill is marked as paid too.</p>
+  <div class="acts" style="margin-top:12px"><button class="btn" type="button" data-export="chq">Export as CSV</button></div>
+  <div id="chqCover" class="panel" hidden></div>
 </section>
 
 <section id="v-loans" class="view" aria-label="Loans and STL" hidden>
@@ -715,11 +738,11 @@ const daysTxt = n => n === 0 ? 'today' : n > 0 ? 'in ' + n + ' day' + (n === 1 ?
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const isoWk = s => { const d = pd(s); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const y = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - y) / 864e5 - 3 + (y.getDay() + 6) % 7) / 7); };
 
-const VIEWS = ['dashboard', 'bank', 'receivables', 'payables', 'loans', 'cashflow', 'system', 'users'];
+const VIEWS = ['dashboard', 'bank', 'receivables', 'payables', 'cheques', 'loans', 'cashflow', 'system', 'users'];
 /* Access: this account is always the administrator (the same id is written into firestore.rules). Everyone else
    needs a member record that the administrator creates on the Users and access page. */
 const ADMIN_UID = '8mmPFyVxfVYZLimYcIttLv1JQ0C3', COMPANY = 'cyrox';
-const SECTIONS = [['bank', 'Bank and cash'], ['rec', 'To receive'], ['pay', 'To pay'], ['stl', 'Short-term loans'], ['loans', 'Loans']];
+const SECTIONS = [['bank', 'Bank and cash'], ['rec', 'To receive'], ['pay', 'To pay and cheques'], ['stl', 'Short-term loans'], ['loans', 'Loans']];
 /* pages and records that belong to the administrator alone: nobody else sees these pages or changes these lists */
 const ADMIN_VIEWS = ['system', 'users'], ADMIN_COLS = ['cust', 'sup', 'cats'];
 const ACCESS = [['viewer', 'View only: changes nothing'], ['editor', 'Can edit all records, from Bank and cash to Loans'], ['custom', 'Custom: choose for each section']];
@@ -735,17 +758,17 @@ const ACC_TYPES = ['Current account', 'Savings account', 'Fixed deposit', 'Forei
 const CURR = ['LKR', 'USD', 'EUR', 'GBP', 'AUD', 'JPY', 'INR', 'CNY', 'AED'];
 const LOAN_TYPES = ['Term loan', 'Leasing', 'Project loan', 'Vehicle loan', 'Housing loan', 'Other'];
 const METHODS = ['Bank transfer', 'Cheque', 'Cash', 'Card', 'Online payment', 'Other'];
-const STATUS = {Open: 'Not paid yet', Partial: 'Part paid', Overdue: 'Overdue', Paid: 'Paid', Void: 'Void'};
+const STATUS = {Open: 'Not paid yet', Cheque: 'Cheque issued', Partial: 'Part paid', Overdue: 'Overdue', Paid: 'Paid', Void: 'Void', Waiting: 'Waiting', Cleared: 'Cleared', Returned: 'Returned', Cancelled: 'Cancelled'};
 const DEFN = {day: 45, week: 26, month: 18};
 const NOPT = {day: [31, 45, 60, 90, 120], week: [13, 26, 39, 52], month: [12, 18, 24, 36]};
 const QUICK = [['pick:rec', 'Money received', 'A customer paid an invoice', 'in'], ['pick:pay', 'Payment made', 'You paid a supplier bill', 'out'],
   ['bank:all', 'Bank balances', "Enter today's balances"], ['rec:new', 'New sales invoice', 'Money a customer will pay you'],
-  ['pay:new', 'New supplier bill', 'Money you must pay a supplier'], ['stl:new', 'New short-term loan', 'An STL drawn from a bank'],
+  ['pay:new', 'New supplier bill', 'Money you must pay a supplier'], ['chq:new', 'New cheque', 'A cheque you gave a supplier'], ['stl:new', 'New short-term loan', 'An STL drawn from a bank'],
   ['loan:new', 'New loan or lease', 'Repaid in installments'], ['bank:new', 'New bank account', 'Or cash in hand, petty cash'],
   ['system', 'System Management', 'Customers, suppliers and categories'], ['backup', 'Backup and restore', 'Google Drive backup, download or restore'], ['users', 'Users and access', 'Who can see or change the records'], ['lock', 'Sign out', 'Ask for the password again']];
 
 const S = {bank: [], rec: [], pay: [], stl: [], loans: [], cust: [], sup: [], cats: [], set: {}, got: new Set(), db: null, conn: 'connecting'};
-const U = {view: 'dashboard', reqAmt: '', reqDate: '', recQ: '', recF: 'open', recCols: '', payQ: '', payF: 'open', payCols: '', cfP: 'week', cfFrom: '', cfN: '', chP: 'week', sysT: 'cust', sysQ: '', dlg: null};
+const U = {view: 'dashboard', reqAmt: '', reqDate: '', recQ: '', recF: 'open', recCols: '', payQ: '', payF: 'open', payCols: '', chqQ: '', chqF: 'wait', chqCols: '', cfP: 'week', cfFrom: '', cfN: '', chP: 'week', sysT: 'cust', sysQ: '', dlg: null};
 let M = null, pendingDlg = null, toastTimer = 0, lastDay = today();
 
 /* ---------- calculations ---------- */
@@ -761,8 +784,40 @@ function invInfo(x, t) {
   const cash = isDate(x.expected) ? x.expected : isDate(x.due) ? x.due : isDate(x.date) ? x.date : t;
   const status = x.void ? 'Void' : bal <= 0 ? 'Paid' : cash < t ? 'Overdue' : paid > 0 ? 'Partial' : 'Open';
   const last = pays.map(p => p.date).filter(isDate).sort().pop() || '';
-  return {...x, party: x.party || '', no: x.no || '', date: x.date || '', pays, paid, amt, bal, cash, status, last};
+  /* parts = when the balance has to be paid; plan and free = the date and amount that no cheque covers (see payInfo) */
+  return {...x, party: x.party || '', no: x.no || '', date: x.date || '', pays, paid, amt, bal, cash, status, last, plan: cash, free: bal, onChq: 0, parts: bal > 0 ? [{d: cash, a: bal}] : []};
 }
+/* Cheques given to suppliers. A cheque is saved inside the bill it pays: {id, no, issued, date, amount, acct, note, off}, and one
+   that pays several bills has the same id on each of them. It is Cleared when a payment made with it (p.chq) is on the bill,
+   so a cheque and its bill can never say different things; off = returned by the bank, or cancelled. A waiting cheque is
+   money that still has to leave the bank, on the date written on the cheque. */
+const chqState = (c, pays) => pays.some(p => p.chq === c.id) ? 'Cleared' : c.off ? c.off.k : 'Waiting';
+function payInfo(x, t) {
+  const i = invInfo(x, t);
+  i.chqs = (Array.isArray(x.cheques) ? x.cheques : []).map(c => { const s = chqState(c, i.pays); return {...c, amt: num(c.amount), a: 0, state: x.void && s === 'Waiting' ? 'Cancelled' : s}; });
+  const W = i.chqs.filter(c => c.state === 'Waiting').sort((a, b) => cmp(a.date, b.date)); if (!W.length || i.bal <= 0) return i;
+  let left = i.bal; i.parts = [];
+  for (const c of W) { c.a = Math.min(left, c.amt); left = r2(left - c.a); if (c.a > 0) i.parts.push({d: c.date, a: c.a, chq: c.id}); }
+  if (left > 0) i.parts.push({d: i.plan, a: left});
+  i.free = left; i.onChq = r2(i.bal - left);
+  if (i.onChq > 0) { i.status = left <= 0 ? 'Cheque' : i.plan < t ? 'Overdue' : 'Partial'; i.cash = i.parts.map(p => p.d).sort()[0]; }
+  return i;
+}
+/* every cheque once, with the bills it pays */
+function chqList(pay, t) {
+  const Q = new Map();
+  for (const x of pay) for (const c of x.chqs) { if (!Q.has(c.id)) Q.set(c.id, {...c, party: x.party, L: []}); Q.get(c.id).L.push({x, c}); }
+  return [...Q.values()].map(g => { const st = g.L.map(l => l.c.state), b = find('bank', g.acct);
+    g.status = st.includes('Waiting') ? 'Waiting' : st.includes('Cleared') ? 'Cleared' : st[0];
+    g.bal = r2(sum(g.L, l => l.c.amt)); g.wait = r2(sum(g.L, l => l.c.a)); g.no = g.no || ''; g.date = g.date || ''; g.issued = g.issued || '';
+    g.cleared = g.L.flatMap(l => l.x.pays.filter(p => p.chq === g.id).map(p => p.date)).sort().pop() || '';
+    g.acctName = b ? accName(b) : ''; g.bills = g.L.map(({x}) => x.no || (x.nat || 'Bill') + ', ' + fds(x.date)).join(' + ');
+    g.notes = [g.bills, g.note, g.acctName].join(' '); return g; });
+}
+/* what is still to be paid to suppliers: each waiting cheque, and the part of each bill that no cheque covers */
+const payItems = () => [...M.chq.filter(g => g.wait > 0).map(g => ({id: 'chq~' + g.id, chq: g, party: g.party, no: 'Cheque ' + g.no, date: g.issued, bal: g.wait, cash: g.date, status: 'Cheque', open: 'chq:clear:' + g.id})),
+  ...M.pay.filter(x => x.free > 0).map(x => ({...x, bal: x.free, cash: x.plan, status: x.status === 'Overdue' ? 'Overdue' : x.paid > 0 ? 'Partial' : 'Open', open: 'pay:recv:' + x.id}))];
+const chqDays = d => dd(d, M.t) < 0 ? 'not cleared yet' : daysTxt(dd(d, M.t));
 function stlInfo(x, t) {
   const amt = num(x.amount), rate = num(x.rate);
   const days = isDate(x.drawn) && isDate(x.maturity) ? Math.max(0, dd(x.maturity, x.drawn)) : 0;
@@ -786,7 +841,7 @@ function model() {
   const t = today(), t6 = addD(t, 6), t29 = addD(t, 29);
   const bank = S.bank.map(bankInfo).sort((a, b) => String(a.bank || '').localeCompare(String(b.bank || '')));
   const nats = new Map(S.sup.map(c => [nkey(c.name), c.nature || '']));   // a bill shows its own Nature of Supply, or its supplier's
-  const rec = S.rec.map(x => invInfo(x, t)), pay = S.pay.map(x => ({...invInfo(x, t), nat: x.nature || nats.get(nkey(x.party)) || ''}));
+  const rec = S.rec.map(x => invInfo(x, t)), pay = S.pay.map(x => ({...payInfo(x, t), nat: x.nature || nats.get(nkey(x.party)) || ''})), chq = chqList(pay, t);
   const stl = S.stl.map(x => stlInfo(x, t)), loans = S.loans.map(x => loanInfo(x, t));
   const debt = [];
   stl.forEach(s => { if (s.os > 0 && isDate(s.maturity)) debt.push({date: s.maturity, amount: s.os, lender: s.bank || '', ref: s.ref || '', kind: 'STL maturity', src: 'stl', id: s.id}); });
@@ -796,9 +851,10 @@ function model() {
   const debtPaid = [...stl.flatMap(s => (Array.isArray(s.repayments) ? s.repayments : []).map(r => ({d: r.date, a: num(r.amount)}))),
     ...loans.flatMap(l => l.ok ? Array.from({length: l.paid}, (_, k) => ({d: addM(l.first, k * l.m), a: l.inst})).filter(r => r.d < t) : [])].filter(r => isDate(r.d));
   const inR = (f, e) => sum(rec, x => x.bal > 0 && x.cash >= f && (!e || x.cash <= e) ? x.bal : 0);
-  const outR = (f, e) => sum(pay, x => x.bal > 0 && x.cash >= f && (!e || x.cash <= e) ? x.bal : 0);
+  const outR = (f, e) => sum(pay, x => sum(x.parts, p => p.d >= f && (!e || p.d <= e) ? p.a : 0));
   const debtR = (f, e) => sum(debt, x => x.date >= f && (!e || x.date <= e) ? x.amount : 0);
-  const overIn = sum(rec, x => x.status === 'Overdue' ? x.bal : 0), overOut = sum(pay, x => x.status === 'Overdue' ? x.bal : 0);
+  /* money that should have left already: overdue bills, and cheques whose date has passed but that are not marked cleared */
+  const overIn = sum(rec, x => x.status === 'Overdue' ? x.bal : 0), overOut = sum(pay, x => sum(x.parts, p => p.d < t ? p.a : 0)), overChq = sum(pay, x => sum(x.parts, p => p.chq && p.d < t ? p.a : 0));
   const overDebt = sum(debt, x => x.date < t ? x.amount : 0);
   const cash = sum(bank, a => a.lkr), od = sum(bank, a => a.od);
   const base = cash + (S.set.countOverdue ? overIn : 0) - overOut - overDebt;
@@ -808,7 +864,10 @@ function model() {
   const w0 = mon(t), W = [];
   for (let i = 0; i < 13; i++) { const s = addD(w0, 7 * i), e = addD(s, 6), f = s < t ? t : s; W.push({s, e, i: inR(f, e), o: outR(f, e) + debtR(f, e), c: proj(e)}); }
   const low = W.reduce((a, w) => w.c < a.c ? w : a, W[0]);
-  return {t, t6, t29, bank, rec, pay, stl, loans, debt, debtPaid, inR, outR, debtR, overIn, overOut, overDebt, cash, od, base, proj, W, low,
+  /* can each account pay the cheques written on it: by the end of the next 7 days, and all of them */
+  const cover = [...bank, null].map(a => { const L = chq.filter(g => g.wait > 0 && (a ? g.acct === a.id : !bank.some(b => b.id === g.acct))), soon = r2(sum(L, g => g.date <= t6 ? g.wait : 0));
+    return {a, n: L.length, soon, all: r2(sum(L, g => g.wait)), left: a ? r2(a.lkr - soon) : 0, od: a ? a.od : 0, has: !!a?.has}; }).filter(c => c.n);
+  return {t, t6, t29, bank, rec, pay, chq, cover, stl, loans, debt, debtPaid, inR, outR, debtR, overIn, overOut, overChq, overBill: r2(overOut - overChq), chqWait: sum(chq, g => g.wait), overDebt, cash, od, base, proj, W, low,
     recTot: sum(rec, x => x.bal), payTot: sum(pay, x => x.bal), stlTot: sum(stl, x => x.os), loanCap: sum(loans, x => x.capital),
     loan30: sum(debt, x => x.src === 'loan' && x.date >= t && x.date <= t29 ? x.amount : 0),
     stl30: sum(debt, x => x.src === 'stl' && x.date >= t && x.date <= t29 ? x.amount : 0),
@@ -818,7 +877,7 @@ function model() {
 /* ---------- rendering ---------- */
 function render() {
   M = model();
-  rNav(); rDash(); rBank(); rLedger('rec'); rLedger('pay'); rLoansView(); rCF(); rLists(); rSys(); rUsers();
+  rNav(); rDash(); rBank(); rLedger('rec'); rLedger('pay'); rChq(); rLoansView(); rCF(); rLists(); rSys(); rUsers();
   byId('optOverdue').checked = !!S.set.countOverdue; byId('optOD').checked = !!S.set.useOD;
   const ready = S.got.has('set') && !!S.db && can('settings');
   byId('optOverdue').disabled = !ready; byId('optOD').disabled = !ready;
@@ -851,6 +910,7 @@ function rNav() {
   const mat = M.stl.filter(s => s.os > 0 && s.toGo < 0).length;
   const set = (id, n, tip) => { const e = byId(id); e.textContent = n || ''; e.title = n ? tip : ''; };
   set('bd-receivables', oR, plural(oR, 'overdue invoice')); set('bd-payables', oP, plural(oP, 'overdue bill'));
+  const oQ = M.chq.filter(CFILT.now).length; set('bd-cheques', oQ, plural(oQ, 'cheque') + ' past the date, not marked cleared');
   set('bd-bank', M.stale, plural(M.stale, 'account') + ' not checked today'); set('bd-loans', mat, plural(mat, 'matured STL'));
 }
 function alerts() {
@@ -862,16 +922,19 @@ function alerts() {
   if (can('rec')) openRises().forEach(m => A.push(['warn', `LKR ${money(m.left)} came into ${m.name} (balance checked ${stampTxt(m.stamp)}) but no invoice is marked received for it, so the forecast counts it twice`,
     'Which invoice?', 'act', `mv:pick:${m.acct}:${m.stamp.replace(':', '.')}`, ...(can('bank') ? ['Not an invoice', 'act', `mv:ok:${m.acct}:${m.stamp.replace(':', '.')}`] : [])]));
   if (oR.length) A.push(['bad', `${plural(oR.length, 'customer invoice')} overdue: LKR ${money(sum(oR, x => x.bal))}`, 'See them', 'act', 'go:receivables:Overdue']);
-  if (oP.length) A.push(['bad', `${plural(oP.length, 'supplier bill')} overdue: LKR ${money(sum(oP, x => x.bal))}`, 'See them', 'act', 'go:payables:Overdue']);
+  if (oP.length) A.push(['bad', `${plural(oP.length, 'supplier bill')} overdue: LKR ${money(sum(oP, x => x.free))}`, 'See them', 'act', 'go:payables:Overdue']);
+  M.cover.filter(c => c.has && c.left < 0).forEach(c => A.push([c.left + c.od < 0 ? 'bad' : 'warn', `${accName(c.a)} has LKR ${money(c.a.lkr)}, but cheques for LKR ${money(c.soon)} reach it by ${fd(M.t6)}: ${c.left + c.od < 0 ? 'short by LKR ' + money(-c.left - c.od) + (c.od ? ' even with the overdraft' : '') : 'LKR ' + money(-c.left) + ' comes from the overdraft'}`, 'See cheques', 'act', 'go:cheques:wait']));
+  for (const [f, txt] of [['now', L => `${plural(L.length, 'cheque')} dated before today ${L.length === 1 ? 'is' : 'are'} not marked cleared`], ['week', L => `${plural(L.length, 'cheque')} can reach the bank in the next 7 days`]]) {
+    const L = M.chq.filter(CFILT[f]); if (L.length) A.push(['warn', `${txt(L)}: LKR ${money(sum(L, g => g.wait))}`, 'See them', 'act', 'go:cheques:' + f]); }
   M.stl.filter(s => s.os > 0 && s.toGo !== null && s.toGo < 0).forEach(s => A.push(['bad', `STL ${s.ref || ''} from ${s.bank || 'bank'} matured ${plural(-s.toGo, 'day')} ago: LKR ${money(s.os)}`, 'Record repayment', 'open', 'stl:repay:' + s.id]));
   M.stl.filter(s => s.os > 0 && s.toGo !== null && s.toGo >= 0 && s.toGo <= 7).forEach(s => A.push(['warn', `STL ${s.ref || ''} from ${s.bank || 'bank'} matures ${s.toGo === 0 ? 'today' : 'on ' + fd(s.maturity)}: LKR ${money(s.os)}`, 'See STL', 'act', 'go:stl']));
-  const dueOut = M.pay.filter(x => x.bal > 0 && x.cash >= t && x.cash <= M.t6);
-  if (dueOut.length) A.push(['warn', `${plural(dueOut.length, 'supplier bill')} to pay in the next 7 days: LKR ${money(sum(dueOut, x => x.bal))}`, 'See them', 'act', 'go:payables:week']);
+  const dueOut = M.pay.filter(FILT.week);
+  if (dueOut.length) A.push(['warn', `${plural(dueOut.length, 'supplier bill')} to pay in the next 7 days: LKR ${money(sum(dueOut, x => x.free))}`, 'See them', 'act', 'go:payables:week']);
   if (M.low && M.low.c < 0) A.push(['bad', `Cash runs short by LKR ${money(-M.low.c)} in the week of ${fd(M.low.s)}`, 'See forecast', 'act', 'scroll:weeksPanel']);
   return A;
 }
 function upItems(L, t) {
-  return L.length ? `<ul class="up">${L.map(i => { const days = dd(i.date, t), inner = `<span class="w"><b>${esc(i.who)}</b><small>${esc(i.what)}</small></span><span class="r"><b>${money(i.amt)}</b><small class="${days < 0 ? 'bad' : days === 0 ? 'warnT' : ''}">${esc(fds(i.date))} · ${daysTxt(days)}</small></span>`;
+  return L.length ? `<ul class="up">${L.map(i => { const days = dd(i.date, t), inner = `<span class="w"><b>${esc(i.who)}</b><small>${esc(i.what)}</small></span><span class="r"><b>${money(i.amt)}</b><small class="${days < 0 && !i.dt ? 'bad' : days <= 0 ? 'warnT' : ''}">${esc(fds(i.date))} · ${i.dt || daysTxt(days)}</small></span>`;
     return `<li>${i.open ? `<button type="button" class="it" data-open="${esc(i.open)}" title="${esc(i.tip)}">${inner}</button>` : `<div class="it">${inner}</div>`}</li>`; }).join('')}</ul>` : '';
 }
 function rDash() {
@@ -888,21 +951,21 @@ function rDash() {
   const p30 = M.proj(t29), low = M.low;
   const T = [
     ['#receivables', 'To receive from customers', money(M.recTot), M.overIn ? 'Overdue ' + money(M.overIn) : 'Nothing overdue', M.overIn > 0],
-    ['#payables', 'To pay suppliers', money(M.payTot), M.overOut ? 'Overdue ' + money(M.overOut) : 'Nothing overdue', M.overOut > 0],
+    ['#payables', 'To pay suppliers', money(M.payTot), (M.overBill > 0 ? 'Overdue ' + money(M.overBill) : 'Nothing overdue') + (M.chqWait ? ' · on cheques ' + money(M.chqWait) : ''), M.overBill > 0],
     ['#loans', 'Loan and STL repayments, next 30 days', money(M.debtR(t, t29) + M.overDebt), 'Total borrowings ' + money(M.stlTot + M.loanCap), M.overDebt > 0],
     ['#weeksPanel', 'Expected balance in 30 days', money(p30), `Lowest in 13 weeks ${money(low.c)}`, low.c < 0, p30 < 0]];
   byId('tiles').innerHTML = T.map(x => `<a class="tile" href="${x[0]}"${x[0] === '#weeksPanel' ? ' data-act="scroll:weeksPanel"' : ''}><span>${x[1]}</span><b class="${x[5] ? 'bad' : ''}">${x[2]}</b><small class="${x[4] ? 'bad' : ''}">${x[3]}</small></a>`).join('');
   rReq(); rChart();
   const ri = M.rec.filter(x => x.bal > 0).sort((a, b) => a.cash.localeCompare(b.cash));
-  const po = [...M.pay.filter(x => x.bal > 0).map(x => ({who: x.party, what: [x.no, STATUS[x.status]].filter(Boolean).join(' · '), amt: x.bal, date: x.cash, open: 'pay:recv:' + x.id, tip: 'Record payment'})),
+  const po = [...payItems().map(x => ({who: x.party, what: [x.no, x.chq ? 'for ' + x.chq.bills : STATUS[x.status]].filter(Boolean).join(' · '), amt: x.bal, date: x.cash, open: x.open, tip: x.chq ? 'Mark this cheque as cleared' : 'Record payment', dt: x.chq ? chqDays(x.cash) : ''})),
     ...M.debt.map(d => ({who: d.lender, what: [d.ref, d.kind].filter(Boolean).join(' · '), amt: d.amount, date: d.date, open: d.src === 'stl' ? 'stl:repay:' + d.id : '', tip: 'Record repayment'}))].sort((a, b) => a.date.localeCompare(b.date));
   byId('inSub').textContent = `Overdue LKR ${money(M.overIn)} · next 30 days LKR ${money(M.inR(t, t29))}`;
-  byId('outSub').textContent = `Overdue LKR ${money(M.overOut + M.overDebt)} · next 30 days LKR ${money(M.outR(t, t29) + M.debtR(t, t29))}`;
+  byId('outSub').textContent = `Overdue LKR ${money(M.overBill + M.overDebt)}${M.overChq ? ` · cheques not cleared yet LKR ${money(M.overChq)}` : ''} · next 30 days LKR ${money(M.outR(t, t29) + M.debtR(t, t29))}`;
   byId('nIn').innerHTML = ri.length ? upItems(ri.slice(0, 6).map(x => ({who: x.party, what: [x.no, STATUS[x.status]].filter(Boolean).join(' · '), amt: x.bal, date: x.cash, open: 'rec:recv:' + x.id, tip: 'Record money received'})), t) + `<p class="hint">Tap an invoice to record money received.</p>${ri.length > 6 ? `<a class="more" href="#receivables">See all ${ri.length}</a>` : ''}` : '<p class="empty">Nothing to receive.</p>';
-  byId('nOut').innerHTML = po.length ? upItems(po.slice(0, 6), t) + `<p class="hint">Tap a bill to record a payment.</p>${po.length > 6 ? `<a class="more" href="#payables">See all bills</a> · <a class="more" href="#loans">See loans</a>` : ''}` : '<p class="empty">Nothing to pay.</p>';
+  byId('nOut').innerHTML = po.length ? upItems(po.slice(0, 6), t) + `<p class="hint">Tap a bill to record a payment${M.chqWait ? ', or a cheque when the bank has paid it' : ''}.</p>${po.length > 6 ? `<a class="more" href="#payables">See all bills</a>${M.chqWait ? ' · <a class="more" href="#cheques">See cheques</a>' : ''} · <a class="more" href="#loans">See loans</a>` : ''}` : '<p class="empty">Nothing to pay.</p>';
   const oNet = (co ? M.overIn : 0) - M.overOut - M.overDebt;
   const H = [['Due today', t], ['Next 7 days', M.t6], ['Next 14 days', addD(t, 13)], ['Next 30 days', t29], ['Next 60 days', addD(t, 59)], ['Next 90 days', addD(t, 89)], ['Everything outstanding', '']];
-  let rows = `<tr><td>Overdue (past due, unpaid)</td><td>before ${esc(fds(t))}</td><td class="r">${dash(M.overIn)}${M.overIn && !co ? '<small>not counted</small>' : ''}</td><td class="r">${dash(M.overOut)}</td><td class="r">${dash(M.overDebt)}</td><td class="r">${dash(oNet)}</td><td class="r b">${money(M.cash + oNet)}</td></tr>`;
+  let rows = `<tr><td>Overdue (past due, unpaid)</td><td>before ${esc(fds(t))}</td><td class="r">${dash(M.overIn)}${M.overIn && !co ? '<small>not counted</small>' : ''}</td><td class="r">${dash(M.overOut)}${M.overChq ? `<small>cheques ${money(M.overChq)}</small>` : ''}</td><td class="r">${dash(M.overDebt)}</td><td class="r">${dash(oNet)}</td><td class="r b">${money(M.cash + oNet)}</td></tr>`;
   rows += H.map(h => { const i = M.inR(t, h[1]), o = M.outR(t, h[1]), d = M.debtR(t, h[1]), n = i - o - d, b = M.base + n;
     return `<tr><td>${h[0]}</td><td>${h[1] ? 'to ' + esc(fd(h[1])) : 'any date'}</td><td class="r">${dash(i)}</td><td class="r">${dash(o)}</td><td class="r">${dash(d)}</td><td class="r">${dash(n)}</td><td class="r b ${b < 0 ? 'bad' : ''}">${money(b)}</td></tr>`; }).join('');
   byId('hz').innerHTML = `<thead><tr><th>Period</th><th>Until</th><th class="r">To receive</th><th class="r">Supplier payments</th><th class="r">STL and loans</th><th class="r">Net</th><th class="r">Projected balance</th></tr></thead><tbody>${rows}</tbody>`;
@@ -928,7 +991,7 @@ function rReq() {
     ['Money in hand now', M.cash],
     [co ? 'Add: overdue receivables' : 'Overdue receivables (not counted)', co ? M.overIn : 0, !co && M.overIn > 0 ? money(M.overIn) : ''],
     ['Add: receivables due ' + fds(t) + ' – ' + fd(rd), M.inR(t, rd)],
-    ['Less: overdue supplier payments', -M.overOut],
+    ['Less: overdue supplier payments' + (M.overChq ? ' and cheques not cleared yet' : ''), -M.overOut],
     ['Less: supplier payments due by ' + fd(rd), -M.outR(t, rd)],
     ['Less: STL and loan repayments due by ' + fd(rd), -(M.overDebt + M.debtR(t, rd))]];
   const proj = sum(L, l => l[1]), left = proj - amt, odAdd = uo ? M.od : 0, left2 = left + odAdd;
@@ -956,15 +1019,20 @@ function rBank() {
       <div class="aa rowacts"><button class="btn primary" type="button" data-open="bank:upd:${esc(a.id)}">Update</button><button class="btn" type="button" data-open="bank:edit:${esc(a.id)}">Edit</button></div>
     </div>`; }).join('') : '<p class="empty">No accounts yet. Press “+ Add account” for each bank account and for cash in hand.</p>';
 }
-const FILT = {open: x => x.bal > 0, Overdue: x => x.status === 'Overdue', week: x => x.bal > 0 && x.cash >= M.t && x.cash <= M.t6, later: x => x.bal > 0 && x.cash > M.t6, Paid: x => x.status === 'Paid', Void: x => x.status === 'Void', all: () => true};
+/* a bill, or the part of it, that a waiting cheque covers is under "Cheque issued"; the rest is under its own date */
+const FILT = {open: x => x.bal > 0, Overdue: x => x.status === 'Overdue', week: x => x.free > 0 && x.plan >= M.t && x.plan <= M.t6, later: x => x.free > 0 && x.plan > M.t6, Cheque: x => x.onChq > 0, Paid: x => x.status === 'Paid', Void: x => x.status === 'Void', all: () => true};
+const waits = g => g.status === 'Waiting';
+const CFILT = {now: g => waits(g) && g.date < M.t, week: g => waits(g) && g.date >= M.t && g.date <= M.t6, later: g => waits(g) && g.date > M.t6, wait: waits, Cleared: g => g.status === 'Cleared', off: g => g.status === 'Returned' || g.status === 'Cancelled', all: () => true};
+const filtOf = k => k === 'chq' ? CFILT : FILT, permOf = k => k === 'chq' ? 'pay' : k;
 const duePart = (x, R) => x.bal > 0 ? (isDate(x.expected) && x.expected !== x.due ? (R ? 'Expected ' : 'Planned ') : 'Due ') + fds(x.cash) + ' · ' + daysTxt(dd(x.cash, M.t)) : x.last ? (R ? 'Received ' : 'Paid ') + fd(x.last) : '';
 function rLedger(k) {
   const R = k === 'rec', L = M[k], fk = k + 'F';
-  if (!FILT[U[fk]]) U[fk] = 'open';
-  const f = U[fk];
-  const C = [['Overdue', 'Overdue'], ['week', 'Due in 7 days'], ['later', 'Due later'], ['open', R ? 'All to receive' : 'All to pay'], ['Paid', 'Fully paid'], ...(f === 'Void' || L.some(FILT.Void) ? [['Void', 'Void']] : []), ['all', LED[k].all]];
-  byId(k + 'Chips').innerHTML = C.map(([v, l]) => { const a = L.filter(FILT[v]);
-    return `<button type="button" class="chipb ${v === 'Overdue' && a.length ? 'alert' : ''}" data-f="${k}:${v}" aria-pressed="${f === v}"><span>${l}</span><b>${a.length}</b>${v === 'Paid' || v === 'Void' || v === 'all' ? '' : `<small>LKR ${money(sum(a, x => x.bal))}</small>`}</button>`; }).join('');
+  const FL = filtOf(k); if (!FL[U[fk]]) U[fk] = k === 'chq' ? 'wait' : 'open';
+  const f = U[fk], amtOf = v => k === 'chq' ? x => x.wait : v === 'open' ? x => x.bal : v === 'Cheque' ? x => x.onChq : x => x.free;
+  const C = k === 'chq' ? [['now', 'Date passed, not cleared'], ['week', 'Next 7 days'], ['later', 'Later'], ['wait', 'All waiting'], ['Cleared', 'Cleared'], ...(f === 'off' || L.some(FL.off) ? [['off', 'Returned or cancelled']] : []), ['all', LED[k].all]]
+    : [['Overdue', 'Overdue'], ['week', 'Due in 7 days'], ['later', 'Due later'], ...(!R && (f === 'Cheque' || L.some(FILT.Cheque)) ? [['Cheque', 'Cheque issued']] : []), ['open', R ? 'All to receive' : 'All to pay'], ['Paid', 'Fully paid'], ...(f === 'Void' || L.some(FILT.Void) ? [['Void', 'Void']] : []), ['all', LED[k].all]];
+  byId(k + 'Chips').innerHTML = C.map(([v, l]) => { const a = L.filter(FL[v]);
+    return `<button type="button" class="chipb ${(v === 'Overdue' || v === 'now') && a.length ? 'alert' : ''}" data-f="${k}:${v}" aria-pressed="${f === v}"><span>${l}</span><b>${a.length}</b>${['Paid', 'Void', 'all', 'Cleared', 'off'].includes(v) ? '' : `<small>LKR ${money(sum(a, amtOf(v)))}</small>`}</button>`; }).join('');
   rTable(k);
 }
 /* ---------- To receive and To pay: one list, with columns that can be filtered and moved ----------
@@ -986,7 +1054,8 @@ const ledSort = {
 /* a long name written without spaces, such as One/Two, may go to the next line after its sign */
 const nameHtml = s => esc(String(s).replace(/([\/&,.()_-])(?=[^\s)])/g, '$1\u200b')).replace(/\u200b/g, '<wbr>');
 /* the due date has its own column, so the status only says how many days are left, unless another date is expected */
-const statusPart = (x, R) => x.bal > 0 && isDate(x.due) && x.cash === x.due ? (x.cash < M.t ? '' : 'Due ') + daysTxt(dd(x.cash, M.t)) : duePart(x, R);
+const chqPart = x => { const W = x.chqs.filter(c => c.a > 0).sort((a, b) => cmp(a.date, b.date)), c = W[0]; return `${W.length > 1 ? W.length + ' cheques · next' : 'Cheque ' + c.no + ' ·'} ${fds(c.date)} · ${chqDays(c.date)}`; };
+const statusPart = (x, R) => x.onChq > 0 ? (x.free > 0 ? `Rest ${money(x.free)} · ${daysTxt(dd(x.plan, M.t))} · ` : '') + chqPart(x) : x.bal > 0 && isDate(x.due) && x.cash === x.due ? (x.cash < M.t ? '' : 'Due ') + daysTxt(dd(x.cash, M.t)) : duePart(x, R);
 const ledCols0 = R => ({
   date: {t: 'Date', kind: 'date', v: x => x.date, h: x => esc(fd(x.date))},
   no: {t: R ? 'Invoice number' : 'Bill number', kind: 'text', v: x => x.no, h: x => esc(x.no), nil: x => !x.no},
@@ -1000,10 +1069,22 @@ const ledCols0 = R => ({
   notes: {t: 'Notes', kind: 'text', v: x => x.notes || '', h: x => esc(x.notes || ''), nil: x => !x.notes},
   status: {t: 'Status', kind: 'list', v: x => x.status, lab: x => STATUS[x.status],
     h: x => `<span class="chip ${x.status}">${STATUS[x.status]}</span><small class="${x.status === 'Overdue' ? 'bad' : ''}">${esc(x.void ? ['Voided ' + fd(x.void.d), x.void.why].filter(Boolean).join(' · ') : statusPart(x, R).split(' · ').map(s => s.replace(/ (?!\d+ [A-Z])/g, '\u00a0')).join(' · '))}</small>`}});
+const LEDP = ledCols0(false).party;
 const LED = {
   rec: {C: ledCols0(true), one: 'invoice', One: 'Invoice', all: 'All invoices', pay: 'Receive', none: 'No invoices yet. Press “+ New invoice” to add one.'},
-  pay: {C: ledCols0(false), one: 'bill', One: 'Bill', all: 'All bills', pay: 'Pay', none: 'No bills yet. Press “+ New bill” to add one.'}};
-let RF = {rec: {}, pay: {}};
+  pay: {C: ledCols0(false), one: 'bill', One: 'Bill', all: 'All bills', pay: 'Pay', none: 'No bills yet. Press “+ New bill” to add one.'},
+  chq: {one: 'cheque', One: 'Cheque', all: 'All cheques', none: 'No cheques yet. Press “+ New cheque” when you give a supplier a cheque.', C: {
+    no: {t: 'Cheque number', kind: 'text', v: x => x.no, h: x => esc(x.no), nil: x => !x.no},
+    party: LEDP, bill: {t: 'For bill', kind: 'text', v: x => x.bills, h: x => esc(x.bills) + (x.note ? `<small>${esc(x.note)}</small>` : '')},
+    date: {t: 'Issued', kind: 'date', v: x => x.issued, h: x => esc(fd(x.issued)), nil: x => !x.issued},
+    due: {t: 'Cheque date', kind: 'date', v: x => x.date, h: x => esc(fd(x.date))},
+    acct: {t: 'Bank account', kind: 'list', v: x => x.acctName ? x.acct : '', lab: x => x.acctName || 'Not chosen', h: x => x.acctName ? esc(x.acctName) : '<span class="mut">Not chosen</span>'},
+    bal: {t: 'Amount', kind: 'num', v: x => x.bal, h: x => money(x.bal)},
+    status: {t: 'Status', kind: 'list', v: x => x.status, lab: x => STATUS[x.status],
+      h: x => `<span class="chip ${x.status === 'Waiting' && x.date < M.t ? 'Soon' : x.status}">${STATUS[x.status]}</span><small>${esc(x.status === 'Waiting' ? chqDays(x.date) : x.status === 'Cleared' ? fd(x.cleared) : [fd(x.off?.d), x.off?.why].filter(Boolean).join(' · '))}</small>`}}}};
+/* waiting cheques: the next one to leave the bank is first; the others: the latest first */
+const chqSort = (a, b) => waits(a) !== waits(b) ? (waits(a) ? -1 : 1) : waits(a) ? cmp(a.date, b.date) || natCmp(a.no, b.no) : cmp(b.date, a.date) || natCmp(b.no, a.no);
+let RF = {rec: {}, pay: {}, chq: {}};
 const ledOf = el => el.closest('[data-led]')?.dataset.led, col0 = k => Object.keys(LED[k].C);
 /* a column that is newer than the order kept on this device goes after the one it normally follows */
 const ledCols = k => { const all = col0(k), a = uniqBy(String(U[k + 'Cols'] || '').split(',').filter(c => all.includes(c)), c => c); if (!a.length) return all; all.forEach((c, i) => { if (!a.includes(c)) a.splice(i ? a.indexOf(all[i - 1]) + 1 : 0, 0, c); }); return a; };
@@ -1015,7 +1096,7 @@ function fltPass(k, c, x) {
   if (C.kind === 'text') return (!F.q || v.toLowerCase().includes(F.q.toLowerCase())) && (!F.has || (F.has === 'yes') === !!v.trim());
   return !F.sel?.size || F.sel.has(v);
 }
-const ledBase = k => { const q = U[k + 'Q'].trim().toLowerCase(); return M[k].filter(FILT[U[k + 'F']]).filter(x => !q || [x.party, x.no, x.cat, x.nat, x.notes].map(s => s || '').join(' ').toLowerCase().includes(q)); };
+const ledBase = k => { const q = U[k + 'Q'].trim().toLowerCase(); return M[k].filter(filtOf(k)[U[k + 'F']]).filter(x => !q || [x.party, x.no, x.cat, x.nat, x.notes].map(s => s || '').join(' ').toLowerCase().includes(q)); };
 const ledRows = (k, skip) => { const on = col0(k).filter(c => c !== skip && fltOn(k, c)); return ledBase(k).filter(x => on.every(c => fltPass(k, c, x))); };
 function fltText(k, c) {
   const F = RF[k][c], C = LED[k].C[c];
@@ -1029,15 +1110,15 @@ function rTable(k) {
   const W = LED[k], C = W.C, box = byId(k + 'List'), bar = byId(k + 'Fb');
   if (!M[k].length) { bar.innerHTML = ''; box.innerHTML = `<p class="empty">${W.none}</p>`; return; }
   if (colDrag?.k === k) { colDrag.late = true; return; }   // drawn again when the column is dropped
-  const cols = ledCols(k), on = col0(k).filter(c => fltOn(k, c)), base = ledBase(k), moved = cols.join() !== col0(k).join(), edit = can(k);
-  const rows = ledRows(k).sort((a, b) => ledSort[k](b, a));
-  bar.innerHTML = (on.length ? `<span>Showing <b>${rows.length}</b> of ${base.length} · balance <b>LKR ${money(sum(rows, x => x.bal))}</b></span>` + on.map(c => `<button type="button" class="ftag" data-fx="${c}" title="Remove this filter">${esc(C[c].t)}: ${esc(fltText(k, c))} <span aria-hidden="true">✕</span></button>`).join('') + '<button type="button" class="lnk" data-fx="all">Clear all filters</button>' : '')
+  const cols = ledCols(k), on = col0(k).filter(c => fltOn(k, c)), base = ledBase(k), moved = cols.join() !== col0(k).join(), edit = can(permOf(k));
+  const rows = ledRows(k).sort(k === 'chq' ? chqSort : (a, b) => ledSort[k](b, a));
+  bar.innerHTML = (on.length ? `<span>Showing <b>${rows.length}</b> of ${base.length} · ${k === 'chq' ? 'total' : 'balance'} <b>LKR ${money(sum(rows, x => x.bal))}</b></span>` + on.map(c => `<button type="button" class="ftag" data-fx="${c}" title="Remove this filter">${esc(C[c].t)}: ${esc(fltText(k, c))} <span aria-hidden="true">✕</span></button>`).join('') + '<button type="button" class="lnk" data-fx="all">Clear all filters</button>' : '')
     + (moved ? '<button type="button" class="lnk" data-cols="reset">Put the columns back in order</button>' : '');
   const sx = box.scrollLeft, sy = box.scrollTop, hx = $('thead', box)?.scrollLeft || 0, foc = box.contains(document.activeElement) ? document.activeElement.dataset : null;
   const back = foc && (foc.grip ? `[data-grip="${foc.grip}"]` : foc.flt ? `[data-flt="${foc.flt}"]` : foc.menu ? `[data-menu="${CSS.escape(foc.menu)}"]` : '');
   const right = c => C[c].kind === 'num' ? ' r' : '';
   box.innerHTML = `<table class="rt"><thead><tr>${cols.map(c => `<th scope="col" class="k-${c}${right(c)}" data-col="${c}"><div class="hc"><button type="button" class="grip" data-grip="${c}" title="Drag to move this column" aria-label="Move the ${C[c].t} column. Press the left or right arrow key.">${ICO.grip}</button><span>${C[c].t}</span><button type="button" class="fbtn${fltOn(k, c) ? ' on' : ''}" data-flt="${c}" aria-haspopup="dialog" title="Filter ${C[c].t}" aria-label="Filter ${C[c].t}${fltOn(k, c) ? ', on' : ''}">${ICO.flt}</button></div></th>`).join('')}<th class="mc"><span class="vh">Options</span></th></tr></thead><tbody>` +
-    rows.map(x => `<tr class="${x.void ? 'off' : ''}">${cols.map(c => `<td class="k-${c}${right(c)}${C[c].nil?.(x) ? ' nil' : ''}"${c === 'party' || c === 'bal' || c === 'status' ? '' : ` data-l="${C[c].t}"`}>${C[c].h(x)}</td>`).join('')}<td class="mc">${edit ? `<button type="button" class="dots" data-menu="${esc(x.id)}" aria-haspopup="menu" title="Edit, ${W.pay.toLowerCase()} or void" aria-label="Options for ${esc([x.no && W.one + ' ' + x.no, x.party].filter(Boolean).join(', '))}">${ICO.dots}</button>` : ''}</td></tr>`).join('') + '</tbody></table>' +
+    rows.map(x => `<tr class="${x.void ? 'off' : ''}">${cols.map(c => `<td class="k-${c}${right(c)}${C[c].nil?.(x) ? ' nil' : ''}"${c === 'party' || c === 'bal' || c === 'status' ? '' : ` data-l="${C[c].t}"`}>${C[c].h(x)}</td>`).join('')}<td class="mc">${edit ? `<button type="button" class="dots" data-menu="${esc(x.id)}" aria-haspopup="menu" title="${k === 'chq' ? 'Cleared, edit, returned or cancel' : `Edit, ${W.pay.toLowerCase()} or void`}" aria-label="Options for ${esc([x.no && W.one + ' ' + x.no, x.party].filter(Boolean).join(', '))}">${ICO.dots}</button>` : ''}</td></tr>`).join('') + '</tbody></table>' +
     (rows.length ? '' : `<p class="empty">${on.length ? `No ${W.one} matches these filters. <button type="button" class="lnk" data-fx="all">Clear all filters</button>` : U[k + 'Q'].trim() ? 'Nothing matches your search.' : 'Nothing here.'}</p>`);
   ledFit(k); box.scrollLeft = sx; box.scrollTop = sy; $('thead', box).scrollLeft = hx;
   if (back) $(back, box)?.focus({preventScroll: true});
@@ -1061,9 +1142,11 @@ function openPop(btn, key, cls, html) {
 }
 const shutPop = () => { if (pop.matches(':popover-open')) pop.hidePopover(); };
 function openRowMenu(btn) {
-  const k = ledOf(btn), x = M[k].find(r => r.id === btn.dataset.menu); if (!x || !can(k)) return;
-  const it = (m, l, c = '') => `<button type="button" role="menuitem" class="${c}" data-open="${k}:${m}:${esc(x.id)}">${l}</button>`;
-  if (openPop(btn, `menu:${k}:${x.id}`, 'menu', `<p>${esc([x.no, x.party].filter(Boolean).join(' · '))}</p>` + it('edit', 'Edit') + (x.bal > 0 ? it('recv', LED[k].pay) : '') + (x.void ? it('unvoid', 'Restore') : it('void', 'Void', 'bad')))) $('button', pop).focus();
+  const k = ledOf(btn), x = M[k].find(r => r.id === btn.dataset.menu); if (!x || !can(permOf(k))) return;
+  const it = (m, l, c = '', id = x.id, kk = k) => `<button type="button" role="menuitem" class="${c}" data-open="${kk}:${m}:${esc(id)}">${l}</button>`, q = k === 'pay' ? x.chqs.filter(c => c.a > 0) : [];
+  const items = k === 'chq' ? (waits(x) ? it('clear', 'Cleared by the bank') + it('edit', 'Edit') + it('ret', 'Returned by the bank') : it('edit', 'Edit') + (x.status === 'Cleared' ? it('undo', 'Not cleared') : it('wait', 'Put back to waiting'))) + (x.L.length === 1 ? it('edit', 'Open the bill', '', x.L[0].x.id, 'pay') : '') + (waits(x) ? it('can', 'Cancel cheque', 'bad') : '')
+    : it('edit', 'Edit') + (x.free > 0 ? it('recv', LED[k].pay) : '') + (k === 'pay' && x.free > 0 ? it('for', 'Issue a cheque', '', x.id, 'chq') : '') + q.map(c => it('clear', `Cheque ${esc(c.no)} cleared`, '', c.id, 'chq')).join('') + (x.void ? it('unvoid', 'Restore') : it('void', 'Void', 'bad'));
+  if (openPop(btn, `menu:${k}:${x.id}`, 'menu', `<p>${esc([k === 'chq' ? 'Cheque ' + x.no : x.no, x.party].filter(Boolean).join(' · '))}</p>` + items)) $('button', pop).focus();
 }
 const RANGES = {week: ['This week', t => [mon(t), addD(mon(t), 6)]], month: ['This month', t => { const s = t.slice(0, 8) + '01'; return [s, addD(addM(s, 1), -1)]; }], next: ['Next month', t => { const s = addM(t.slice(0, 8) + '01', 1); return [s, addD(addM(s, 1), -1)]; }], last: ['Last month', t => { const s = addM(t.slice(0, 8) + '01', -1); return [s, addD(addM(s, 1), -1)]; }]};
 function openFlt(btn) {
@@ -1071,7 +1154,7 @@ function openFlt(btn) {
   let body = '';
   if (C.kind === 'date') body = `<label>From<input type="date" data-fi="from" value="${esc(F.from || '')}"></label><label>To<input type="date" data-fi="to" value="${esc(F.to || '')}"></label><div class="pq">${['week', 'month', c === 'due' ? 'next' : 'last'].map(n => `<button type="button" class="btn sm" data-frange="${n}">${RANGES[n][0]}</button>`).join('')}</div>`;
   else if (C.kind === 'num') body = `<label>From (LKR)<input type="number" inputmode="decimal" step="any" min="0" data-fi="min" value="${esc(F.min || '')}" placeholder="Lowest amount"></label><label>To (LKR)<input type="number" inputmode="decimal" step="any" min="0" data-fi="max" value="${esc(F.max || '')}" placeholder="Highest amount"></label>`;
-  else if (C.kind === 'text') body = `<label>Contains<input type="search" data-fi="q" value="${esc(F.q || '')}" placeholder="${c === 'no' ? 'Any part of the number' : 'Any word in the note'}" autocomplete="off"></label><label>Show<select data-fi="has"><option value="">All</option><option value="yes"${F.has === 'yes' ? ' selected' : ''}>${c === 'no' ? 'With a number' : 'With a note'}</option><option value="no"${F.has === 'no' ? ' selected' : ''}>${c === 'no' ? 'Without a number' : 'Without a note'}</option></select></label>`;
+  else if (C.kind === 'text') body = `<label>Contains<input type="search" data-fi="q" value="${esc(F.q || '')}" placeholder="${c === 'no' ? 'Any part of the number' : c === 'bill' ? 'Any part of the bill' : 'Any word in the note'}" autocomplete="off"></label>${c === 'bill' ? '' : `<label>Show<select data-fi="has"><option value="">All</option><option value="yes"${F.has === 'yes' ? ' selected' : ''}>${c === 'no' ? 'With a number' : 'With a note'}</option><option value="no"${F.has === 'no' ? ' selected' : ''}>${c === 'no' ? 'Without a number' : 'Without a note'}</option></select></label>`}`;
   else {
     const m = new Map(); for (const x of ledRows(k, c)) { const v = C.v(x), e = m.get(v); if (e) e.n++; else m.set(v, {v, l: C.lab(x), n: 1}); }
     for (const v of F.sel || []) if (!m.has(v)) { const x = M[k].find(r => C.v(r) === v); m.set(v, {v, l: x ? C.lab(x) : STATUS[v] || v, n: 0}); }
@@ -1166,7 +1249,7 @@ function chRows() {
   const P = U.chP, C = CH[P], start = d => P === 'week' ? mon(d) : d.slice(0, P === 'month' ? 7 : 4) + (P === 'month' ? '-01' : '-01-01');
   const step = (s, n) => P === 'week' ? addD(s, 7 * n) : addM(s, P === 'month' ? n : 12 * n), s0 = start(M.t);
   const done = [...M.rec, ...M.pay].flatMap(x => x.pays.map(p => p.date)).concat(M.debtPaid.map(r => r.d)).filter(isDate), first = done.reduce((a, d) => d < a ? d : a, M.t);
-  const todo = [...M.rec, ...M.pay].filter(x => x.bal > 0).map(x => x.cash).concat(M.debt.map(x => x.date), done), last = todo.reduce((a, d) => d > a ? d : a, M.t);
+  const todo = [...M.rec, ...M.pay].flatMap(x => x.parts.map(p => p.d)).concat(M.debt.map(x => x.date), done), last = todo.reduce((a, d) => d > a ? d : a, M.t);
   const lo = [start(first), step(s0, -C.back)].sort()[1], hi = [[start(last), step(s0, C.ahead)].sort()[1], step(s0, C.most)].sort()[0], L = [];
   for (let s = lo; s <= hi; s = step(s, 1)) {
     const e = addD(step(s, 1), -1), y = s.slice(0, 4), m = pd(s).toLocaleDateString('en-GB', {month: 'short'});
@@ -1183,7 +1266,7 @@ function rChart(go) {
     ['Difference (in − out)', '--brandT', T('n'), more ? `More goes out than comes in: ${more} of ${n} ${C.many}` : `Money in covers money out in every ${C.one}`]]
     .map((x, k) => `<div class="chst" style="--c:var(${x[1]})"><span>${x[0]}</span><b class="${k === 2 && x[2] < 0 ? 'bad' : ''}">${money(x[2])}</b><small>${x[3]}</small></div>`).join('');
   const oo = M.overOut + M.overDebt;
-  byId('chNote').innerHTML = M.overIn || oo ? `<span><b class="bad">Overdue, not in the chart:</b> ${[M.overIn ? 'LKR ' + money(M.overIn) + ' to receive' : '', oo ? 'LKR ' + money(oo) + ' to pay' : ''].filter(Boolean).join(' and ')}. The expected dates have passed.</span>${M.overIn ? '<button type="button" class="btn sm" data-act="go:receivables:Overdue">Overdue invoices</button>' : ''}${M.overOut ? '<button type="button" class="btn sm" data-act="go:payables:Overdue">Overdue bills</button>' : ''}` : '';
+  byId('chNote').innerHTML = M.overIn || oo ? `<span><b class="bad">Overdue, not in the chart:</b> ${[M.overIn ? 'LKR ' + money(M.overIn) + ' to receive' : '', oo ? 'LKR ' + money(oo) + ' to pay' : ''].filter(Boolean).join(' and ')}. The expected dates have passed.</span>${M.overIn ? '<button type="button" class="btn sm" data-act="go:receivables:Overdue">Overdue invoices</button>' : ''}${M.overBill > 0 ? '<button type="button" class="btn sm" data-act="go:payables:Overdue">Overdue bills</button>' : ''}${M.overChq ? '<button type="button" class="btn sm" data-act="go:cheques:now">Cheques not cleared</button>' : ''}` : '';
   byId('chNote').hidden = !(M.overIn || oo);
   byId('chTab').innerHTML = `<thead><tr><th>${C.one[0].toUpperCase() + C.one.slice(1)}</th><th class="r">Received</th><th class="r">Expected in</th><th class="r">Money in</th><th class="r">Paid</th><th class="r">Expected out</th><th class="r">Money out</th><th class="r">Difference</th><th class="r">Projected balance</th></tr></thead><tbody>` +
     chR.map(r => `<tr class="${r.now ? 'hl' : ''}"><td>${esc(r.full)}${r.now ? ' · now' : ''}</td><td class="r">${dash(r.inA)}</td><td class="r">${dash(r.inE)}</td><td class="r b">${dash(r.i)}</td><td class="r">${dash(r.outA)}</td><td class="r">${dash(r.outE)}</td><td class="r b">${dash(r.o)}</td><td class="r ${r.n < 0 ? 'bad' : ''}">${dash(r.n)}</td><td class="r">${r.fut ? money(r.bal) : ''}</td></tr>`).join('') +
@@ -1394,7 +1477,7 @@ function allowed(key) {
   const [k, mode] = String(key).split(':');
   if (k === 'menu' || k === 'lock' || k === 'me') return true;
   if (adminKey(k)) return isAdmin();
-  const c = k === 'pick' ? mode : k === 'loan' ? 'loans' : k;
+  const c = k === 'pick' ? permOf(mode) : k === 'loan' ? 'loans' : permOf(k);
   return SECTIONS.some(([s]) => s === c) ? can(c) : false;
 }
 function openMenu() {
@@ -1405,15 +1488,15 @@ function openMenu() {
 function openPick(k) {
   if (!M) return;
   const R = k === 'rec', H = U.recvHint && U.recvHint.k === k ? U.recvHint : null, by = (a, b) => a.cash.localeCompare(b.cash), same = x => !!H && near(x.bal, H.amount);
-  const L = (R ? M.rec : M.pay).filter(x => x.bal > 0 && (!H || !isDate(H.d) || x.date <= H.d)).sort(H ? (a, b) => (same(b) - same(a)) || by(a, b) : by);
+  const Q = k === 'chq', L = (R ? M.rec : payItems().filter(x => !Q || !x.chq)).filter(x => x.bal > 0 && (!H || !isDate(H.d) || x.date <= H.d)).sort(H ? (a, b) => (same(b) - same(a)) || by(a, b) : by);
   U.dlg = {key: 'pick:' + k};
-  dlg.innerHTML = `<div class="dw">${dhead(R ? 'Which invoice was paid?' : 'Which bill did you pay?')}<div class="fbody">
+  dlg.innerHTML = `<div class="dw">${dhead(R ? 'Which invoice was paid?' : Q ? 'Which bill is the cheque for?' : 'Which bill or cheque was paid?')}<div class="fbody">
     ${H ? `<p class="mvh">LKR ${money(H.amount)} came into <b>${esc(H.name)}</b> by the balance check on ${esc(stampTxt(H.chk))}. Which invoice did it pay? The receipt is saved as already in that balance, so the money is counted once.</p>` : ''}
     <label for="f-pq">Search<input id="f-pq" type="search" placeholder="${R ? 'Customer or invoice no.' : 'Supplier or bill no.'}" autocomplete="off"></label>
     <ul class="pick" id="pickList"></ul>
-    <p class="note">Not on the list? <button type="button" class="lnk" data-open="${k}:new">Add a new ${R ? 'invoice' : 'bill'}</button></p></div></div>`;
+    <p class="note">Not on the list? <button type="button" class="lnk" data-open="${permOf(k)}:${Q ? 'newq' : 'new'}">Add a new ${R ? 'invoice' : 'bill'}</button>${Q ? ' and enter the cheque there.' : ''}</p></div></div>`;
   const draw = () => { const q = byId('f-pq').value.trim().toLowerCase(), a = L.filter(x => !q || (x.party + ' ' + x.no).toLowerCase().includes(q));
-    byId('pickList').innerHTML = a.length ? a.map(x => `<li><button type="button" class="it" data-open="${k}:recv:${esc(x.id)}"><span class="w"><b>${esc(x.party)}</b><small>${esc([x.no, STATUS[x.status]].filter(Boolean).join(' · '))}</small></span><span class="r"><b>${money(x.bal)}</b><small class="${same(x) ? 'okT' : x.status === 'Overdue' ? 'bad' : ''}">${same(x) ? 'Same amount' : esc(fds(x.cash)) + ' · ' + daysTxt(dd(x.cash, M.t))}</small></span></button></li>`).join('') : `<li class="empty">${L.length ? 'Nothing matches.' : R ? 'No invoices waiting for payment.' : 'No bills waiting for payment.'}</li>`; };
+    byId('pickList').innerHTML = a.length ? a.map(x => `<li><button type="button" class="it" data-open="${esc(R ? 'rec:recv:' + x.id : Q ? 'chq:for:' + x.id : x.open)}"><span class="w"><b>${esc(x.party)}</b><small>${esc([x.no, x.chq ? 'for ' + x.chq.bills : STATUS[x.status], ...(Q ? [x.nat, fd(x.date)] : [])].filter(Boolean).join(' · '))}</small></span><span class="r"><b>${money(x.bal)}</b><small class="${same(x) ? 'okT' : x.status === 'Overdue' ? 'bad' : ''}">${same(x) ? 'Same amount' : esc(fds(x.cash)) + ' · ' + (x.chq ? chqDays(x.cash) : daysTxt(dd(x.cash, M.t)))}</small></span></button></li>`).join('') : `<li class="empty">${L.length ? 'Nothing matches.' : R ? 'No invoices waiting for payment.' : 'No bills waiting for payment.'}</li>`; };
   byId('f-pq').addEventListener('input', draw); draw();
   showDlg(); byId('f-pq').focus();
 }
@@ -1492,7 +1575,7 @@ function moveBox(spec) {
     const a = bankInfo(raw); if (!a.has || v === '' || !Number.isFinite(Number(v)) || (a.cur !== 'LKR' && !a.rate)) return null;
     const move = r2(lkrOf(a, Number(v) - a.bal)); if (Math.abs(move) < 0.5) return null;
     const k = move > 0 ? 'rec' : 'pay', amt = Math.abs(move), d = spec.date();
-    const L = M[k].filter(x => x.bal > 0 && (!isDate(d) || x.date <= d))
+    const L = (k === 'rec' ? M.rec : payItems()).filter(x => x.bal > 0 && (!isDate(d) || !x.date || x.date <= d))
       .sort((x, y) => (near(y.bal, amt) - near(x.bal, amt)) || x.cash.localeCompare(y.cash));
     return {raw, a, move, k, amt, L, can: can(k)};
   }).filter(Boolean);
@@ -1507,9 +1590,9 @@ function moveBox(spec) {
       const head = `<h3>${esc(accName(p.raw))} ${R ? 'went up' : 'went down'} by LKR ${money(p.amt)}</h3>`;
       if (!p.can) return `<div class="mv">${head}<p class="note">${R ? 'If a customer paid, someone who can edit To receive should mark the invoice received.' : 'If you paid a supplier, someone who can edit To pay should mark the bill paid.'}</p></div>`;
       if (!p.L.length) return `<div class="mv">${head}<p class="note">No open ${R ? 'invoices' : 'bills'} to match.</p></div>`;
-      return `<div class="mv" data-mvacct="${esc(p.raw.id)}">${head}<p class="note">${R ? 'Did a customer pay? Tick the invoices this money is for. They are marked received as already in this balance, so the money is not counted twice.' : 'Did you pay a supplier? Tick the bills this money paid. They are marked paid as already taken out of this balance.'}</p>
+      return `<div class="mv" data-mvacct="${esc(p.raw.id)}">${head}<p class="note">${R ? 'Did a customer pay? Tick the invoices this money is for. They are marked received as already in this balance, so the money is not counted twice.' : 'Did you pay a supplier? Tick the bills and cheques this money paid. They are marked paid as already taken out of this balance.'}</p>
         <ul class="mvl">${show.map(x => { const key = tkey(p.raw.id, p.k, x.id), on = ticks.has(key);
-          return `<li><label class="mvi"><input type="checkbox" data-mv="${esc(key)}"${on ? ' checked' : ''}><span class="w"><b>${esc(x.party)}</b><small>${esc([x.no, 'due ' + fds(x.cash)].filter(Boolean).join(' · '))}</small></span><span class="r"><b>${money(x.bal)}</b>${near(x.bal, p.amt) ? '<small class="okT">Same amount</small>' : ''}</span></label>${on ? `<input class="mva" type="number" inputmode="decimal" step="any" min="0" data-mva="${esc(key)}" value="${esc(ticks.get(key))}" aria-label="Amount ${R ? 'received from' : 'paid to'} ${esc(x.party)}">` : ''}</li>`; }).join('')}</ul>
+          return `<li><label class="mvi"><input type="checkbox" data-mv="${esc(key)}"${on ? ' checked' : ''}><span class="w"><b>${esc(x.party)}</b><small>${esc([x.no, (x.chq ? 'dated ' : 'due ') + fds(x.cash)].filter(Boolean).join(' · '))}</small></span><span class="r"><b>${money(x.bal)}</b>${near(x.bal, p.amt) ? '<small class="okT">Same amount</small>' : ''}</span></label>${on && !x.chq ? `<input class="mva" type="number" inputmode="decimal" step="any" min="0" data-mva="${esc(key)}" value="${esc(ticks.get(key))}" aria-label="Amount ${R ? 'received from' : 'paid to'} ${esc(x.party)}">` : ''}</li>`; }).join('')}</ul>
         ${p.L.length > 5 && !all ? `<button type="button" class="lnk" data-mvall="${esc(p.raw.id)}">Show all ${p.L.length} ${R ? 'open invoices' : 'open bills'}</button>` : ''}
         <p class="mvsum" data-mvsum="${esc(p.raw.id + '|' + p.k)}">${sumLine(p)}</p></div>`; }).join('');
   };
@@ -1524,7 +1607,7 @@ function moveBox(spec) {
     const key = t.dataset.mv, [acct, k, id] = key.split('|');
     if (t.checked) { const p = parts().find(p => p.raw.id === acct && p.k === k), x = p?.L.find(x => x.id === id); if (!x) return;
       const used = sum([...ticks].filter(([q]) => q.startsWith(acct + '|' + k + '|')), ([, v]) => num(v)), left = r2(p.amt - used);
-      ticks.set(key, String(r2(left > 0 ? Math.min(x.bal, left) : x.bal))); }
+      ticks.set(key, String(r2(left > 0 && !x.chq ? Math.min(x.bal, left) : x.bal))); }   // a cheque is always paid in full
     else ticks.delete(key);
     draw(); $(`[data-mva="${key}"]`)?.focus();
   });
@@ -1532,17 +1615,21 @@ function moveBox(spec) {
   draw();
   return {
     check: () => { const L = live(), seen = new Set();
-      for (const [key, v] of L) { const [, k, id] = key.split('|'), x = M[k].find(x => x.id === id); if (!x) continue;
+      for (const [key, v] of L) { const [, k, id] = key.split('|'), x = (k === 'rec' ? M.rec : payItems()).find(x => x.id === id); if (!x) continue;
         if (seen.has(k + id)) return `${x.no || x.party} is ticked under two accounts.`; seen.add(k + id);
         if (!(num(v) > 0)) return `Enter the amount for ${x.no || x.party}, or untick it.`;
         if (num(v) > x.bal + 0.005) return `The amount for ${x.no || x.party} is more than its balance of LKR ${money(x.bal)}.`; }
       return ''; },
     take: live,
-    save: async (T, d, t) => { const n = {rec: 0, pay: 0};
-      for (const [key, v] of T) { const [acct, k, id] = key.split('|'), raw = find(k, id); if (!raw) continue;
-        const r = strip(raw); r.payments = [...(Array.isArray(raw.payments) ? raw.payments : []), {date: d, amount: r2(num(v)), method: '', note: 'Seen in the bank balance', acct, chk: stampOf(d, t)}];
-        await put(k, id, r); n[k]++; }
-      return [n.rec ? plural(n.rec, 'invoice') + ' marked received' : '', n.pay ? plural(n.pay, 'bill') + ' marked paid' : ''].filter(Boolean).join(', '); }
+    save: async (T, d, t) => { const n = {rec: 0, pay: 0, chq: 0}, D = new Map();
+      /* each bill is written once, with everything ticked for it: a bill can be on a cheque and be paid in part as well */
+      const doc = (k, id) => { const q = k + '|' + id; if (!D.has(q)) D.set(q, [k, id, strip(find(k, id))]); return D.get(q)[2]; }, chk = stampOf(d, t);
+      for (const [key, v] of T) { const [acct, k, id] = key.split('|');
+        if (id.startsWith('chq~')) { const g = chqOf(id.slice(4)); if (!g || !(g.wait > 0)) continue; for (const l of g.L) if (l.c.a > 0) clearOne(doc('pay', l.x.id), l, g, d, {acct, chk}); n.chq++; continue; }
+        if (!find(k, id)) continue; const r = doc(k, id);
+        r.payments = [...(Array.isArray(r.payments) ? r.payments : []), {date: d, amount: r2(num(v)), method: '', note: 'Seen in the bank balance', acct, chk}]; n[k]++; }
+      if (D.size) writeOps([...D.values()]);
+      return [n.rec ? plural(n.rec, 'invoice') + ' marked received' : '', n.pay ? plural(n.pay, 'bill') + ' marked paid' : '', n.chq ? plural(n.chq, 'cheque') + ' marked cleared' : ''].filter(Boolean).join(', '); }
   };
 }
 const bankHist = h => h.length ? `<div class="sub"><h3>Earlier balances</h3><table><tbody>${h.map(x => `<tr><td>${esc(fdw(x.d))}${x.t ? ', ' + esc(t12(x.t)) : ''}${x.pid ? `<small>${esc(x.note || 'Changed by a receipt or payment')}</small>` : x.ok ? '<small>Marked: the change was not an invoice payment</small>' : ''}</td><td class="r">${money(num(x.bal))}</td></tr>`).join('')}</tbody></table></div>` : '';
@@ -1809,6 +1896,11 @@ function fVoid(k, id, key) {
   const R = k === 'rec', {one, One} = LED[k];
   const x = find(k, id); if (!x || x.void) return toast(x ? `This ${one} is already void.` : 'That record no longer exists.', true);
   const i = invInfo(x, today()), who = `<p><b>${esc(i.party)}</b>${esc(['', i.no, fd(i.date)].filter((s, n) => !n || s).join(' · '))}</p>`;
+  if (!R && M.pay.find(z => z.id === id)?.chqs.some(c => c.state === 'Waiting')) {
+    U.dlg = {key}; const c = M.pay.find(z => z.id === id).chqs.find(c => c.state === 'Waiting');
+    dlg.innerHTML = `<div class="dw">${dhead('Void this bill?')}<div class="fbody">${who}<p>Cheque ${esc(c.no)} for this bill is still waiting at the bank, so the bill can't be voided yet. Cancel the cheque first. Then void the bill.</p></div><footer><span class="sp"></span><button type="button" class="btn" data-close>Close</button><button type="button" class="btn primary" data-open="chq:can:${esc(c.id)}">Cancel the cheque</button></footer></div>`;
+    return showDlg();
+  }
   if (i.paid > 0) {
     U.dlg = {key};
     dlg.innerHTML = `<div class="dw">${dhead(`Void this ${one}?`)}<div class="fbody">${who}<p>LKR ${money(i.paid)} was already ${R ? 'received' : 'paid'} on this ${one}, so it can't be voided yet. Open Edit, remove the ${R ? 'money received' : 'payment made'} at the bottom and save. Then void it.</p></div><footer><span class="sp"></span><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary" data-open="${k}:edit:${esc(id)}">Open Edit</button></footer></div>`;
@@ -1826,19 +1918,34 @@ async function unVoid(k, id) {
   const d = strip(x); delete d.void;
   try { await put(k, id, d); toast(LED[k].One + ' restored.'); } catch (e) { toast(errMsg(e), true); }
 }
-function fInv(k, id, key) {
+function fInv(k, id, key, withChq) {
   const R = k === 'rec', x = id ? find(k, id) : null; if (id && !x) return toast('That record no longer exists.', true);
   let pays = x && Array.isArray(x.payments) ? x.payments.map(p => ({...p})) : [], msg = '';
   if (pendingDlg?.pays && pendingDlg.key === key) pays = pendingDlg.pays;
   const acctTxt = p => { if (!p.acct) return ''; const b = find('bank', p.acct); return (R ? 'into ' : 'from ') + (b ? accName(b) : 'a deleted account') + (p.pid ? (R ? ', added to its balance' : ', taken off its balance') : ''); };
   const drawPays = () => { const el = byId('fextra'); if (!el) return;
     el.innerHTML = pays.length ? `<div class="sub"><h3>${R ? 'Money received' : 'Payments made'}</h3><table><tbody>${pays.map((p, i) => `<tr><td>${esc(fd(p.date))}<small>${esc([p.method, p.note, acctTxt(p)].filter(Boolean).join(' · '))}</small></td><td class="r">${money(num(p.amount))}</td><td class="r"><button type="button" class="btn danger sm" data-rmpay="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '';
+    const Q = !R && x ? (Array.isArray(x.cheques) ? x.cheques : []).map(c => ({...c, state: chqState(c, pays)})) : [];
+    if (Q.length) el.innerHTML += `<div class="sub"><h3>Cheques for this bill</h3><table><tbody>${Q.map(c => `<tr><td>${esc(c.no)}<small>Cheque date ${esc(fd(c.date))}</small></td><td class="r">${money(num(c.amount))}</td><td class="r"><span class="chip ${c.state}">${STATUS[c.state]}</span></td></tr>`).join('')}</tbody></table><p class="note">To change a cheque, use the Cheques page.${Q.some(c => c.state === 'Cleared') ? ' If you remove the payment of a cleared cheque, the cheque goes back to waiting.' : ''}</p></div>`;
     $$('[data-rmpay]').forEach(b => b.onclick = () => { pays.splice(Number(b.dataset.rmpay), 1); drawPays(); }); };
 
   /* duplicates: checked while typing and again on save. An edit is checked only if it changes what identifies the record */
   const ident = () => ({date: val('date'), party: val('party'), no: val('no'), amount: val('amount')});
   const dup = () => { const d = ident(); if (x && d.date === x.date && nkey(d.party) === nkey(x.party) && noKey(d.no) === noKey(x.no) && r2(num(d.amount)) === r2(num(x.amount))) return null; return findDup(k, d, id); };
   const drawDup = () => { const el = byId('dupHint'), q = dup(); el.textContent = q ? dupText(k, q) : ''; el.className = q ? (q.block ? 'bad' : 'warnT') : ''; fel('no').setAttribute('aria-invalid', q?.block ? 'true' : 'false'); };
+
+  /* a new bill can be saved together with the cheque given for it */
+  const chqOn = () => !!byId('chqOn')?.checked;
+  const chqBox = () => { byId('fextra').insertAdjacentHTML('afterend', `<div class="sub"><label class="tog"><input type="checkbox" id="chqOn"${withChq ? ' checked' : ''}> I gave a cheque for this bill</label>
+      <div class="fgrid" id="chqNewBox" style="margin-top:8px">${[{id: 'cNo', label: 'Cheque number', req: 1}, {id: 'cDate', label: 'Cheque date', type: 'date', req: 1, hint: 'The date written on the cheque'}, {id: 'cIss', label: 'Issued on', type: 'date'}, {id: 'cAcct', label: 'Bank account', type: 'select', opts: []}].map(field).join('')}</div></div>`);
+    const show = () => { byId('chqNewBox').hidden = !chqOn(); }; let iss = '';
+    const follow = () => { if (val('cIss') === iss) { iss = val('date'); fel('cIss').value = iss; } };
+    fel('cAcct').innerHTML = accOpts('Not chosen'); fel('cAcct').value = lastAcc('pay'); follow(); fel('date').addEventListener('input', follow);
+    fel('cNo').closest('label').insertAdjacentHTML('beforeend', '<small id="chqDup" class="bad" role="status"></small>');
+    const dup = () => { const q = chqDup(val('cNo'), val('cAcct')); byId('chqDup').textContent = q ? chqDupTxt(q) : ''; }; fel('cNo').addEventListener('input', dup); fel('cAcct').addEventListener('change', dup);
+    byId('chqOn').addEventListener('change', () => { show(); if (chqOn()) fel('cNo').focus(); }); show(); };
+  const chqBad = () => { if (!chqOn()) return ''; if (!val('cNo')) return 'Enter the cheque number, or untick “I gave a cheque for this bill”.'; if (!isDate(val('cDate'))) return 'Enter the date written on the cheque.';
+    if (val('cIss') && val('cIss') > val('cDate')) return 'The cheque date is before the day it was issued. Check the two dates.'; const q = chqDup(val('cNo'), val('cAcct')); return q ? chqDupTxt(q) : !(num(val('amount')) > 0) ? 'Enter the amount of the bill.' : ''; };
 
   /* sales invoices: category and automatic due date */
   let catBy = !!x?.cat, dueAuto = !x;
@@ -1877,7 +1984,7 @@ function fInv(k, id, key) {
       {id: 'no', label: R ? 'Invoice no.' : 'Bill no.'}, {id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1},
       {id: 'due', label: 'Due date', type: 'date', req: 1}, {id: 'expected', label: R ? 'Expected payment date' : 'Planned payment date', type: 'date', hint: R ? 'Filled in from the due date. Change it to the cheque date or the date promised.' : 'Optional: the date you plan to pay'},
       {id: 'notes', label: 'Notes', type: 'textarea', wide: 1}],
-    onExtra: () => { drawPays();
+    onExtra: () => { drawPays(); if (!R && !x) chqBox();
       fel('no').closest('label').insertAdjacentHTML('beforeend', '<small id="dupHint" role="status"></small>');
       for (const i of ['date', 'party', 'no', 'amount']) fel(i).addEventListener('input', drawDup);
       fel('party').addEventListener('change', () => { const c = canon(); if (c !== val('party')) { fel('party').value = c; drawDup(); } });
@@ -1894,29 +2001,33 @@ function fInv(k, id, key) {
       drawDue(); },
     check: () => { if (!S.got.has(k)) return 'Your records are still loading. Try again in a moment.';
       if (R && val('cat') === '__new' && !ckey(val('catNew'))) return 'Type the new category, or choose one from the list.';
-      const q = dup(); return q?.block ? dupText(k, q) : ''; },
-    onSave: async () => { const nt = R ? null : natSave(canon(), val('nature'));
-      await putWith(k, id, {date: val('date'), party: canon(), ...(R ? {cat: catVal()} : nt.own ? {nature: nt.own} : {}), no: val('no'), amount: nv('amount'), due: val('due'), expected: val('expected'), notes: val('notes'), payments: pays, ...(x?.void ? {void: x.void} : {})}, nt?.ops);
+      const q = dup(); if (q?.block) return dupText(k, q);
+      const onQ = !R && x ? sum((find(k, id) || x).cheques || [], c => chqState(c, pays) === 'Waiting' ? num(c.amount) : 0) : 0, room = r2(num(val('amount')) - sum(pays, p => num(p.amount)));
+      if (onQ > room + 0.005) return `This bill has cheques waiting for LKR ${money(onQ)}, more than the LKR ${money(Math.max(0, room))} that would be left to pay. Change or cancel the cheque first, on the Cheques page.`;
+      return chqBad(); },
+    onSave: async () => { const nt = R ? null : natSave(canon(), val('nature')), CQ = R ? [] : x ? (find(k, id) || x).cheques || [] : chqOn() ? [{id: newId(), no: val('cNo'), date: val('cDate'), issued: val('cIss'), acct: val('cAcct'), note: '', amount: nv('amount')}] : [];
+      if (!x && CQ[0]?.acct) try { localStorage.setItem('cyrox-cf-acct-pay', CQ[0].acct); } catch {}
+      await putWith(k, id, {date: val('date'), party: canon(), ...(R ? {cat: catVal()} : nt.own ? {nature: nt.own} : {}), no: val('no'), amount: nv('amount'), due: val('due'), expected: val('expected'), notes: val('notes'), payments: pays, ...(CQ.length ? {cheques: CQ} : {}), ...(x?.void ? {void: x.void} : {})}, nt?.ops);
       const gone = (x && Array.isArray(x.payments) ? x.payments : []).filter(p => p.pid && p.acct && !pays.some(q => q.pid === p.pid));
       if (gone.length) msg = await undoAdds(gone); },
     get done() { return (x ? 'Saved.' : (R ? 'Invoice added.' : 'Bill added.')) + (msg ? ' ' + msg : ''); },
     onDelete: x ? () => del(k, x, R ? 'Invoice' : 'Bill') : null});
   U.dlg.getPays = () => pays;
 }
-function fRecv(k, id, key) {
-  const R = k === 'rec', x = id ? find(k, id) : null; if (!x) return toast('That record no longer exists.', true);
-  if (x.void) return toast(`This ${LED[k].one} is void. Restore it before recording ${R ? 'money received' : 'a payment'}.`, true);
-  const info = invInfo(x, today()), H = U.recvHint && U.recvHint.k === k ? U.recvHint : null;
-  const accs = S.bank.slice().sort((a, b) => accName(a).localeCompare(accName(b)));
-  let last = ''; try { last = localStorage.getItem('cyrox-cf-acct-' + k) || ''; } catch {}
-  const acct0 = H?.acct || (accs.some(a => a.id === last) ? last : accs[0]?.id || '');
-  let choice = H ? 'included' : '', auto = false, msg = '';
+/* the accounts to choose from, and the one used last for this kind of payment */
+const accList = () => S.bank.slice().sort((a, b) => accName(a).localeCompare(accName(b)));
+const accOpts = none => accList().map(a => `<option value="${esc(a.id)}">${esc(accName(a))} (${esc(a.currency || 'LKR')})</option>`).join('') + `<option value="">${none}</option>`;
+function lastAcc(k) { let last = ''; try { last = localStorage.getItem('cyrox-cf-acct-' + k) || ''; } catch {} const L = accList(); return L.some(a => a.id === last) ? last : L[0]?.id || ''; }
+/* the bank account part of a receipt, a payment or a cleared cheque: the amount is counted once in the balance */
+function bankBox(k, {H, amount, acct}) {
+  const R = k === 'rec', acct0 = H?.acct || (acct && find('bank', acct) ? acct : lastAcc(k));
+  let choice = H ? 'included' : '', auto = false;
   const curAcc = () => { const r = find('bank', byId('f-acct')?.value || ''); return r ? bankInfo(r) : null; };
   const drawBank = () => {
     const el = byId('fbank'); if (!el) return;
     const a = curAcc();
     if (!a || !a.has) { choice = ''; el.innerHTML = `<p class="bkn mut">${a ? 'This account has no balance yet, so' : 'No account is linked, so'} no bank balance is changed.</p>`; return; }
-    const amt = num(val('amount')), d = val('date'), inAcc = a.cur === 'LKR' ? amt : a.rate ? amt / a.rate : null;
+    const amt = num(amount()), d = val('date'), inAcc = a.cur === 'LKR' ? amt : a.rate ? amt / a.rate : null;
     const okAdd = can('bank') && inAcc != null, nb = inAcc == null ? null : r2(a.bal + (R ? inAcc : -inAcc));
     const sg = R ? 1 : -1, from = addD(today(), -MOVE_DAYS);
     const seen = amt > 0 ? checksOf(a).find(c => !c.ok && c.d >= from && sg * c.move - taggedTo(k, a.id, c.stamp) >= amt * 0.98) : null;
@@ -1932,43 +2043,195 @@ function fRecv(k, id, key) {
         <label class="rad${okAdd ? '' : ' off'}"><input type="radio" name="inbank" value="added"${choice === 'added' ? ' checked' : ''}${okAdd ? '' : ' disabled'}><span><b>${R ? 'Add it to the balance' : 'Take it off the balance'}${nb != null && okAdd ? `: ${money(a.bal)} → ${money(nb)}` : ''}</b><small>${!can('bank') ? 'Only a user who can edit Bank and cash can change a balance.' : inAcc == null ? 'Enter the exchange rate on this account first.' : (a.cur !== 'LKR' ? `LKR ${money(amt)} is ${esc(a.cur)} ${money(inAcc)} at ${esc(a.rate)}. ` : '') + `Choose this if the money ${R ? 'came in' : 'went out'} after you last entered the balance.`}</small></span></label>
       </div>${note}`;
   };
-  openForm({key, title: R ? 'Record money received' : 'Record payment made', saveLabel: R ? 'Save receipt' : 'Save payment', focus: 'amount',
-    top: `<p><b>${esc(info.party)}</b>${info.no ? ' · ' + esc(info.no) : ''}</p><div class="sumbox"><div><span>${R ? 'Invoice' : 'Bill'} amount</span><b>${money(info.amt)}</b></div><div><span>${R ? 'Received' : 'Paid'} so far</span><b>${money(info.paid)}</b></div><div><span>Balance</span><b>${money(info.bal)}</b></div></div>`,
-    values: {date: H && isDate(H.d) ? H.d : today(), amount: H ? r2(Math.min(info.bal, H.amount)) : info.bal, method: 'Bank transfer', nature: R ? '' : natOf(x)},
-    fields: [{id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1, hint: 'The full balance is filled in. Change it for a part payment.'}, {id: 'date', label: R ? 'Date received' : 'Date paid', type: 'date', req: 1},
-      {id: 'method', label: 'Paid by', type: 'select', opts: METHODS}, {id: 'note', label: 'Reference', ph: 'Cheque no. or bank reference'}, ...(R ? [] : [{id: 'nature', label: 'Nature of Supply', list: 'dl-nat', ph: 'For example: packaging, transport', wide: 1}])],
-    extra: `<div class="sub"><h3>Bank account</h3><label for="f-acct"><span>${R ? 'Paid into' : 'Paid from'}</span><select id="f-acct">${accs.map(a => `<option value="${esc(a.id)}">${esc(accName(a))} (${esc(a.currency || 'LKR')})</option>`).join('')}<option value="">${R ? 'Not into a bank account' : 'Not from a bank account'}</option></select></label><div id="fbank"></div></div>`,
-    onExtra: () => {
-      if (!R) natBox(() => x.party);
+  return {draw: drawBank, acc: () => find('bank', byId('f-acct').value),
+    html: `<div class="sub"><h3>Bank account</h3><label for="f-acct"><span>${R ? 'Paid into' : 'Paid from'}</span><select id="f-acct">${accOpts(R ? 'Not into a bank account' : 'Not from a bank account')}</select></label><div id="fbank"></div></div>`,
+    wire: () => {
       byId('f-acct').value = acct0;
       byId('f-acct').addEventListener('change', () => { choice = ''; auto = false; drawBank(); });
-      fel('amount').addEventListener('input', drawBank); fel('date').addEventListener('input', drawBank);
+      fel('date').addEventListener('input', drawBank);
       byId('fbank').addEventListener('change', e => { if (e.target.name === 'inbank') { choice = e.target.value; auto = false; drawBank(); } });
       drawBank(); },
+    check: () => { const a = curAcc(); return a && a.has && !choice ? (R ? 'Choose whether this money is already in the bank balance, or should be added to it.' : 'Choose whether this payment is already out of the bank balance, or should be taken off it.') : ''; },
+    /* L = the payments being saved, [{amt, what}]. Gives what each of them keeps about the account (ex), and the account
+       with its new balance (op) when the user asked to change it */
+    take: L => { const raw = find('bank', byId('f-acct').value), a = raw ? bankInfo(raw) : null, ex = L.map(() => ({})); let op = null, msg = '';
+      if (a) { ex.forEach(o => { o.acct = a.id; }); try { localStorage.setItem('cyrox-cf-acct-' + k, a.id); } catch {} }
+      if (a && a.has && choice === 'included') { const c = H && H.acct === a.id ? H.chk : pickCheck(k, raw, sum(L, l => l.amt)); ex.forEach(o => { o.chk = c; }); }
+      if (a && a.has && choice === 'added') {
+        const b = strip(raw), h = Array.isArray(raw.history) ? raw.history.slice() : []; let nb = a.bal;
+        L.forEach((l, i) => { const ch = r2((R ? 1 : -1) * (a.cur === 'LKR' ? l.amt : l.amt / a.rate)); nb = r2(nb + ch); ex[i].pid = newId(); ex[i].added = ch; h.unshift({d: today(), t: nowHM(), bal: nb, pid: ex[i].pid, note: (R ? 'Received: ' : 'Paid: ') + l.what}); });
+        b.balance = nb; b.history = h.slice(0, 30); op = ['bank', raw.id, b]; msg = `${accName(raw)} is now ${a.cur} ${money(nb)}.`;
+      }
+      return {ex, op, msg}; }};
+}
+function fRecv(k, id, key) {
+  const R = k === 'rec', x = id ? find(k, id) : null; if (!x) return toast('That record no longer exists.', true);
+  if (x.void) return toast(`This ${LED[k].one} is void. Restore it before recording ${R ? 'money received' : 'a payment'}.`, true);
+  const info = R ? invInfo(x, today()) : payInfo(x, today()), H = U.recvHint && U.recvHint.k === k ? U.recvHint : null;
+  if (info.onChq > 0 && info.free <= 0) return fClear(info.chqs.find(c => c.a > 0).id, 'chq:clear:' + info.chqs.find(c => c.a > 0).id);   // all of it is on a cheque
+  let msg = '';
+  const bb = bankBox(k, {H, amount: () => val('amount')});
+  openForm({key, title: R ? 'Record money received' : 'Record payment made', saveLabel: R ? 'Save receipt' : 'Save payment', focus: 'amount',
+    top: `<p><b>${esc(info.party)}</b>${info.no ? ' · ' + esc(info.no) : ''}</p><div class="sumbox"><div><span>${R ? 'Invoice' : 'Bill'} amount</span><b>${money(info.amt)}</b></div><div><span>${R ? 'Received' : 'Paid'} so far</span><b>${money(info.paid)}</b></div><div><span>Balance</span><b>${money(info.bal)}</b></div></div>` +
+      (info.onChq > 0 ? `<p class="mvh">LKR ${money(info.onChq)} of this balance is on a cheque that is still waiting, so LKR ${money(info.free)} is left to pay here. When the bank pays the cheque, mark it as cleared on the Cheques page.</p>` : ''),
+    values: {date: H && isDate(H.d) ? H.d : today(), amount: H ? r2(Math.min(info.free, H.amount)) : info.free, method: 'Bank transfer', nature: R ? '' : natOf(x)},
+    fields: [{id: 'amount', label: 'Amount (LKR)', type: 'number', req: 1, hint: 'The full balance is filled in. Change it for a part payment.'}, {id: 'date', label: R ? 'Date received' : 'Date paid', type: 'date', req: 1},
+      {id: 'method', label: 'Paid by', type: 'select', opts: METHODS}, {id: 'note', label: 'Reference', ph: 'Cheque no. or bank reference'}, ...(R ? [] : [{id: 'nature', label: 'Nature of Supply', list: 'dl-nat', ph: 'For example: packaging, transport', wide: 1}])],
+    extra: bb.html,
+    onExtra: () => { if (!R) natBox(() => x.party); bb.wire(); fel('amount').addEventListener('input', bb.draw); },
     check: () => { const amt = num(val('amount'));
       if (!(amt > 0)) return 'Enter an amount above zero.';
-      if (amt > info.bal + 0.005) return `The amount is more than the balance of LKR ${money(info.bal)}.`;
-      const a = curAcc(); if (a && a.has && !choice) return R ? 'Choose whether this money is already in the bank balance, or should be added to it.' : 'Choose whether this payment is already out of the bank balance, or should be taken off it.';
-      return ''; },
+      if (amt > info.free + 0.005) return info.onChq > 0 ? `Only LKR ${money(info.free)} is left to pay here. The rest is on a cheque that is still waiting.` : `The amount is more than the balance of LKR ${money(info.bal)}.`;
+      if (!R && val('date') > today()) return 'This date has not come yet, so the money has not left the bank. For a post-dated cheque, press Cancel, then ⋯ on the bill and “Issue a cheque”.';
+      return bb.check(); },
     onSave: async () => {
-      const raw = find('bank', byId('f-acct').value), a = raw ? bankInfo(raw) : null, amt = r2(num(val('amount'))), cur = find(k, id) || x;
-      const p = {date: val('date'), amount: amt, method: val('method'), note: val('note')};
-      let b = null;
-      if (a) { p.acct = a.id; try { localStorage.setItem('cyrox-cf-acct-' + k, a.id); } catch {} }
-      if (a && a.has && choice === 'included') p.chk = H && H.acct === a.id ? H.chk : pickCheck(k, raw, amt);
-      if (a && a.has && choice === 'added') {
-        const ch = r2((R ? 1 : -1) * (a.cur === 'LKR' ? amt : amt / a.rate)), nb = r2(a.bal + ch);
-        p.pid = newId(); p.added = ch;
-        b = strip(raw); b.balance = nb;
-        b.history = [{d: today(), t: nowHM(), bal: nb, pid: p.pid, note: (R ? 'Received: ' : 'Paid: ') + [cur.no, cur.party].filter(Boolean).join(' · ')}, ...(Array.isArray(raw.history) ? raw.history : [])].slice(0, 30);
-        msg = `${accName(raw)} is now ${a.cur} ${money(nb)}.`;
-      }
+      const amt = r2(num(val('amount'))), cur = find(k, id) || x, B = bb.take([{amt, what: [cur.no, cur.party].filter(Boolean).join(' · ')}]);
+      const p = {date: val('date'), amount: amt, method: val('method'), note: val('note'), ...B.ex[0]}; msg = B.msg;
       const d = strip(cur), nt = R ? null : natSave(cur.party, val('nature')); d.payments = [...(Array.isArray(cur.payments) ? cur.payments : []), p];
       if (nt) { delete d.nature; if (nt.own) d.nature = nt.own; }
       await putWith(k, id, d, nt?.ops);
-      if (b) await put('bank', raw.id, b);
+      if (B.op) await put(...B.op);
     },
     get done() { return (R ? 'Money received recorded.' : 'Payment recorded.') + (msg ? ' ' + msg : ''); }});
+}
+/* ---------- Cheques given to suppliers (how they are saved: see payInfo) ---------- */
+const chqOf = cid => M?.chq.find(g => g.id === cid) || null;
+/* a new version of every bill this cheque is on */
+const chqOps = (g, fn) => g.L.map(l => { const d = strip(find('pay', l.x.id)); return ['pay', l.x.id, fn(d, l) || d]; });
+const chqEach = (d, cid, fn) => { d.cheques = d.cheques.map(c => c.id === cid ? fn({...c}) : c); };
+/* a cheque number is used once for each account; 069 401 and 69401 are the same number */
+const chqKey = s => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').replace(/^0+(?=\d)/, '');
+function chqDup(no, acct, skip) { const n = chqKey(no); return n ? M.chq.find(g => g.id !== skip && chqKey(g.no) === n && (!acct || !g.acct || g.acct === acct)) || null : null; }
+const chqDupTxt = g => `Cheque ${g.no} is already on the list: ${tidy(g.party)}, LKR ${money(g.bal)}, dated ${fd(g.date)} (${STATUS[g.status]}). If it also pays another bill, press ⋯ on that cheque, then Edit, and tick the bill.`;
+const chqTop = g => `<p><b>${esc(g.party)}</b> · ${esc(g.bills)}</p><div class="sumbox"><div><span>Cheque number</span><b>${esc(g.no)}</b></div><div><span>Cheque date</span><b>${esc(fd(g.date))}</b></div><div><span>Amount</span><b>${money(g.wait || g.bal)}</b></div></div>`;
+function rChq() {
+  rLedger('chq');
+  const ed = can('pay'), N = ed ? noteChqs() : [];
+  byId('chqFill').innerHTML = N.length ? `<div class="al warn"><span>${N.length === 1 ? 'One of your bills has a cheque number in its Notes, but it is' : `${N.length} cheque numbers are written in the Notes of your bills, but they are`} not on this page yet</span><span class="alb"><button type="button" class="btn sm" data-open="chq:fill">Look and add ${N.length === 1 ? 'it' : 'them'}</button></span></div>` : '';
+  byId('chqCover').innerHTML = M.cover.length ? `<h2>Is there enough money for them?</h2><div class="scroll"><table class="num stack"><thead><tr><th>Bank account</th><th class="r">Balance now</th><th class="r">Cheques to ${esc(fds(M.t6))}</th><th class="r">Left after them</th><th class="r">All waiting cheques</th><th></th></tr></thead><tbody>${M.cover.map(c => { const s = c.left, od = s + c.od;
+    return `<tr><td><b>${c.a ? esc(accName(c.a)) : 'No bank account chosen'}</b>${c.a && c.od ? `<small>overdraft limit ${money(c.od)}</small>` : ''}</td><td class="r">${c.has ? money(c.a.lkr) : '–'}</td><td class="r">${dash(c.soon)}</td><td class="r b ${c.has && s < 0 ? 'bad' : ''}">${c.has ? money(s) : '–'}</td><td class="r">${money(c.all)}<small>${plural(c.n, 'cheque')}</small></td>
+      <td>${!c.a ? '<span class="mut">Edit the cheque to choose one</span>' : !c.has ? '<span class="chip Soon">No balance yet</span>' : s >= 0 ? '<span class="chip Paid">Enough</span>' : od >= 0 ? '<span class="chip Soon">Uses the overdraft</span>' : `<span class="chip Overdue">Short by ${money(-od)}</span>`}</td></tr>`; }).join('')}</tbody></table></div><p class="note">Balance now is the one you last entered. Money you expect from customers before those dates is not added here. The Dashboard forecast includes it.</p>` : '';
+  byId('chqCover').hidden = !M.cover.length;
+}
+/* a new cheque, or a saved one: the details, and the bills it pays (all of one supplier) */
+function fChq(cid, billId, key) {
+  const g = cid ? chqOf(cid) : null, b0 = billId ? M.pay.find(x => x.id === billId) : null;
+  if (cid ? !g : !b0) return toast('That record no longer exists.', true);
+  if (b0 && !(b0.free > 0)) return toast(b0.void ? 'This bill is void. Restore it first.' : b0.onChq > 0 ? 'This bill is already on a cheque.' : 'This bill is already paid.', true);
+  const party = g ? g.party : b0.party, lock = !!g && !waits(g), was = new Map((g?.L || []).map(l => [l.x.id, l.c]));
+  const B = M.pay.filter(x => was.has(x.id) || x.id === billId || (!lock && !x.void && x.free > 0 && nkey(x.party) === nkey(party))).map(x => ({x, max: r2(x.free + (was.get(x.id)?.a || 0))}))
+    .sort((a, b) => ((was.has(b.x.id) || b.x.id === billId) - (was.has(a.x.id) || a.x.id === billId)) || cmp(a.x.plan, b.x.plan));
+  const T = new Map(g ? [...was].map(([id, c]) => [id, String(c.amt)]) : [[billId, String(b0.free)]]), total = () => r2(sum([...T.values()], num));
+  const draw = () => { byId('chqBills').innerHTML = B.map(({x, max}) => { const on = T.has(x.id), n = [x.no || 'No bill number', fd(x.date), x.nat].filter(Boolean).join(' · ');
+      return `<li><label class="mvi"><input type="checkbox" data-cb="${esc(x.id)}"${on ? ' checked' : ''}${lock ? ' disabled' : ''}><span class="w"><b>${esc(n)}</b><small>${esc('due ' + (fd(x.due) || '–'))}</small></span><span class="r"><b>${money(lock ? num(T.get(x.id)) : max)}</b></span></label>${on && !lock ? `<label class="mva"><span>Amount on this cheque</span><input type="number" inputmode="decimal" step="any" min="0" data-ca="${esc(x.id)}" value="${esc(T.get(x.id))}"></label>` : ''}</li>`; }).join(''); tot(); };
+  const tot = () => { byId('chqTot').textContent = `Cheque amount: LKR ${money(total())}`; };
+  openForm({key, title: g ? 'Edit cheque' : 'New cheque', saveLabel: 'Save cheque', focus: 'no',
+    top: `<p><b>${esc(party)}</b></p>${lock ? `<p class="mvh">This cheque is ${STATUS[g.status].toLowerCase()}, so its amount and bills can't be changed.</p>` : ''}`,
+    values: g ? {no: g.no, date: g.date, issued: g.issued, note: g.note} : {date: b0.plan >= today() ? b0.plan : '', issued: today()},
+    fields: [{id: 'no', label: 'Cheque number', req: 1, ph: 'For example: 000123'}, {id: 'date', label: 'Cheque date', type: 'date', req: 1, hint: 'The date written on the cheque. The forecast takes the money out on this date.'},
+      {id: 'issued', label: 'Issued on', type: 'date', hint: 'The day you gave it to the supplier'}, {id: 'acct', label: 'Bank account', type: 'select', opts: []}, {id: 'note', label: 'Note', ph: 'Optional', wide: 1}],
+    extra: `<div class="sub"><h3>${B.length > 1 && !lock ? 'Which bills does it pay?' : 'The bill it pays'}</h3><ul class="mvl" id="chqBills"></ul><p class="mvsum" id="chqTot"></p></div>`,
+    onExtra: () => {
+      fel('no').closest('label').insertAdjacentHTML('beforeend', '<small id="chqDup" class="bad" role="status"></small>');
+      fel('acct').innerHTML = accOpts('Not chosen'); fel('acct').value = g ? (g.acctName ? g.acct : '') : lastAcc('pay');
+      const dup = () => { const q = chqDup(val('no'), val('acct'), cid); byId('chqDup').textContent = q ? chqDupTxt(q) : ''; }; fel('no').addEventListener('input', dup); fel('acct').addEventListener('change', dup);
+      byId('chqBills').addEventListener('change', e => { const id = e.target.dataset.cb; if (!id) return; if (e.target.checked) T.set(id, String(B.find(b => b.x.id === id).max)); else T.delete(id); draw(); $(`[data-ca="${id}"]`)?.focus(); });
+      byId('chqBills').addEventListener('input', e => { const id = e.target.dataset.ca; if (id) { T.set(id, e.target.value); tot(); } });
+      draw(); },
+    check: () => { const q = chqDup(val('no'), val('acct'), cid); if (q) return chqDupTxt(q);
+      if (val('issued') && val('issued') > val('date')) return 'The cheque date is before the day it was issued. Check the two dates.';
+      if (lock) return '';
+      if (!T.size) return 'Tick the bill this cheque pays.';
+      for (const {x, max} of B) if (T.has(x.id)) { const v = num(T.get(x.id)), n = x.no || 'the bill of ' + fd(x.date); if (!(v > 0)) return `Enter the amount for ${n}, or untick it.`; if (v > max + 0.005) return `The amount for ${n} is more than the LKR ${money(max)} left on it.`; }
+      return ''; },
+    onSave: async () => { const id = cid || newId(), d0 = {no: val('no'), date: val('date'), issued: val('issued'), acct: val('acct'), note: tidy(val('note'))};
+      if (d0.acct && !g) try { localStorage.setItem('cyrox-cf-acct-pay', d0.acct); } catch {}
+      if (lock) return writeOps(chqOps(g, d => { chqEach(d, id, c => ({...c, ...d0})); }));
+      writeOps(B.filter(({x}) => T.has(x.id) || was.has(x.id)).map(({x}) => { const d = strip(find('pay', x.id)), L = Array.isArray(d.cheques) ? d.cheques : [], old = L.find(c => c.id === id);
+        d.cheques = !T.has(x.id) ? L.filter(c => c.id !== id) : old ? L.map(c => c.id === id ? {...c, ...d0, amount: r2(num(T.get(x.id)))} : c) : [...L, {id, ...d0, amount: r2(num(T.get(x.id)))}];
+        return ['pay', x.id, d]; })); },
+    done: g ? 'Cheque saved.' : 'Cheque added. Mark it as cleared when the bank has paid it.',
+    onDelete: g && g.status !== 'Cleared' ? () => { const back = g.L.map(l => ['pay', l.x.id, strip(find('pay', l.x.id))]);
+      writeOps(chqOps(g, d => { d.cheques = d.cheques.filter(c => c.id !== cid); })); toast('Cheque deleted.', false, () => { writeOps(back); toast('Restored.'); }); } : null});
+}
+/* the payment a cleared cheque makes on one of the bills it pays; the account it was really paid from is kept on the cheque */
+function clearOne(d, l, g, date, ex) { d.payments = [...(Array.isArray(d.payments) ? d.payments : []), {date, amount: l.c.a, method: 'Cheque', note: g.no, chq: g.id, ...ex}]; if (ex.acct) chqEach(d, g.id, c => ({...c, acct: ex.acct})); }
+function fClear(cid, key) {
+  const g = chqOf(cid); if (!g) return toast('That cheque no longer exists.', true);
+  if (!waits(g)) return toast(`This cheque is already ${STATUS[g.status].toLowerCase()}.`, true);
+  if (!(g.wait > 0)) return toast('The bill of this cheque is already paid in another way. Cancel the cheque instead.', true);
+  const bb = bankBox('pay', {amount: () => g.wait, acct: g.acct}); let msg = '';
+  openForm({key, title: 'Cheque cleared by the bank', saveLabel: 'Mark as cleared', focus: 'date', top: chqTop(g), values: {date: today()},
+    fields: [{id: 'date', label: 'Date the bank paid it', type: 'date', req: 1, wide: 1, hint: 'The day the money left your account. The bill is then marked as paid.'}],
+    extra: bb.html, onExtra: bb.wire,
+    check: () => val('date') > today() ? 'This date has not come yet. Mark the cheque as cleared after the bank has paid it.' : !waits(chqOf(cid) || {}) ? 'This cheque has just been changed. Close this and look again.' : bb.check(),
+    onSave: async () => { const c = chqOf(cid), L = c.L.filter(l => l.c.a > 0), B = bb.take(L.map(l => ({amt: l.c.a, what: ['Cheque ' + c.no, l.x.no, c.party].filter(Boolean).join(' · ')})));
+      let i = 0; writeOps([...chqOps({L}, (d, l) => { clearOne(d, l, c, val('date'), B.ex[i++]); }), ...(B.op ? [B.op] : [])]); msg = B.msg; },
+    get done() { return `Cheque ${g.no} is cleared.` + (msg ? ' ' + msg : ''); }});
+}
+/* the bank did not pay it, or it is not used: the money is owed on the bill again */
+function fChqOff(cid, what, key) {
+  const g = chqOf(cid), ret = what === 'Returned'; if (!g || !waits(g)) return toast('This cheque is not waiting any more.', true);
+  openForm({key, title: ret ? 'Cheque returned by the bank' : 'Cancel this cheque', saveLabel: ret ? 'Mark as returned' : 'Cancel the cheque', focus: 'why', values: {d: today()},
+    top: chqTop(g) + `<p>The bill is then unpaid again and goes back to its own date in To pay. The cheque stays on this page as ${STATUS[what]}.</p>`,
+    fields: [{id: 'd', label: ret ? 'Returned on' : 'Cancelled on', type: 'date', req: 1}, {id: 'why', label: 'Reason', ph: ret ? 'Optional, for example: refer to drawer' : 'Optional, for example: written wrongly'}],
+    onSave: async () => { writeOps(chqOps(g, d => { chqEach(d, cid, c => ({...c, off: {k: what, d: val('d'), why: tidy(val('why'))}})); })); },
+    done: ret ? 'Cheque marked as returned. The bill is unpaid again.' : 'Cheque cancelled. The bill is unpaid again.'});
+}
+function chqWaitAgain(cid) {
+  const g = chqOf(cid); if (!g || waits(g)) return;
+  if (g.L.some(l => l.x.void || l.x.free < l.c.amt - 0.005)) return toast('The bill of this cheque has been paid, changed or put on another cheque since, so it can\'t go back to waiting.', true);
+  writeOps(chqOps(g, d => { chqEach(d, cid, c => { delete c.off; return c; }); })); toast(`Cheque ${g.no} is waiting again.`);
+}
+function fUnclear(cid, key) {
+  const g = chqOf(cid); if (!g || g.status !== 'Cleared') return toast('This cheque is not marked cleared.', true); let msg = '';
+  openForm({key, title: 'Not cleared after all?', saveLabel: 'Put back to waiting', fields: [], top: chqTop(g) + `<p>It was marked cleared on ${esc(fd(g.cleared))}. The payment made with it is removed from the bill, and the cheque waits for the bank again.</p>`,
+    onSave: async () => { const gone = []; writeOps(chqOps(g, d => { gone.push(...d.payments.filter(p => p.chq === cid && p.pid && p.acct)); d.payments = d.payments.filter(p => p.chq !== cid); })); if (gone.length) msg = await undoAdds(gone); },
+    get done() { return `Cheque ${g.no} is waiting again.` + (msg ? ' ' + msg : ''); }});
+}
+/* Cheque numbers written in the Notes of a bill, such as "PD Cheque ... (Chq. No-000123)", before there was a place for them.
+   The cheque date is the planned payment date. A payment made with that number, or by cheque, means it has cleared. */
+const CHQ_RE = /(?:chq|chk|cheque|check)\.?\s*(?:number|num|no)?[\s.:#-]*(\d{4,12})(?!\d|-\d\d-\d\d)/i;
+function noteChqs() {
+  const G = new Map(), have = new Set(M.chq.map(g => chqKey(g.no)));
+  for (const x of M.pay) {
+    const m = x.void || x.chqs.length ? null : CHQ_RE.exec(x.notes || ''); if (!m || have.has(chqKey(m[1]))) continue;
+    const all = x.pays.map((p, i) => ({p, i})), hit = all.filter(({p}) => String(p.note || '').includes(m[1])), by = hit.length ? hit : all.filter(({p}) => p.method === 'Cheque');
+    const amount = r2(by.length ? sum(by, ({p}) => num(p.amount)) : x.bal), date = isDate(x.expected) ? x.expected : x.due; if (!(amount > 0) || !isDate(date)) continue;
+    const iss = (/\d{4}-\d\d-\d\d/.exec(x.notes) || [])[0] || x.date;
+    const key = chqKey(m[1]) + '|' + nkey(x.party) + '|' + !!by.length, g = G.get(key) || {no: m[1], party: x.party, date, issued: iss <= date ? iss : '', cleared: '', acct: '', L: []};
+    if (by.length) { g.cleared = by.map(({p}) => p.date).sort().pop(); g.acct = by.map(({p}) => p.acct).find(Boolean) || ''; }
+    g.L.push({x, amount, by: by.map(b => b.i)}); g.amt = r2(sum(g.L, l => l.amount)); G.set(key, g);
+  }
+  return [...G.values()].sort((a, b) => !!a.cleared - !!b.cleared || (a.cleared ? cmp(b.date, a.date) : cmp(a.date, b.date)));
+}
+function fChqFill(key) {
+  const N = noteChqs(); if (!N.length) return toast('Every cheque number in your Notes is already on the page.');
+  const open = N.filter(g => !g.cleared), used = new Map(); N.forEach(g => { if (g.acct) used.set(g.acct, (used.get(g.acct) || 0) + 1); });
+  const usual = [...used].sort((a, b) => b[1] - a[1])[0]?.[0] || lastAcc('pay'); let n = 0;
+  openForm({key, title: 'Add the cheques from your Notes', saveLabel: 'Add them', values: {},
+    top: `<p>These numbers were found in the Notes of your bills. Untick any that is wrong. Your notes, amounts and payments stay exactly as they are.</p>`,
+    fields: open.length ? [{id: 'acct', label: `Bank account of the ${open.length === 1 ? 'cheque' : open.length + ' cheques'} still waiting`, type: 'select', opts: [], wide: 1}] : [],
+    extra: `<ul class="mvl" id="chqNew">${N.map((g, i) => `<li><label class="mvi"><input type="checkbox" data-i="${i}" checked><span class="w"><b>${esc(g.no)} · ${esc(g.party)}</b><small>${g.issued ? `Issued ${esc(fd(g.issued))} · c` : 'C'}heque date ${esc(fd(g.date))}</small></span><span class="r"><b>${money(g.amt)}</b><small class="${g.cleared ? 'okT' : ''}">${g.cleared ? 'Cleared ' + esc(fds(g.cleared)) : 'Waiting'}</small></span></label></li>`).join('')}</ul>`,
+    onExtra: () => { if (open.length) { fel('acct').innerHTML = accOpts('Not chosen'); fel('acct').value = usual; } },
+    check: () => $('#chqNew input:checked') ? '' : 'Tick at least one cheque.',
+    onSave: async () => { const D = new Map(), pick = $$('#chqNew input:checked').map(e => N[+e.dataset.i]); n = pick.length;
+      for (const g of pick) { const id = newId(); for (const l of g.L) { const d = D.get(l.x.id) || strip(find('pay', l.x.id)); D.set(l.x.id, d);
+        d.cheques = [...(Array.isArray(d.cheques) ? d.cheques : []), {id, no: g.no, date: g.date, issued: g.issued, acct: g.cleared ? g.acct : val('acct'), note: '', amount: l.amount}];
+        for (const i of l.by) d.payments[i] = {...d.payments[i], chq: id}; } }
+      writeOps([...D].map(([id, d]) => ['pay', id, d])); U.chqF = 'wait'; },
+    get done() { return plural(n, 'cheque') + ' added.'; }});
+}
+function openChq(mode, id, key) {
+  if (!M) return;
+  if (mode === 'new') return openPick('chq');
+  if (mode === 'for') return fChq(null, id, key);
+  if (mode === 'edit') return fChq(id, null, key);
+  if (mode === 'clear') return fClear(id, key);
+  if (mode === 'ret' || mode === 'can') return fChqOff(id, mode === 'ret' ? 'Returned' : 'Cancelled', key);
+  if (mode === 'undo') return fUnclear(id, key);
+  if (mode === 'wait') return chqWaitAgain(id);
+  if (mode === 'fill') return fChqFill(key);
 }
 function fSTL(id, key) {
   const s = id ? find('stl', id) : null; if (id && !s) return toast('That STL no longer exists.', true);
@@ -2215,12 +2478,13 @@ function openKey(key, vals) {
   else if (k === 'users') { closeDlg(); route('users'); }
   else if (k === 'user') mode === 'reset' ? fReset(id, key) : fUser(mode === 'edit' ? id : null, key);
   else if (k === 'pick') openPick(mode);
+  else if (k === 'chq') openChq(mode, id, key);
   else if (k === 'system') { closeDlg(); route('system'); }
   else if (SYS[k]) { if (mode === 'list') { closeDlg(); showSys(k); route('system'); } else SYS[k].form(mode, id, key); }
   else if (k === 'bank') mode === 'all' ? fBankAll(key) : mode === 'upd' ? fBankUpd(id, key) : fBank(mode === 'edit' ? id : null, key);
   else if ((k === 'rec' || k === 'pay') && mode === 'void') fVoid(k, id, key);
   else if ((k === 'rec' || k === 'pay') && mode === 'unvoid') unVoid(k, id);
-  else if (k === 'rec' || k === 'pay') mode === 'recv' ? fRecv(k, id, key) : fInv(k, mode === 'edit' ? id : null, key);
+  else if (k === 'rec' || k === 'pay') mode === 'recv' ? fRecv(k, id, key) : fInv(k, mode === 'edit' ? id : null, key, mode === 'newq');
   else if (k === 'stl') mode === 'repay' ? fRepay(id, key) : fSTL(mode === 'edit' ? id : null, key);
   else if (k === 'loan') fLoan(mode === 'edit' ? id : null, key);
   if (vals && dlg.open) for (const [i, v] of Object.entries(vals)) { const e = byId(i); if (e && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); } }
@@ -2235,7 +2499,7 @@ function act(s) {
       stop: () => BK.stop()})[v]?.();
   }
   if (c === 'go') {
-    if (f) { const k = v === 'receivables' ? 'rec' : 'pay'; U[k + 'F'] = f; fltClear(k, 'all'); U[k + 'Q'] = byId(k + 'Q').value = ''; persist(); }
+    if (f) { const k = v === 'receivables' ? 'rec' : v === 'cheques' ? 'chq' : 'pay'; U[k + 'F'] = f; fltClear(k, 'all'); U[k + 'Q'] = byId(k + 'Q').value = ''; persist(); }
     route(v);
   }
 }
@@ -2243,10 +2507,11 @@ function act(s) {
 /* ---------- export ---------- */
 const csv = rows => rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
 function ledgerRows(k) { const R = k === 'rec'; return [[R ? 'Invoice date' : 'Bill date', R ? 'Customer' : 'Supplier', R ? 'Category' : 'Nature of supply', R ? 'Invoice no' : 'Bill no', 'Amount', R ? 'Received' : 'Paid', 'Balance', 'Due date', 'Expected date', 'Status', 'Notes'], ...(R ? M.rec : M.pay).map(x => [x.date, x.party, (R ? x.cat : x.nat) || '', x.no, r2(x.amt), r2(x.paid), r2(x.bal), x.due || '', x.expected || '', STATUS[x.status], x.notes || ''])]; }
+function chqRows() { return [['Cheque no', 'Supplier', 'For bill', 'Issued', 'Cheque date', 'Bank account', 'Amount', 'Status', 'Cleared on', 'Note'], ...M.chq.slice().sort(chqSort).map(g => [g.no, g.party, g.bills, g.issued, g.date, g.acctName, r2(g.bal), STATUS[g.status], g.cleared, [g.note, g.off?.why].filter(Boolean).join(' · ')])]; }
 function cfExport() { return [['Period', 'Start', 'End', 'Sales billed', 'Received', 'Bills received', 'Paid', 'Net actual', 'Expected in', 'Expected supplier payments', 'STL and loans', 'Net expected', 'Projected balance'], ...cfRows().map(r => [r.lab, r.s, r.e, r2(r.arB), r2(r.arR), r2(r.apB), r2(r.apP), r2(r.net), r.fut ? r2(r.ei) : '', r.fut ? r2(r.eo) : '', r.fut ? r2(r.ed) : '', r.fut ? r2(r.en) : '', r.fut ? r2(r.bal) : ''])]; }
 async function doExport(k) {
   if (!M) return;
-  const data = csv(k === 'cf' ? cfExport() : ledgerRows(k)), name = (k === 'rec' ? 'receivables' : k === 'pay' ? 'payables' : 'cash-flow') + '-' + today() + '.csv';
+  const data = csv(k === 'cf' ? cfExport() : k === 'chq' ? chqRows() : ledgerRows(k)), name = (k === 'rec' ? 'receivables' : k === 'pay' ? 'payables' : k === 'chq' ? 'cheques' : 'cash-flow') + '-' + today() + '.csv';
   try {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + data], {type: 'text/csv'})); a.download = name;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
@@ -2282,7 +2547,7 @@ function showLock(mode, msg) {
 }
 let unsubMe = null, unsubMembers = null;
 const NOBODY = () => ({role: null, perm: {}, name: ''});
-function clearData() { RF = {rec: {}, pay: {}}; shutPop(); unsub?.(); unsub = null; unsubMembers?.(); unsubMembers = null; S.db = null; S.members = []; for (const c of COLS) S[c] = []; S.set = {}; S.got.clear(); render(); }
+function clearData() { RF = {rec: {}, pay: {}, chq: {}}; shutPop(); unsub?.(); unsub = null; unsubMembers?.(); unsubMembers = null; S.db = null; S.members = []; for (const c of COLS) S[c] = []; S.set = {}; S.got.clear(); render(); }
 function lockNow() { closeDlg(); unsubMe?.(); unsubMe = null; clearData(); ME = NOBODY(); applyRole(); if (auth?.currentUser) auth.signOut(); else showLock('enter'); }
 function startData() {
   S.db = DB; byId('lock').hidden = true; setConn('ok');
@@ -2421,28 +2686,28 @@ function route(h) {
   const v = h === 'stl' ? 'loans' : h;
   const prev = U.view; U.view = VIEWS.includes(v) && (!ME.role || canSee(v)) ? v : 'dashboard'; persist();
   VIEWS.forEach(x => { byId('v-' + x).hidden = x !== U.view; });
-  $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + U.view ? 'page' : 'false'));
-  if (M) { rLedger('rec'); rLedger('pay'); }
+  $$('#tabs a').forEach(a => { const h = a.getAttribute('href'); a.setAttribute('aria-current', h === '#' + U.view ? 'page' : 'false'); a.classList.toggle('near', h === '#payables' && U.view === 'cheques'); });   // phones: Cheques is opened from To pay
+  if (M) { rLedger('rec'); rLedger('pay'); rLedger('chq'); }
   if (h === 'stl') setTimeout(() => byId('sec-stl').scrollIntoView(), 30);
   else if (prev !== U.view) scrollTo(0, 0);
 }
 function start(saved) {
   let ls = {}; try { ls = JSON.parse(localStorage.getItem('cyrox-cf-ui') || '{}') || {}; } catch {}
   const src = saved && Object.keys(saved).length ? saved : ls;
-  for (const k of ['view', 'reqAmt', 'reqDate', 'recQ', 'recF', 'recCols', 'payQ', 'payF', 'payCols', 'cfP', 'cfFrom', 'cfN', 'chP', 'sysT']) if (typeof src[k] === 'string') U[k] = src[k];
+  for (const k of ['view', 'reqAmt', 'reqDate', 'recQ', 'recF', 'recCols', 'payQ', 'payF', 'payCols', 'chqQ', 'chqF', 'chqCols', 'cfP', 'cfFrom', 'cfN', 'chP', 'sysT']) if (typeof src[k] === 'string') U[k] = src[k];
   if (!NOPT[U.cfP]) U.cfP = 'week'; if (!CH[U.chP]) U.chP = 'week';
   for (const k of ['recF', 'payF']) if (U[k] === 'due') U[k] = 'open';
   if (saved?.dlg?.key) pendingDlg = saved.dlg;
   byId('reqAmt').value = U.reqAmt;
   if (!isDate(U.reqDate) || U.reqDate < today()) U.reqDate = addD(today(), 7);
   byId('reqDate').value = U.reqDate;
-  byId('recQ').value = U.recQ; byId('payQ').value = U.payQ;
+  byId('recQ').value = U.recQ; byId('payQ').value = U.payQ; byId('chqQ').value = U.chqQ;
   const on = (id, ev, fn) => byId(id).addEventListener(ev, fn);
   on('reqAmt', 'input', e => { U.reqAmt = e.target.value; persist(); rReq(); });
   on('reqDate', 'input', e => { U.reqDate = e.target.value; persist(); rReq(); });
   on('optOverdue', 'change', e => saveSet('countOverdue', e.target.checked));
   on('optOD', 'change', e => saveSet('useOD', e.target.checked));
-  for (const k of ['rec', 'pay']) on(k + 'Q', 'input', e => { U[k + 'Q'] = e.target.value; persist(); if (M) rLedger(k); });
+  for (const k of ['rec', 'pay', 'chq']) on(k + 'Q', 'input', e => { U[k + 'Q'] = e.target.value; persist(); if (M) rLedger(k); });
   on('cfSeg', 'click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; U.cfP = b.dataset.p; U.cfFrom = ''; U.cfN = ''; persist(); if (M) rCF(); });
   on('chSeg', 'click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.dataset.p === U.chP) return; U.chP = b.dataset.p; persist(); if (M) rChart(true); });
   on('chScr', 'pointermove', e => { if (e.pointerType === 'mouse' && chAt(e) !== chSel) chTip(chAt(e)); });
@@ -2463,7 +2728,7 @@ function start(saved) {
     if (!pop.classList.contains('menu') || !/^Arrow(Up|Down)$/.test(e.key)) return;
     e.preventDefault(); const L = $$('button', pop), i = L.indexOf(document.activeElement); L[(i + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length].focus(); });
   addEventListener('resize', () => { if (pop.classList.contains('menu')) shutPop(); });
-  for (const k of ['rec', 'pay']) {
+  for (const k of ['rec', 'pay', 'chq']) {
     new ResizeObserver(() => requestAnimationFrame(() => ledFit(k))).observe(byId(k + 'List'));
     on(k + 'List', 'pointerdown', colDown); on(k + 'List', 'keydown', colKey);
   }

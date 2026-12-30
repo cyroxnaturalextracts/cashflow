@@ -23,7 +23,7 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 - **Add a user:** **Users and access** in the left menu (on a phone: **+ New › Users and access**) › **+ Add user**. Enter their name and a user name. The first password is the same as the user name, unless you type another one. Then choose:
   - **View only**: can't change anything (for example the Managing Director).
   - **Can edit all records**: can add and change everything from Bank and cash to Loans, but not customers, suppliers, categories, users or backups.
-  - **Custom**: can edit only the sections you tick (Bank and cash, To receive, To pay, Short-term loans, Loans).
+  - **Custom**: can edit only the sections you tick (Bank and cash, To receive, To pay and cheques, Short-term loans, Loans).
 - **Give them their sign-in:** send them the link and their user name. Until they create their own password, anyone who knows the user name could sign in as them, so tell them privately and ask them to sign in the same day. The list shows **Not signed in yet** until they have done it.
 - **Reset a password:** **Reset password** next to the user. The password becomes the user name again, the old password and every device signed in with it stop working, and the user creates a new password at the next sign-in. Nobody, not even the administrator, can see a user's own password.
 - **Change or stop access:** **Edit** next to the user. **Switched off** or **Delete** takes effect at once, even if they are signed in.
@@ -69,6 +69,17 @@ Both pages work the same way.
 - **Move a column:** drag its heading to the new place. On a touch screen, drag the small dots on the heading; with the keyboard, use the arrow keys on them. The order is remembered on that device, separately for each page. **Put the columns back in order** undoes it. On a phone, each invoice or bill is a card and shows its details in the same order.
 - **The ⋯ button** on each row has **Edit**, **Receive** (on a bill, **Pay**) and **Void**.
 - **Void** keeps the invoice or bill and its number in the list, marked Void, but it is no longer counted in any total, forecast or report. A reason can be added. **Restore**, in the same menu, brings it back. If money was already received or paid on it, remove that in **Edit** first. Void ones are under **Void** and **All invoices** or **All bills**.
+
+## Cheques
+The **Cheques** page lists the post-dated cheques given to suppliers. On a phone, open it with the **Cheques** button on the To pay page.
+- **Columns:** Cheque number, Supplier, For bill, Issued, Cheque date, Bank account, Amount and Status. They can be filtered and moved like the other lists. Waiting cheques come first, the nearest cheque date at the top.
+- **Add a cheque:** press ⋯ on a bill, then **Issue a cheque**, or press **+ New cheque**. One cheque can pay several bills of the same supplier, and a bill can have more than one cheque. On a new bill, tick **I gave a cheque for this bill** to save both together. The same number on the same account is refused.
+- **Waiting:** the bill shows **Cheque issued** and is still owed. The forecast takes the money out on the cheque date, not on the bill's due date. A bill with a waiting cheque can't be voided; cancel the cheque first.
+- **Cleared by the bank:** marks the cheque as cleared and its bills as paid in one step, and asks whether the money is already out of the bank balance. The list shown while updating a bank balance has the waiting cheques too. **Not cleared** undoes it.
+- **Returned by the bank** and **Cancel cheque:** the bill is owed again, on its own date. **Put back to waiting** undoes it.
+- **Is there enough money for them?** compares the balance of each account with its cheques of the next 7 days. The Dashboard warns when an account is short, when cheques come up in the next 7 days, and when a cheque date has passed without the cheque being cleared.
+- **From the Notes:** cheque numbers written in the Notes of bills are found and offered once, to check and add. Notes, amounts and payments are not changed.
+- Cheques are saved inside the bills they pay, so backups include them, and access follows **To pay and cheques**.
 
 ## Bank balances and money received: each amount counted once
 The bank balance is always the figure you saw at the bank. Marking an invoice received does **not** add to it unless you choose that, so the same money is never added twice to **Money in hand**. While money is already in the bank balance but its invoice is still open, the forecast would count it twice, so the app helps you close that gap:
