@@ -10,15 +10,20 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 ## Signing in
 - **Administrator:** use the same email and password as Cashbook. Both apps use the same cloud account.
 - **Everyone else:** use the user name and first password the administrator gave you. At the first sign-in you create your own password (at least 8 characters, not your user name). Nothing opens until that is done.
-- It asks for the password each time the app window or browser is opened. **Sign out** is at the bottom of the left menu (on a phone: **+ New › Sign out**).
+- It asks for the password each time the app window or browser is opened. **Sign out** is at the bottom of the left menu (on a phone: the person button at the top).
 - **Forgotten password:** a user asks the administrator for a reset. The administrator types their email and presses **Forgot password?**, which emails a link to set a new one. That new password then works for Cashbook too.
 
+## Theme: light or dark
+- **Theme** is in the left menu, under the pages (on a phone: the person button at the top). Choose **Light** or **Dark**.
+- Each user has their own choice, kept on the device they chose it on. Until they choose, the system follows the device's own light or dark setting.
+
 ## Users and access
+- **Only the administrator sees Users and access, System Management and Backup and restore.** Everyone else sees **Dashboard** to **Cash flow report**, and nothing below it.
 - **You are always the administrator.** Your account is written into the app and into the security rules, so nobody else can manage users, backups or restores.
 - **Add a user:** **Users and access** in the left menu (on a phone: **+ New › Users and access**) › **+ Add user**. Enter their name and a user name. The first password is the same as the user name, unless you type another one. Then choose:
-  - **View only**: sees every page and figure, can't change anything (for example the Managing Director).
-  - **Can edit everything**: can add and change all records, but not users or backups.
-  - **Custom**: sees everything, and can edit only the sections you tick (Bank and cash, To receive, To pay, Short-term loans, Loans).
+  - **View only**: can't change anything (for example the Managing Director).
+  - **Can edit all records**: can add and change everything from Bank and cash to Loans, but not customers, suppliers, categories, users or backups.
+  - **Custom**: can edit only the sections you tick (Bank and cash, To receive, To pay, Short-term loans, Loans).
 - **Give them their sign-in:** send them the link and their user name. Until they create their own password, anyone who knows the user name could sign in as them, so tell them privately and ask them to sign in the same day. The list shows **Not signed in yet** until they have done it.
 - **Reset a password:** **Reset password** next to the user. The password becomes the user name again, the old password and every device signed in with it stop working, and the user creates a new password at the next sign-in. Nobody, not even the administrator, can see a user's own password.
 - **Change or stop access:** **Edit** next to the user. **Switched off** or **Delete** takes effect at once, even if they are signed in.
@@ -33,7 +38,7 @@ The cash flow management system for Cyrox Natural Extract (Pvt) Ltd. It tracks m
 - **Credit days:** a customer has them per category, a supplier has one number that fills in the due date of new bills, and a category can have usual days for customers without their own.
 - **Delete:** the button is there only when nothing uses the name. **Undo** appears for a few seconds.
 - The same name cannot be added twice, even if it is typed a little differently.
-- The administrator and users who can edit everything can change these lists. Everyone else can only view them.
+- Only the administrator can open this page and change these lists. Other users still choose from the saved names when they enter an invoice or bill. A new name they type is kept on that invoice or bill and appears in these lists, where you can press **Edit** and complete it.
 
 ## Invoices and due dates
 - **Customer:** start typing and saved names appear below. Click a name, or use the arrow keys and press Enter, to confirm it. A name that is not saved yet has its own line, **+ New customer**. The supplier field on a bill works the same way.
@@ -59,7 +64,7 @@ Both pages work the same way.
 - **Columns in To receive:** Date, Invoice number, Customer, Category, Amount, Received, Balance, Due date, Notes and Status.
 - **Columns in To pay:** Date, Bill number, Supplier, Nature of Supply, Amount, Paid, Balance, Due date, Notes and Status.
 - **Order of the rows:** from Z to A, so the latest one is always first. Invoices are sorted by their running number, highest first (the month name in front of it does not matter, and those without a number come last). Bills are sorted by bill date, latest first; of bills with the same date, the one entered last is first. It is the same in every box at the top.
-- **Nature of Supply on a bill:** it is a field on the bill, and also on **Record payment made**. It fills in from the supplier. If the supplier has none yet, what you type is saved for the supplier too. If you type something different from the supplier's usual, it is kept for that bill only. To change it for all of a supplier's bills, edit the supplier in **System Management**.
+- **Nature of Supply on a bill:** it is a field on the bill, and also on **Record payment made**. It fills in from the supplier. If the supplier has none yet, what you type is saved for the supplier too (when another user types it, it stays on that bill). If you type something different from the supplier's usual, it is kept for that bill only. To change it for all of a supplier's bills, edit the supplier in **System Management**.
 - **Filter:** press the funnel next to a heading. Dates and amounts take a from and a to, the number and notes search for any part of the text, and Customer or Supplier, Category or Nature of Supply, and Status are lists to tick. Filters can be combined. The line above the list shows how many match and their total balance, and removes one filter or all of them. A filter works inside the box chosen at the top (Overdue, All to receive and so on), and is cleared when the app is reloaded or you sign out.
 - **Move a column:** drag its heading to the new place. On a touch screen, drag the small dots on the heading; with the keyboard, use the arrow keys on them. The order is remembered on that device, separately for each page. **Put the columns back in order** undoes it. On a phone, each invoice or bill is a card and shows its details in the same order.
 - **The ⋯ button** on each row has **Edit**, **Receive** (on a bill, **Pay**) and **Void**.

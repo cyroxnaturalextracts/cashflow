@@ -27,8 +27,10 @@ service cloud.firestore {
       // first == true: the user has not replaced the first password yet, so no records are shown.
       function isMember() { return request.auth != null && exists(memberDoc())
         && get(memberDoc()).data.active == true && get(memberDoc()).data.first == false; }
+      // Customers, suppliers and categories (System Management) can be changed by the administrator only.
       function canEdit(section) { let m = get(memberDoc()).data;
-        return m.role == 'editor' || (m.role == 'custom' && section in m.perm && m.perm[section] == 'edit'); }
+        return !(section in ['cust', 'sup', 'cats'])
+          && (m.role == 'editor' || (m.role == 'custom' && section in m.perm && m.perm[section] == 'edit')); }
       function validRecord() { return request.resource.data.keys().hasOnly(['d', 'u', 'by', 't'])
         && request.resource.data.d is string && request.resource.data.d.size() < 200000
         && request.resource.data.u is int; }

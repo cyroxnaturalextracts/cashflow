@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyrox cash flow</title>
 <meta name="theme-color" content="#04658a">
+<script>try{const t=JSON.parse(localStorage.getItem('cyrox-cf-theme')).last;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -39,19 +40,20 @@ svg{flex:none}
 #lockFields,#newFields{display:grid;gap:12px}#lockFields[hidden],#newFields[hidden]{display:none}
 .lockbox .lnk{justify-self:start;font-size:15px}
 .lockbox .note{margin:0}
-.sync{font-size:13px;color:var(--mut);margin-bottom:8px}.sync b{display:block;font-weight:600}.sync .lnk{font-size:13px}
+.sync{font-size:13px;color:var(--mut);margin-bottom:8px}.sync b{display:block;font-weight:600}.sync .lnk{font-size:13px}.sync:empty{display:none}
 .navfoot p{margin:8px 0 0}
 .bkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.kv span{color:var(--mut)}
 .lockbox .btn{width:100%;min-height:48px;font-size:16px}.lockbox .btn[hidden]{display:none}
 #busy{position:fixed;top:10px;right:10px;z-index:60;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px}
 #busy[hidden]{display:none}
-.topbar{display:flex;align-items:center;gap:14px;background:#fff;color:#0c1e2b;padding:10px max(16px,2.5vw)}
+.topbar{display:flex;align-items:center;gap:14px;background:light-dark(#fff,#0d2431);color:var(--ink);padding:10px max(16px,2.5vw)}
 .brand{display:flex;align-items:center;gap:16px;margin-right:auto}
 .lg1{height:48px;width:auto;display:block}
-.bt{border-left:1px solid #cfe0e8;padding-left:16px}
-.bt b{display:block;font:700 18px/1.2 Montserrat,Inter,sans-serif;color:#05466f}
-.bt small{display:block;font-size:13px;color:#4f6878}
+.topbar .lg1{border-radius:6px}
+.bt{border-left:1px solid var(--line);padding-left:16px}
+.bt b{display:block;font:700 18px/1.2 Montserrat,Inter,sans-serif;color:light-dark(#05466f,#e6f1f6)}
+.bt small{display:block;font-size:13px;color:var(--mut)}
 .lg2{height:48px;width:48px;border-radius:8px;display:block}
 .brandline{height:4px;background:linear-gradient(90deg,#ccfed9,#95bbfe)}
 #quickBtn .s{display:none}
@@ -64,7 +66,11 @@ nav.side a:hover{background:var(--zone2)}
 nav.side a[aria-current=page]{background:var(--brand);color:#fff}
 nav.side a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 nav.side .l2{display:none}
-.bdg{margin-left:auto;font-style:normal;background:var(--out);color:#fff;border-radius:99px;font-size:13px;font-weight:700;line-height:20px;min-width:22px;padding:0 6px;text-align:center}
+.navth{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 4px 0 12px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.navth .seg{margin-left:auto}.navth .seg button{min-height:36px;padding:0 8px;font-size:13px}
+#meBtn{display:none;padding:0;width:44px}
+.kv .seg button{min-height:44px;color:var(--ink)}.kv .seg button[aria-pressed=true]{color:#fff}
+.bdg{margin-left:auto;font-style:normal;background:var(--out);color:light-dark(#fff,#2b0500);border-radius:99px;font-size:13px;font-weight:700;line-height:20px;min-width:22px;padding:0 6px;text-align:center}
 .bdg:empty{display:none}
 .bdg.w{background:var(--warn);color:light-dark(#fff,#1a1200)}
 .navfoot{margin-top:auto;padding:12px;font-size:13px;color:var(--mut)}
@@ -92,7 +98,7 @@ main{padding:22px clamp(16px,2.6vw,36px) 64px;max-width:1760px;width:100%;contai
 .cft tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 /* access levels: hide what this user may not change */
 .ro-bank [data-open^="bank:"]:not(.it),.ro-rec [data-open^="rec:"]:not(.it),.ro-rec [data-open="pick:rec"],.ro-pay [data-open^="pay:"]:not(.it),.ro-pay [data-open="pick:pay"],
-.ro-stl [data-open^="stl:"]:not(.it),.ro-loans [data-open^="loan:"]:not(.it),.ro-all #quickBtn,.not-admin .admin-only,.not-admin [data-open="backup"],.not-admin [data-act^="bk:"],.not-admin #backupStatus,.not-admin #start{display:none!important}
+.ro-stl [data-open^="stl:"]:not(.it),.ro-loans [data-open^="loan:"]:not(.it),.ro-all #quickBtn,.not-admin .admin-only,.not-admin [data-open^="cust:"],.not-admin [data-open^="sup:"],.not-admin [data-open^="cats:"],.not-admin [data-open="backup"],.not-admin [data-act^="bk:"],.not-admin #backupStatus,.not-admin #start{display:none!important}
 .ro-rec #recList .dots,.ro-pay #payList .dots{display:none}
 .ro-rec .it[data-open^="rec:"],.ro-pay .it[data-open^="pay:"],.ro-stl .it[data-open^="stl:"]{pointer-events:none}
 .ro-rec #nIn .hint,.ro-pay #nOut .hint{display:none}
@@ -452,7 +458,7 @@ dialog footer .sp{flex:1}
  nav.side .l{display:none}nav.side .l2{display:block;white-space:nowrap}
  nav.side .navusers,nav.side .navsys{display:none}
  nav.side .bdg{position:absolute;top:2px;left:calc(50% + 6px);margin:0;font-size:13px;line-height:18px;min-width:20px}
- .navfoot{display:none}
+ .navfoot,.navth{display:none}#meBtn{display:inline-flex}
  main{padding-bottom:110px}
  #toast{bottom:84px}
 }
@@ -493,6 +499,7 @@ dialog footer .sp{flex:1}
     <div class="bt"><b>Cash flow management</b><small>Cyrox Natural Extract (Pvt) Ltd · all amounts in LKR</small></div>
   </div>
   <button class="btn primary" id="quickBtn" type="button" data-open="menu"><span aria-hidden="true">+</span> <span class="lgx">New entry</span><span class="s">New</span></button>
+  <button class="btn" id="meBtn" type="button" data-open="me" aria-label="My settings: theme and sign out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-4 3.8-6 7.5-6s6.6 2 7.5 6"/></svg></button>
   <img class="lg2" src="divine-extracts-logo.png" alt="Divine Extracts" width="447" height="447">
 </header>
 <div class="brandline"></div>
@@ -505,9 +512,10 @@ dialog footer .sp{flex:1}
   <a href="#payables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M7 8l5-5 5 5M4 16v4h16v-4"/></svg><span class="l">To pay</span><span class="l2">Pay</span><i class="bdg" id="bd-payables"></i></a>
   <a href="#loans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="l">Loans and STL</span><span class="l2">Loans</span><i class="bdg" id="bd-loans"></i></a>
   <a href="#cashflow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-6M20 20V9"/></svg><span class="l">Cash flow report</span><span class="l2">Reports</span><i class="bdg"></i></a>
-  <a href="#system" class="navsys"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h8M18 18h2"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg><span class="l">System Management</span><span class="l2">System</span><i class="bdg"></i></a>
+  <a href="#system" class="admin-only navsys"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h8M18 18h2"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg><span class="l">System Management</span><span class="l2">System</span><i class="bdg"></i></a>
   <a href="#users" class="admin-only navusers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg><span class="l">Users and access</span><span class="l2">Users</span><i class="bdg"></i></a>
-  <div class="navfoot"><div id="whoami" class="sync"></div><div id="syncStatus" class="sync"></div><div id="backupStatus" class="sync"></div><p>Cyrox Natural Extract (Pvt) Ltd<br><button type="button" class="lnk" data-open="backup">Backup and restore</button> · <button type="button" class="lnk" data-open="lock">Sign out</button></p></div>
+  <div class="navth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
+  <div class="navfoot"><div id="whoami" class="sync"></div><div id="syncStatus" class="sync"></div><div id="backupStatus" class="sync"></div><p>Cyrox Natural Extract (Pvt) Ltd<br><button type="button" class="lnk" data-open="backup">Backup and restore</button><span class="admin-only"> · </span><button type="button" class="lnk" data-open="lock">Sign out</button></p></div>
 </nav>
 <main>
 
@@ -637,7 +645,7 @@ dialog footer .sp{flex:1}
   <p class="note">Actual = what you recorded as received and paid, by date. Forecast = amounts still outstanding, by expected date, from today onwards.</p>
 </section>
 
-<section id="v-system" class="view" aria-label="System Management" hidden>
+<section id="v-system" class="view admin-only" aria-label="System Management" hidden>
   <div class="head">
     <div><h1>System Management</h1><p id="sysIntro"></p></div>
     <div class="acts"><button class="btn primary" type="button" id="sysAdd" data-open="cust:new">+ Add customer</button></div>
@@ -712,12 +720,15 @@ const VIEWS = ['dashboard', 'bank', 'receivables', 'payables', 'loans', 'cashflo
    needs a member record that the administrator creates on the Users and access page. */
 const ADMIN_UID = '8mmPFyVxfVYZLimYcIttLv1JQ0C3', COMPANY = 'cyrox';
 const SECTIONS = [['bank', 'Bank and cash'], ['rec', 'To receive'], ['pay', 'To pay'], ['stl', 'Short-term loans'], ['loans', 'Loans']];
-const ACCESS = [['viewer', 'View only: sees everything, changes nothing'], ['editor', 'Can edit everything'], ['custom', 'Custom: choose for each section']];
+/* pages and records that belong to the administrator alone: nobody else sees these pages or changes these lists */
+const ADMIN_VIEWS = ['system', 'users'], ADMIN_COLS = ['cust', 'sup', 'cats'];
+const ACCESS = [['viewer', 'View only: changes nothing'], ['editor', 'Can edit all records, from Bank and cash to Loans'], ['custom', 'Custom: choose for each section']];
 let ME = {role: null, perm: {}, name: ''};
 const isAdmin = () => ME.role === 'admin';
-const can = c => ME.role === 'admin' || ME.role === 'editor' || (ME.role === 'custom' && c !== 'settings' && ME.perm?.[c] === 'edit');
+const canSee = v => !ADMIN_VIEWS.includes(v) || isAdmin();
+const can = c => ME.role === 'admin' || (ME.role === 'editor' && !ADMIN_COLS.includes(c)) || (ME.role === 'custom' && c !== 'settings' && ME.perm?.[c] === 'edit');
 const canAny = () => ME.role === 'admin' || ME.role === 'editor' || (ME.role === 'custom' && SECTIONS.some(([c]) => ME.perm?.[c] === 'edit'));
-const roleName = r => ({admin: 'Administrator', viewer: 'View only', editor: 'Can edit everything', custom: 'Custom access'})[r] || '';
+const roleName = r => ({admin: 'Administrator', viewer: 'View only', editor: 'Can edit all records', custom: 'Custom access'})[r] || '';
 const COLS = ['bank', 'rec', 'pay', 'stl', 'loans', 'cust', 'sup', 'cats'];
 const FREQ = {Monthly: 1, Quarterly: 3, 'Semi-annual': 6, Annual: 12};
 const ACC_TYPES = ['Current account', 'Savings account', 'Fixed deposit', 'Foreign currency account', 'Cash in hand', 'Petty cash', 'Other'];
@@ -811,24 +822,24 @@ function render() {
   byId('optOverdue').checked = !!S.set.countOverdue; byId('optOD').checked = !!S.set.useOD;
   const ready = S.got.has('set') && !!S.db && can('settings');
   byId('optOverdue').disabled = !ready; byId('optOD').disabled = !ready;
-  byId('optNote').textContent = S.db && !can('settings') ? 'These two settings apply to every forecast in the app. Only the administrator or a user who can edit everything can change them.' : 'These two settings apply to every forecast in the app.';
+  byId('optNote').textContent = S.db && !can('settings') ? 'These two settings apply to every forecast in the app. Only the administrator or a user who can edit all records can change them.' : 'These two settings apply to every forecast in the app.';
 }
 function applyRole() {
   const b = document.body.classList;
   b.toggle('not-admin', !isAdmin());
   for (const [c] of SECTIONS) b.toggle('ro-' + c, !can(c));
   b.toggle('ro-all', !canAny());
-  const w = byId('whoami');
-  w.innerHTML = user && ME.role ? `<b>${esc(ME.name || user.email || '')}</b>${esc(roleName(ME.role))}` : '';
-  if (U.view === 'users' && !isAdmin()) route('dashboard');
+  const w = byId('whoami');   // for the administrator only
+  w.innerHTML = user && isAdmin() ? `<b>${esc(ME.name || user.email || '')}</b>${esc(roleName(ME.role))}` : '';
+  if (ME.role && !canSee(U.view)) route('dashboard');
 }
 function accessText(m) {
-  if (m.role === 'editor') return 'Can edit everything';
-  if (m.role === 'custom') { const ed = SECTIONS.filter(([c]) => m.perm?.[c] === 'edit').map(x => x[1]); return ed.length ? 'Sees everything; can edit ' + ed.join(', ') : 'View only'; }
-  return 'View only: sees everything, changes nothing';
+  if (m.role === 'editor') return 'Sees Dashboard to Cash flow report; can edit all records there';
+  if (m.role === 'custom') { const ed = SECTIONS.filter(([c]) => m.perm?.[c] === 'edit').map(x => x[1]); if (ed.length) return 'Sees Dashboard to Cash flow report; can edit ' + ed.join(', '); }
+  return 'View only: sees Dashboard to Cash flow report, changes nothing';
 }
 function rUsers() {
-  const el = byId('usersList'); if (!el || !isAdmin()) return;
+  const el = byId('usersList'); if (!isAdmin()) { el.innerHTML = ''; return; }
   const L = (S.members || []).slice().sort((a, b) => String(a.name || a.username).localeCompare(String(b.name || b.username)));
   const pwDay = m => { const t = m.pwAt?.toDate?.(); return t ? 'Own password since ' + fd(ymd(t)) : 'Has their own password'; };
   el.innerHTML = `<div class="urow"><div><b>${esc(user?.email || '')}</b><small>You</small></div><div class="uacc">Administrator: full control of all records, users and backups</div><div><span class="chip Paid">Active</span></div><div></div></div>` +
@@ -1311,6 +1322,7 @@ function syncStatus(m) {
   const el = byId('syncStatus'); if (!el) return;
   if (!user) { el.innerHTML = ''; return; }
   el.innerHTML = !navigator.onLine ? '<b class="warnT">Offline</b>Saved on this device. It uploads when you are back online.'
+    : !isAdmin() ? ''   // other users see this line only when they are offline
     : pendingN || m?.hasPendingWrites ? '<b>Saving to the cloud…</b>' : '<b class="okT">Saved in the cloud</b>Same records on every device you sign in on.';
 }
 addEventListener('online', () => { setBusy(0); }); addEventListener('offline', () => { setBusy(0); });
@@ -1376,12 +1388,12 @@ function openForm(spec) {
   (spec.focus ? fel(spec.focus) : $('#frm input,#frm select'))?.focus();
 }
 function closeDlg() { if (dlg.open) dlg.close(); U.dlg = null; }
+const adminKey = k => ['system', 'backup', 'users', 'user'].includes(k) || !!SYS[k];
 /* which section an action changes, so it can be checked against this user's access */
 function allowed(key) {
   const [k, mode] = String(key).split(':');
-  if (k === 'menu' || k === 'lock' || k === 'system') return true;
-  if (SYS[k]) return mode === 'list' || can(k);   // the administrator and users who can edit everything
-  if (k === 'backup' || k === 'users' || k === 'user') return isAdmin();
+  if (k === 'menu' || k === 'lock' || k === 'me') return true;
+  if (adminKey(k)) return isAdmin();
   const c = k === 'pick' ? mode : k === 'loan' ? 'loans' : k;
   return SECTIONS.some(([s]) => s === c) ? can(c) : false;
 }
@@ -1630,7 +1642,7 @@ function natBox(party) {
   inp.closest('label').insertAdjacentHTML('beforeend', '<small id="natHint"></small>');
   const draw = () => { const s = party(), usual = supFor(s)?.nature || '', t = tidy(inp.value);
     byId('natHint').textContent = !nkey(s) ? 'Filled in by itself when you choose the supplier. You can change it.'
-      : t && usual && ckey(t) !== ckey(usual) ? `Only for this bill. This supplier's usual is ${usual}. To change it for every bill, edit the supplier in System Management.`
+      : t && usual && ckey(t) !== ckey(usual) ? `Only for this bill. This supplier's usual is ${usual}. To change it for every bill, ${isAdmin() ? 'edit the supplier in System Management' : 'ask the administrator'}.`
       : t && usual ? 'Filled in from this supplier. You can change it for this bill.'
       : usual ? `If left empty, this supplier's usual is used: ${usual}.`
       : t && can('sup') ? 'Also saved for this supplier, so it fills in by itself next time.'
@@ -1687,6 +1699,7 @@ const termTxt = t => { const u = hasDays(t) ? t : catFor(t.cat); return `${t.cat
 const catUse = cat => { const k = ckey(cat); return {cust: k ? S.cust.filter(c => (c.terms || []).some(t => ckey(t.cat) === k)) : [], rec: k ? S.rec.filter(x => ckey(x.cat) === k) : []}; };
 function showSys(t) { if (U.sysT !== t) { U.sysT = t; U.sysQ = byId('sysQ').value = ''; } persist(); rSys(); }
 function rSys() {
+  if (!isAdmin()) { byId('sysList').innerHTML = byId('sysSeg').innerHTML = ''; return; }
   if (!SYS[U.sysT]) U.sysT = 'cust';
   const T = SYS[U.sysT], ed = can(U.sysT), q = U.sysQ.trim().toLowerCase(), all = T.rows(), L = all.filter(r => !q || [r.n, r.note, ...r.info].join(' ').toLowerCase().includes(q));
   byId('sysIntro').textContent = (ed ? 'Create and edit the' : 'The') + ' customers, suppliers and categories used on your invoices and bills.';
@@ -1843,7 +1856,7 @@ function fInv(k, id, key) {
     const note = cr?.note ? ' ' + cr.note + (/[.!?]$/.test(cr.note) ? '' : '.') : '', now = val('due');
     const src = !hasDays(cr) ? '' : cr.why === 'last' ? `${daysCr(cr.days)}, the same as this customer's last invoice${cr.no ? ' (' + cr.no + ')' : ''}.` : cr.why === 'group' ? `${daysCr(cr.days)}, as for other customers in this category.` : cr.why === 'cat' ? `${daysCr(cr.days)}, usual for this category.` : `${daysCr(cr.days)}.`;
     const typing = document.activeElement === fel('party') && !partyNames(k).some(n => nkey(n) === nkey(val('party')));
-    byId('dueHint').innerHTML = !cr || typing ? (R ? 'Filled in by itself when you choose the customer. You can change it.' : 'Filled in by itself if this supplier has credit days in System Management. You can change it.')
+    byId('dueHint').innerHTML = !cr || typing ? (R ? 'Filled in by itself when you choose the customer. You can change it.' : 'Filled in by itself if credit days are saved for this supplier. You can change it.')
       : cr.ask ? `Choose the category to fill this in${cr.ask.length ? ': ' + esc(cr.ask.map(t => `${t.cat} ${plural(num(t.days), 'day')}`).join(', ')) : ''}.${esc(note)}`
       : !src && cr.note ? `No fixed credit days, so enter the due date.${esc(note)}`
       : !src && !R ? 'No credit days are saved for this supplier, so enter the due date.'
@@ -2194,9 +2207,10 @@ function fUser(id, key) {
 }
 function openKey(key, vals) {
   const [k, mode, id] = String(key).split(':');
-  if (!allowed(key)) { if (S.db) toast(k === 'backup' || k === 'users' || k === 'user' ? 'Only the administrator can do that.' : 'You can see this, but you are not allowed to change it.', true); return; }
+  if (!allowed(key)) { if (S.db) toast(adminKey(k) ? 'Only the administrator can do that.' : 'You can see this, but you are not allowed to change it.', true); return; }
   if (k === 'menu') openMenu();
   else if (k === 'lock') { closeDlg(); lockNow(); }
+  else if (k === 'me') openMe();
   else if (k === 'backup') fBackup();
   else if (k === 'users') { closeDlg(); route('users'); }
   else if (k === 'user') mode === 'reset' ? fReset(id, key) : fUser(mode === 'edit' ? id : null, key);
@@ -2283,7 +2297,7 @@ function startData() {
 }
 /* who is signing in: the administrator, a user the administrator added, or someone without access */
 function signedIn(u) {
-  newDone = false;
+  newDone = false; userTheme(u.uid);
   if (u.uid === ADMIN_UID) { signPw = ''; ME = {role: 'admin', perm: {}, name: ''}; applyRole(); startData(); return; }
   showLock('wait', 'Checking your access…');
   unsubMe?.();
@@ -2383,9 +2397,29 @@ function saveSet(k, v) {
 
 /* ---------- UI state ---------- */
 const persist = () => { try { const {dlg: _d, recvHint: _h, ...rest} = U; localStorage.setItem('cyrox-cf-ui', JSON.stringify(rest)); } catch {} };
+/* Theme: each user's own choice, kept on the device they chose it on. Until they choose, the device's own setting is
+   used. `last` is the one on screen now, so the page opens in it (see the script at the top) before anyone signs in. */
+const TH = 'cyrox-cf-theme', darkDev = matchMedia('(prefers-color-scheme: dark)');
+const thRead = () => { try { return JSON.parse(localStorage.getItem(TH)) || {}; } catch { return {}; } };
+function putTheme(o, t) {
+  try { localStorage.setItem(TH, JSON.stringify({...o, last: t})); } catch {}
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  rTheme();
+}
+const userTheme = uid => { const o = thRead(), t = o.by?.[uid]; putTheme(o, t === 'dark' || t === 'light' ? t : ''); };
+const setTheme = t => { const o = thRead(); putTheme(user ? {...o, by: {...o.by, [user.uid]: t}} : o, t); };
+function rTheme() { const now = document.documentElement.dataset.theme || (darkDev.matches ? 'dark' : 'light'); $$('[data-th]').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === now)); }
+/* phones have no side bar: this is where the theme and Sign out are */
+function openMe() {
+  U.dlg = {key: 'me'};
+  dlg.innerHTML = `<div class="dw">${dhead('My settings')}<div class="fbody">${isAdmin() ? `<div class="kv"><span>Signed in as</span><b>${esc(ME.name || user?.email || '')}</b></div><div class="kv"><span>Access</span><b>${esc(roleName(ME.role))}</b></div>` : ''}
+    <div class="kv" style="align-items:center"><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
+    <div class="bkrow"><button class="btn" type="button" data-open="lock">Sign out</button></div></div></div>`;
+  rTheme(); showDlg();
+}
 function route(h) {
   const v = h === 'stl' ? 'loans' : h;
-  const prev = U.view; U.view = VIEWS.includes(v) && (v !== 'users' || isAdmin()) ? v : 'dashboard'; persist();
+  const prev = U.view; U.view = VIEWS.includes(v) && (!ME.role || canSee(v)) ? v : 'dashboard'; persist();
   VIEWS.forEach(x => { byId('v-' + x).hidden = x !== U.view; });
   $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + U.view ? 'page' : 'false'));
   if (M) { rLedger('rec'); rLedger('pay'); }
@@ -2438,6 +2472,7 @@ function start(saved) {
   document.addEventListener('pointercancel', () => colEnd(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') colEnd(false); });
   document.addEventListener('click', e => {
+    const th = e.target.closest('[data-th]'); if (th) { setTheme(th.dataset.th); return; }
     const fl = e.target.closest('[data-flt]'); if (fl) { if (M) openFlt(fl); return; }
     const mn = e.target.closest('[data-menu]'); if (mn) { if (M) openRowMenu(mn); return; }
     const fx = e.target.closest('[data-fx]'); if (fx) { const k = ledOf(fx); fltClear(k, fx.dataset.fx); if (M) rLedger(k); return; }
@@ -2455,6 +2490,7 @@ function start(saved) {
   byId('appLink').textContent = location.origin + location.pathname.replace(/index\.html$/, '');
   byId('forgotBtn').addEventListener('click', forgotPw);
   byId('lockOut').addEventListener('click', () => { if (auth?.currentUser) auth.signOut(); });
+  rTheme(); darkDev.addEventListener('change', rTheme);
   applyRole();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   setInterval(() => { const t = today(); if (t !== lastDay) { lastDay = t; if (M) render(); } }, 60000);
